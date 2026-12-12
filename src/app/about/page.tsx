@@ -12,7 +12,7 @@ function Card({ p, square }: { p: Person; square?: boolean }) {
         src={p.photo}
         alt={p.name ?? "Team member"}
         label={p.name ? "Headshot" : ""}
-        className={`${square ? "aspect-square rounded-[14px]" : "aspect-[4/5] rounded-2xl"} w-full grayscale transition duration-300 group-hover:grayscale-0 group-hover:ring-2 group-hover:ring-maize`}
+        className={`${square ? "aspect-square rounded-[14px]" : "aspect-[4/5] rounded-2xl"} w-full transition duration-300 group-hover:ring-2 group-hover:ring-maize`}
       />
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
