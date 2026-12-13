@@ -3,6 +3,8 @@
 export const site = {
   name: "URB Consulting",
   school: "University of Michigan",
+  // Shown in the footer on every page, under "@ The University of Michigan".
+  affiliations: ["School of Information", "College of Engineering", "Taubman College"],
   headline: "Consulting for what's next.",
   // The headline reads "Consulting for" + one of these. Each new one decodes in.
   // Keep them to one short line. First one shows on load and for reduced motion.
