@@ -134,6 +134,9 @@ export function Footer() {
             <span className="text-2xl font-bold tracking-tight">URB Consulting</span>
           </Link>
           <span className="text-sub">@ The University of Michigan</span>
+          <span className="max-w-[420px] text-sm leading-relaxed text-dim">
+            Affiliated with the {site.affiliations.slice(0, -1).join(", ")} and {site.affiliations.at(-1)}
+          </span>
         </div>
         <div className="grid grid-cols-2 gap-x-14 gap-y-0 text-sm sm:gap-y-3 sm:grid-cols-3">
           {[{ href: "/", label: "Home" }, ...nav, joinLink].map((n) => <Link key={n.href} href={n.href} className="py-2 text-sub hover:text-maize sm:py-0">{n.label}</Link>)}
