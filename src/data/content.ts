@@ -8,6 +8,8 @@ export type Shot = { when: string; place: string; photo: string | null; focus?: 
 export const heroShots: Shot[] = [
   { when: "URB Consulting", place: "The team", photo: "/images/URB_heroshot.JPG", focus: "center 18%" },
   { when: "NYC trek · Fall 2026", place: "Madison Energy, New York", photo: "/images/nyc-rooftop-f26.jpg", focus: "center 70%" },
+  { when: "NYC trek · Fall 2026", place: "New York", photo: "/images/nyc-trek-f26-group.jpg", focus: "center 40%" },
+  { when: "Chicago trek · Winter 2026", place: "Chicago", photo: "/images/chicago-trek-w26.jpg", focus: "center 62%" },
   { when: "Fall 2025", place: "JPMorganChase HQ, New York", photo: "/images/jpmcf25.jpeg" },
   { when: "Fall 2025", place: "Newlab, Brooklyn", photo: "/images/newlabf25.jpeg" },
   { when: "Winter 2025", place: "Newlab, Detroit", photo: "/images/IMG_0545.JPG" },
@@ -29,7 +31,7 @@ export const trekCards: Shot[] = [
   { when: "Fall 2026", place: "Uber, NYC", photo: "/images/uber-f26.jpg" },
 ];
 
-export const community = ["/images/pic1.jpeg", "/images/pic2.jpeg", "/images/pic3.jpeg", "/images/pic4.jpeg", "/images/pic5.jpeg", "/images/pic6.JPEG"];
+export const community = ["/images/social-f26-2.jpg", "/images/social-f26-1.jpg", "/images/nyc-trek-f26-lunch.jpg", "/images/pic4.jpeg", "/images/pic5.jpeg", "/images/pic6.JPEG"];
 
 export const testimonials = [
   {

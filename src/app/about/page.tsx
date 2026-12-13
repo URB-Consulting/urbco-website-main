@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { avatar, eboard, teams, teamsTag, type Person } from "@/data/team";
 import { Ph, Photo, Reveal, RiseText } from "@/components/basics";
+import { IntroGlide } from "@/components/home";
 
 export const metadata: Metadata = { title: "Team", description: "The executive board and project teams behind URB Consulting." };
 
@@ -35,7 +36,11 @@ export default function AboutPage() {
           <span className="eyebrow !text-maize">Who runs URB</span>
           <h1 className="display text-[clamp(72px,11vw,170px)] !leading-[.84]"><RiseText text="Our team." /></h1>
         </div>
-        {/* Group photo removed until the new e-board photos are in. */}
+        <IntroGlide>
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-line sm:aspect-[16/9]">
+            <Photo src="/images/about_pics/eboard-w27.jpg" alt="The URB Consulting executive board" label="E-board photo" className="h-full w-full" style={{ objectPosition: "center 40%" }} />
+          </div>
+        </IntroGlide>
       </section>
 
       <section className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
