@@ -2,7 +2,7 @@ import Link from "@/components/Lnk";
 import { site } from "@/data/site";
 import { heroShots, pillars, nycTrek2026, trekCards, testimonials, hackTheLease, community } from "@/data/content";
 import { companyLogos as companies } from "@/data/logos";
-import { LogoMarquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
+import { LogoMarquee, PhotoMarquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
 import { DealtCards, IntroGlide, PhotoFrame, PinnedPanels } from "@/components/home";
 import { HeroStage, HeroHeadline } from "@/components/hero";
 
@@ -75,15 +75,14 @@ export default function Home() {
         <div className="min-w-0 flex-[1.3_1_480px] overflow-x-clip py-6"><DealtCards shots={trekCards} /></div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
-        <SectionHead eyebrow="Community" title="Life at URB." className="pb-10" />
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {community.map((src, i) => (
-            <Reveal key={src} delay={(i % 3) * 70}>
-              <Photo src={src} alt="URB members at a social event" label="Community photo" className="aspect-[4/3] w-full rounded-2xl" />
-            </Reveal>
-          ))}
+      <section className="pb-28">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+          <SectionHead eyebrow="Community" title="Life at URB." className="pb-10" />
         </div>
+        <SlowOnHover className="flex flex-col gap-3">
+          <PhotoMarquee photos={community[0]} label="Photos of URB members, row one" />
+          <PhotoMarquee photos={community[1]} reverse label="Photos of URB members, row two" />
+        </SlowOnHover>
       </section>
 
       <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
