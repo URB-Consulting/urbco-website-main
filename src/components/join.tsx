@@ -3,7 +3,7 @@
 import Link from "@/components/Lnk";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import type { RushEvent } from "@/data/rush";
+import { googleCalendarUrl, type RushEvent } from "@/data/rush";
 
 /** Top-down bullet train from the old rush page, nose pointing down the line. */
 export function TrainIcon({ className }: { className?: string }) {
@@ -54,11 +54,22 @@ function PlaneIcon({ className }: { className?: string }) {
   );
 }
 
+// Events without a date yet show blurred, with a "Details coming soon" label over them.
+const isHidden = (e: RushEvent) => !e.date;
+
 function EventCard({ e, align, state }: { e: RushEvent; align: "left" | "right"; state: "next" | "done" | "upcoming" }) {
   const tag = state === "next" ? "Next up" : e.optional ? "Optional" : e.name === "Application Due" ? "Deadline" : null;
+  const hidden = isHidden(e);
   return (
+    <div className={`relative w-full max-w-[460px] overflow-hidden rounded-[20px] border bg-panel ${state === "next" ? "border-maize shadow-[0_0_0_6px_rgba(255,203,5,.12)]" : "border-line"}`}>
+    {hidden && (
+      <span className="absolute inset-0 z-10 flex items-center justify-center">
+        <span className="rounded-full border border-line-2 bg-ink/80 px-4 py-2 font-mono text-[12px] uppercase tracking-[.06em] text-sub">Details coming soon</span>
+      </span>
+    )}
     <div
-      className={`flex w-full max-w-[460px] flex-col gap-2.5 rounded-[20px] border bg-panel p-6 ${align === "left" ? "lg:items-end lg:text-right" : ""} ${state === "next" ? "border-maize shadow-[0_0_0_6px_rgba(255,203,5,.12)]" : "border-line"}`}
+      aria-hidden={hidden || undefined}
+      className={`flex flex-col gap-2.5 p-6 ${align === "left" ? "lg:items-end lg:text-right" : ""} ${hidden ? "pointer-events-none select-none blur-[7px]" : ""}`}
     >
       {tag && <span className={`w-fit rounded-md px-2 py-1 font-mono text-[10.5px] uppercase tracking-[.06em] ${state === "next" ? "bg-maize text-ink" : "bg-panel-2 text-dim"}`}>{tag}</span>}
       <span className="text-2xl font-extrabold tracking-[-0.03em]">{e.name}</span>
@@ -70,7 +81,17 @@ function EventCard({ e, align, state }: { e: RushEvent; align: "left" | "right";
         )}
       </span>
       <p className="text-[15px] leading-relaxed text-sub">{e.description}</p>
-      {e.link && <Link href={e.link.href} className="w-fit font-semibold text-maize">{e.link.label} →</Link>}
+      {(e.link || e.calendar) && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {e.link && <Link href={e.link.href} className="w-fit font-semibold text-maize">{e.link.label} →</Link>}
+          {e.calendar && (
+            <a href={googleCalendarUrl(e)!} target="_blank" rel="noreferrer" className="w-fit font-semibold text-maize underline-offset-4 hover:underline">
+              Add to Google Calendar ↗
+            </a>
+          )}
+        </div>
+      )}
+    </div>
     </div>
   );
 }
@@ -155,7 +176,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
               style={{ width: state === "next" ? 30 : 20, height: state === "next" ? 30 : 20, boxShadow: state === "next" ? "0 0 0 8px rgba(255,203,5,.2)" : undefined }}
             />
           );
-          const date = <span className={`hidden text-2xl font-bold tracking-tight lg:block ${state === "next" ? "text-maize" : "text-faint"}`}>{r.e.date ?? "TBD"}</span>;
+          const date = <span className={`hidden text-2xl font-bold tracking-tight lg:block ${state === "next" ? "text-maize" : "text-faint"}`}>{r.e.date ?? ""}</span>;
           return (
             <li key={i} className={`grid grid-cols-[44px_1fr] items-center gap-4 py-3 lg:grid-cols-[1fr_72px_1fr] lg:gap-0 ${state === "done" ? "opacity-60" : ""}`}>
               <div className="hidden justify-end pr-6 lg:flex">{left ? <EventCard e={r.e} align="left" state={state} /> : date}</div>
