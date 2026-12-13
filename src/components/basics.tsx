@@ -105,6 +105,24 @@ export function LogoMarquee({ items, reverse, duration = 60, label }: { items: {
   );
 }
 
+/** Row of photos sliding across the page; sits inside SlowOnHover so hovering eases it to a crawl. */
+/* Speed is set per photo (8s each), so both rows move at the same pace however many photos they hold. */
+export function PhotoMarquee({ photos, reverse, secondsPerPhoto = 8, label }: { photos: { src: string; focus?: string }[]; reverse?: boolean; secondsPerPhoto?: number; label: string }) {
+  const duration = photos.length * secondsPerPhoto;
+  const doubled = [...photos, ...photos];
+  return (
+    <div className="marquee-mask" aria-label={label} role="region">
+      <div className={`marquee-track ${reverse ? "reverse" : ""}`} style={{ ["--dur" as string]: `${duration}s` }}>
+        {doubled.map((p, i) => (
+          <div key={i} aria-hidden={i >= photos.length} className="mr-3 shrink-0">
+            <Photo src={p.src} alt={i < photos.length ? "URB members together" : ""} label="" className="aspect-[4/3] h-[190px] w-auto rounded-2xl sm:h-[260px]" style={p.focus ? { objectPosition: p.focus } : undefined} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function SectionHead({ eyebrow, title, aside, className = "" }: { eyebrow?: string; title: ReactNode; aside?: ReactNode; className?: string }) {
   return (
     <div className={`flex flex-wrap items-end justify-between gap-4 ${className}`}>

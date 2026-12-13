@@ -31,7 +31,28 @@ export const trekCards: Shot[] = [
   { when: "Fall 2026", place: "Uber, NYC", photo: "/images/uber-f26.jpg" },
 ];
 
-export const community = ["/images/social-f26-2.jpg", "/images/social-f26-1.jpg", "/images/nyc-trek-f26-lunch.jpg", "/images/pic4.jpeg", "/images/pic5.jpeg", "/images/pic6.JPEG"];
+// "Life at URB": two rows that slide in opposite directions, so add as many as you like.
+// focus works like Shot.focus above: what stays in frame when a tall photo is cropped to the 4:3 tile.
+export type CommunityPhoto = { src: string; focus?: string };
+export const community: CommunityPhoto[][] = [
+  [
+    { src: "/images/nyc-trek-f26-lunch.jpg" },
+    { src: "/images/community/social-f26-3.jpg" },
+    { src: "/images/pic4.jpeg" },
+    { src: "/images/community/nyc-f25-1.jpg", focus: "center 60%" },
+    { src: "/images/community/nyc-f26-lunch-2.jpg" },
+    { src: "/images/pic5.jpeg" },
+    { src: "/images/community/social-f26-5.jpg" },
+  ],
+  [
+    { src: "/images/social-f26-1.jpg" },
+    { src: "/images/pic6.JPEG", focus: "center 30%" },
+    { src: "/images/community/social-f26-4.jpg" },
+    { src: "/images/pic3.jpeg" },
+    { src: "/images/community/nyc-f25-2.jpg", focus: "center 55%" },
+    { src: "/images/pic1.jpeg" },
+  ],
+];
 
 export const testimonials = [
   {
