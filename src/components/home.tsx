@@ -8,8 +8,8 @@ import type { Shot } from "@/data/content";
 import type { Project } from "@/data/projects";
 import { glideToCenter } from "./chrome";
 
-/* ---------- Homepage intro: hold on the hero, then glide down to this ---------- */
-// Every time the homepage loads (reloads too), unless the visitor scrolls, taps or presses a key during the hold.
+/* ---------- Page intro: hold on the headline, then glide down to this (homepage and Team page) ---------- */
+// Every time the page loads (reloads too), unless the visitor scrolls, taps or presses a key during the hold.
 export function IntroGlide({ children, hold = 1500 }: { children: ReactNode; hold?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
