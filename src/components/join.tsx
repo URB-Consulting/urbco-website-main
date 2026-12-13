@@ -3,7 +3,7 @@
 import Link from "@/components/Lnk";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import type { RushEvent } from "@/data/rush";
+import { googleCalendarUrl, type RushEvent } from "@/data/rush";
 
 /** Top-down bullet train from the old rush page, nose pointing down the line. */
 export function TrainIcon({ className }: { className?: string }) {
@@ -70,7 +70,16 @@ function EventCard({ e, align, state }: { e: RushEvent; align: "left" | "right";
         )}
       </span>
       <p className="text-[15px] leading-relaxed text-sub">{e.description}</p>
-      {e.link && <Link href={e.link.href} className="w-fit font-semibold text-maize">{e.link.label} →</Link>}
+      {(e.link || e.calendar) && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {e.link && <Link href={e.link.href} className="w-fit font-semibold text-maize">{e.link.label} →</Link>}
+          {e.calendar && (
+            <a href={googleCalendarUrl(e)!} target="_blank" rel="noreferrer" className="w-fit font-semibold text-maize underline-offset-4 hover:underline">
+              Add to Google Calendar ↗
+            </a>
+          )}
+        </div>
+      )}
     </div>
   );
 }
