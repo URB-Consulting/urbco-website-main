@@ -61,9 +61,13 @@ html.lenis, html.lenis body { height: auto; }
 
 @keyframes snap { from { transform: scale(1.18); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes blink { 50% { opacity: 0; } }
+/* Rush cards with no date yet: the truck or roller works back and forth along the card's bottom strip (CardWorkSite). */
+.cz-card { animation: cz-card 9s ease-in-out infinite; }
+@keyframes cz-card { 0%, 8% { left: 12px; } 46%, 56% { left: calc(100% - 120px); } 100% { left: 12px; } }
 .caret { display: inline-block; width: .08em; height: .9em; margin-left: .06em; background: var(--color-maize); vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .rise > span > span, .caret { animation: none !important; }
+  .cz-card { animation: none !important; left: 12px; }
   *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
 }

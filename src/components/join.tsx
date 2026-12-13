@@ -1,5 +1,6 @@
 "use client";
 
+import { CardWorkSite } from "./construction";
 import Link from "@/components/Lnk";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
@@ -65,6 +66,7 @@ function EventCard({ e, align, state }: { e: RushEvent; align: "left" | "right";
     {hidden && (
       <span className="absolute inset-0 z-10 flex items-center justify-center">
         <span className="rounded-full border border-line-2 bg-ink/80 px-4 py-2 font-mono text-[12px] uppercase tracking-[.06em] text-sub">Details coming soon</span>
+        <CardWorkSite seed={e.name.length} />
       </span>
     )}
     <div

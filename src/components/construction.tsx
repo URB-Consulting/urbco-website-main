@@ -28,7 +28,7 @@ function Excavator({ className }: { className?: string }) {
 }
 
 /** Dump truck facing right, with a load of dirt in the bed. */
-function DumpTruck({ className }: { className?: string }) {
+export function DumpTruck({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 88 44" className={className} fill="none" aria-hidden>
       {[10, 30, 66].map((x) => (
@@ -51,7 +51,7 @@ function DumpTruck({ className }: { className?: string }) {
 }
 
 /** Road roller facing right: ribbed drum up front, seat in the middle. */
-function Roller({ className }: { className?: string }) {
+export function Roller({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 84 44" className={className} fill="none" aria-hidden>
       <g fill="currentColor" fillOpacity="0.55">
@@ -69,7 +69,7 @@ function Roller({ className }: { className?: string }) {
 }
 
 /** Traffic cone seen from above. */
-function Cone({ className }: { className?: string }) {
+export function Cone({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 20" className={className} fill="none" aria-hidden>
       <rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="currentColor" fillOpacity="0.3" />
@@ -77,6 +77,21 @@ function Cone({ className }: { className?: string }) {
       <circle cx="10" cy="10" r="3.8" fill="var(--color-ink)" fillOpacity="0.85" />
       <circle cx="10" cy="10" r="1.8" fill="currentColor" />
     </svg>
+  );
+}
+
+/** Little work site along the bottom of a rush card that has no date yet: cones at one end, a truck or roller working back and forth.
+    `seed` picks the vehicle and offsets the timing so neighbouring cards don't move in step. */
+export function CardWorkSite({ seed }: { seed: number }) {
+  const roller = seed % 2 === 1;
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 block h-12 border-t border-line-2 bg-ink/70 text-maize">
+      <span className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-line-2" />
+      <span className="absolute right-3 top-1/2 flex -translate-y-1/2 gap-2"><Cone className="h-4 w-4" /><Cone className="h-4 w-4" /></span>
+      <span className="cz-card absolute top-1/2 -translate-y-1/2" style={{ animationDelay: `-${(seed * 2.3) % 9}s` }}>
+        {roller ? <Roller className="h-6 w-[46px]" /> : <DumpTruck className="h-6 w-12" />}
+      </span>
+    </span>
   );
 }
 
