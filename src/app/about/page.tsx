@@ -31,24 +31,25 @@ function Card({ p, square }: { p: Person; square?: boolean }) {
 export default function AboutPage() {
   return (
     <>
-      <section className="mx-auto flex max-w-[1280px] flex-col gap-10 px-4 pt-40 sm:px-8">
-        <div className="flex flex-col items-center gap-6 text-center">
+      {/* Headline beside the e-board group photo; after a short hold the page glides down to the headshots. */}
+      <section className="mx-auto grid max-w-[1280px] items-center gap-10 px-4 pt-40 sm:px-8 lg:grid-cols-[1fr_1.1fr]">
+        <div className="flex flex-col gap-6">
           <span className="eyebrow !text-maize">Who runs URB</span>
-          <h1 className="display text-[clamp(72px,11vw,170px)] !leading-[.84]"><RiseText text="Our team." /></h1>
+          <h1 className="display text-[clamp(64px,9vw,140px)] !leading-[.84]"><RiseText text="Our team." /></h1>
         </div>
-        <IntroGlide>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-line sm:aspect-[16/9]">
-            <Photo src="/images/about_pics/eboard-w27.jpg" alt="The URB Consulting executive board" label="E-board photo" className="h-full w-full" style={{ objectPosition: "center 40%" }} />
-          </div>
-        </IntroGlide>
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-line">
+          <Photo src="/images/about_pics/eboard-w27.jpg" alt="The URB Consulting executive board" label="E-board photo" className="h-full w-full" style={{ objectPosition: "50% 50%" }} />
+        </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
-        <h2 className="display pb-10 text-[clamp(44px,6vw,88px)]">The Executive Board.</h2>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-          {eboard.map((p, i) => <Reveal key={p.name} delay={(i % 4) * 70}><Card p={p} /></Reveal>)}
-        </div>
-      </section>
+      <IntroGlide>
+        <section className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
+          <h2 className="display pb-10 text-[clamp(44px,6vw,88px)]">The Executive Board.</h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+            {eboard.map((p, i) => <Reveal key={p.name} delay={(i % 4) * 70}><Card p={p} /></Reveal>)}
+          </div>
+        </section>
+      </IntroGlide>
 
       <section className="border-t border-line bg-[#0a0c10]">
         <div className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
