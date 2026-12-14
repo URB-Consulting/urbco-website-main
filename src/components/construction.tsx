@@ -1,4 +1,7 @@
-import { useId } from "react";
+"use client";
+
+import { useId, useRef } from "react";
+import { useInView } from "motion/react";
 import { TrainIcon } from "./join";
 
 // Top-down construction vehicles in the same style as the rush-line train and plane:
@@ -81,144 +84,132 @@ export function Cone({ className }: { className?: string }) {
   );
 }
 
-/** One building block: a maize floor with two windows. */
-function Block({ x, y }: { x: number; y: number }) {
+// ---------- Rush cards with no date yet ----------
+// One of three machines holds the card's "Details coming soon" sign: a crane hangs it from its hook, a forklift
+// raises it, or a flatbed drives it in and parks. The forklift and truck play once, when the card scrolls into view,
+// then hold still; the crane's sign sways gently. Timing lives in globals.css (.uc-*).
+
+const sign = "whitespace-nowrap rounded-full border border-maize/60 bg-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[.06em] text-fg";
+const Sign = ({ className = "" }: { className?: string }) => <span className={`${sign} ${className}`}>Details coming soon</span>;
+const Ground = () => <span aria-hidden className="absolute inset-x-0 bottom-[10px] h-px bg-maize/40" />;
+
+/** Tower crane: the jib runs along the top of the card, the mast stands at one side, and the sign hangs from the hook. */
+function CraneScene({ flip }: { flip: boolean }) {
+  // Pattern ids must be unique: each card renders twice (phone and desktop), and a pattern inside the hidden copy would not paint.
+  const id = useId().replace(/:/g, "");
+  const side = flip ? "left-7" : "right-7";
   return (
-    <g>
-      <rect x={x} y={y} width="16" height="9" rx="1" fill="currentColor" />
-      <rect x={x + 3} y={y + 3} width="3.5" height="3" rx=".5" fill="var(--color-ink)" fillOpacity="0.8" />
-      <rect x={x + 9.5} y={y + 3} width="3.5" height="3" rx=".5" fill="var(--color-ink)" fillOpacity="0.8" />
-    </g>
+    <>
+      <Ground />
+      <svg aria-hidden className="absolute inset-x-0 top-[10px] h-[8px] w-full">
+        <defs>
+          <pattern id={`jib${id}`} width="16" height="8" patternUnits="userSpaceOnUse">
+            <rect width="16" height="8" fill="var(--color-maize)" />
+            <path d="M0 1.5L8 6.5L16 1.5" stroke="var(--color-ink)" strokeOpacity=".75" strokeWidth="1.3" fill="none" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="8" fill={`url(#jib${id})`} />
+      </svg>
+      <svg aria-hidden className={`absolute bottom-[10px] top-[4px] w-[10px] ${side}`}>
+        <defs>
+          <pattern id={`mast${id}`} width="10" height="12" patternUnits="userSpaceOnUse">
+            <rect width="10" height="12" fill="var(--color-maize)" fillOpacity=".9" />
+            <path d="M2 0L8 6L2 12" stroke="var(--color-ink)" strokeOpacity=".75" strokeWidth="1.2" fill="none" />
+          </pattern>
+        </defs>
+        <rect width="10" height="100%" fill={`url(#mast${id})`} />
+      </svg>
+      {/* Cab under the jib, beside the mast, and the counterweight on the jib's short end. */}
+      <span aria-hidden className={`absolute top-[18px] flex h-3 w-3 items-center justify-center rounded-[3px] bg-maize ${flip ? "left-[38px]" : "right-[38px]"}`}>
+        <span className="h-1.5 w-1.5 rounded-[1px] bg-ink/80" />
+      </span>
+      <span aria-hidden className={`absolute top-[18px] h-3 w-4 rounded-sm bg-maize/75 ${flip ? "left-1" : "right-1"}`} />
+      {/* Trolley, cable, hook and the sign, swaying a little. */}
+      <span className="absolute left-1/2 top-[16px] flex h-[calc(50%-16px)] -translate-x-1/2 flex-col items-center">
+        <span aria-hidden className="h-[5px] w-4 rounded-sm bg-maize" />
+        <span className="uc-sway flex flex-1 flex-col items-center">
+          <span aria-hidden className="w-px flex-1 bg-maize/90" />
+          <span aria-hidden className="h-2 w-3 rounded-b-full border-2 border-t-0 border-maize" />
+          <Sign className="-mt-px" />
+        </span>
+      </span>
+    </>
   );
 }
 
-/** Side view of a tower crane building a four-floor block: the trolley picks a block off the pile, carries it over,
-    and lowers it onto the stack, then the finished building clears and it starts again (timing in globals.css, .cz-*). */
-function CraneSite({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  // Each crane needs its own clip id: the card is rendered twice (mobile and desktop), and a clip inside the hidden copy would not apply.
-  const clip = `cz-clip${useId().replace(/:/g, "")}`;
+/** Forklift seen from the side, facing right; the forks are drawn separately so they can rise. */
+function Forklift({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 200 64" className={className} style={style} fill="none" overflow="visible" aria-hidden>
-      <defs><clipPath id={clip}><rect x="-200" y="11" width="600" height="60" /></clipPath></defs>
-      <rect x="0" y="58" width="200" height="1.5" rx=".75" fill="currentColor" fillOpacity="0.45" />
-      {/* Supply pile */}
-      <Block x={3} y={49} /><Block x={6} y={40} />
-      {/* The building, one floor at a time */}
-      {[0, 1, 2, 3].map((i) => <g key={i} className={`cz-floor cz-floor-${i}`}><Block x={122} y={49 - 9 * i} /></g>)}
-      {/* Crane: lattice mast, jib with counterweight, cab and tie lines */}
-      <rect x="157" y="7" width="6" height="51" fill="currentColor" fillOpacity="0.9" />
-      <path d="M157 14L163 21M163 21L157 28M157 28L163 35M163 35L157 42M157 42L163 49M163 49L157 56" stroke="var(--color-ink)" strokeOpacity="0.7" strokeWidth="1.2" />
-      <path d="M160 0L156.5 6H163.5Z" fill="currentColor" />
-      <path d="M160 1L14 6.5M160 1L176 7" stroke="currentColor" strokeOpacity="0.6" strokeWidth=".8" />
-      <rect x="12" y="6" width="166" height="3" rx="1" fill="currentColor" />
-      <rect x="168" y="9" width="10" height="7" rx="1" fill="currentColor" fillOpacity="0.75" />
-      <rect x="151" y="10" width="7" height="7" rx="1.5" fill="currentColor" />
-      <rect x="152.5" y="11.5" width="3" height="3" rx=".5" fill="var(--color-ink)" fillOpacity="0.8" />
-      {/* Trolley, cable, hook and the block it's carrying */}
-      <g className="cz-trolley">
-        <rect x="26" y="8.5" width="8" height="3" rx="1" fill="currentColor" />
-        <g clipPath={`url(#${clip})`}>
-          <g className="cz-hoist">
-            <rect x="29.5" y="-40" width="1" height="86" fill="currentColor" fillOpacity="0.8" />
-            <path d="M27 46H33L31.5 48.5H28.5Z" fill="currentColor" />
-            <g className="cz-carry"><Block x={22} y={49} /></g>
-          </g>
-        </g>
-      </g>
+    <svg viewBox="0 0 96 84" className={className} fill="none" aria-hidden>
+      <rect x="2" y="40" width="16" height="26" rx="4" fill="currentColor" fillOpacity=".75" />
+      <rect x="12" y="44" width="64" height="22" rx="3" fill="currentColor" />
+      <path d="M22 44V13H56L66 44" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
+      <rect x="18" y="9" width="42" height="5" rx="2" fill="currentColor" />
+      <rect x="28" y="30" width="14" height="14" rx="2" fill="currentColor" fillOpacity=".6" />
+      <path d="M50 44L56 30" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="76" y="48" width="8" height="8" fill="currentColor" />
+      <rect x="84" y="2" width="5" height="78" rx="1" fill="currentColor" />
+      <rect x="90" y="2" width="3" height="78" rx="1" fill="currentColor" fillOpacity=".6" />
+      {[26, 64].map((x) => <g key={x}><circle cx={x} cy="70" r="11" fill="currentColor" /><circle cx={x} cy="70" r="4.5" fill="var(--color-ink)" fillOpacity=".75" /></g>)}
     </svg>
   );
 }
 
-/** Bulldozer pushes dirt to the right; the pile it leaves grows over three pushes, then clears. */
-function DozerSite({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function ForkliftScene({ flip }: { flip: boolean }) {
   return (
-    <svg viewBox="0 0 200 64" className={className} style={style} fill="none" overflow="visible" aria-hidden>
-      <rect x="0" y="58" width="200" height="1.5" rx=".75" fill="currentColor" fillOpacity="0.45" />
-      <path className="cz-a cz-dz-pile" d="M150 58Q167 36 190 58Z" fill="currentColor" fillOpacity="0.45" />
-      <g className="cz-a cz-dz-move">
-        <path className="cz-a cz-dz-load" d="M45 58Q52 46 62 58Z" fill="currentColor" fillOpacity="0.45" />
-        <rect x="2" y="48" width="38" height="10" rx="5" fill="currentColor" fillOpacity="0.6" />
-        {[7, 14, 21, 28, 35].map((x) => <circle key={x} cx={x} cy="53" r="2.4" fill="var(--color-ink)" fillOpacity="0.7" />)}
-        <rect x="6" y="35" width="28" height="13" rx="2" fill="currentColor" />
-        <rect x="10" y="23" width="14" height="12" rx="2" fill="currentColor" />
-        <rect x="12.5" y="25.5" width="9" height="6" rx="1" fill="var(--color-ink)" fillOpacity="0.8" />
-        <rect x="27" y="27" width="2.4" height="8" rx="1" fill="currentColor" />
-        <rect x="33" y="43" width="8" height="3" rx="1" fill="currentColor" />
-        <path d="M40 35Q47 46 45 58H40Z" fill="currentColor" />
-      </g>
+    <>
+      <Ground />
+      <span className={`absolute bottom-[10px] left-1/2 flex -translate-x-1/2 items-end ${flip ? "flex-row-reverse" : ""}`}>
+        <Forklift className={`h-[66px] w-[76px] sm:h-[84px] sm:w-[96px] ${flip ? "-scale-x-100" : ""}`} />
+        <span className="uc-lift relative mb-[6px] block h-[5px] w-[150px] [--lift:-40px] sm:w-[170px] sm:[--lift:-54px]">
+          <span aria-hidden className={`absolute bottom-0 h-8 w-[5px] rounded-sm bg-maize ${flip ? "right-0" : "left-0"}`} />
+          <span aria-hidden className="absolute inset-0 rounded-sm bg-maize" />
+          <Sign className={`absolute bottom-[5px] ${flip ? "right-2" : "left-2"}`} />
+        </span>
+      </span>
+    </>
+  );
+}
+
+/** Flatbed truck seen from the side, facing right, with a beacon on the cab. */
+function Flatbed({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 64" className={className} fill="none" aria-hidden>
+      <rect x="4" y="36" width="160" height="7" rx="2" fill="currentColor" />
+      <rect x="159" y="20" width="5" height="16" rx="1" fill="currentColor" />
+      <rect x="4" y="43" width="174" height="5" fill="currentColor" fillOpacity=".7" />
+      <path d="M166 16H192L210 33V50H166Z" fill="currentColor" />
+      <path d="M172 20H190L202 33H172Z" fill="var(--color-ink)" fillOpacity=".8" />
+      <rect x="208" y="38" width="4" height="5" rx="1" fill="currentColor" />
+      <circle className="uc-blink" cx="178" cy="13" r="3" fill="currentColor" />
+      {[32, 58, 188].map((x) => <g key={x}><circle cx={x} cy="52" r="9" fill="currentColor" /><circle cx={x} cy="52" r="4" fill="var(--color-ink)" fillOpacity=".75" /></g>)}
     </svg>
   );
 }
 
-/** Road roller drives along and leaves smooth pavement behind it, then the strip clears and it backs up to start over. */
-function RollerSite({ className, style }: { className?: string; style?: React.CSSProperties }) {
+function TruckScene({ flip }: { flip: boolean }) {
   return (
-    <svg viewBox="0 0 200 64" className={className} style={style} fill="none" overflow="visible" aria-hidden>
-      {Array.from({ length: 33 }, (_, i) => <rect key={i} x={4 + i * 6} y="56.5" width="2.5" height="1.5" rx=".75" fill="currentColor" fillOpacity="0.35" />)}
-      <rect className="cz-a cz-rl-pave" x="2" y="55" width="168" height="4" rx="1" fill="currentColor" fillOpacity="0.75" />
-      <g className="cz-a cz-rl-move">
-        <circle cx="9" cy="51" r="6" fill="currentColor" />
-        <circle cx="9" cy="51" r="2.4" fill="var(--color-ink)" fillOpacity="0.7" />
-        <rect x="3" y="37" width="26" height="12" rx="2" fill="currentColor" />
-        <rect x="9" y="26" width="2" height="11" fill="currentColor" />
-        <rect x="5" y="24" width="16" height="2.5" rx="1" fill="currentColor" />
-        <rect x="14" y="30" width="6" height="7" rx="1" fill="currentColor" fillOpacity="0.7" />
-        <rect x="27" y="40" width="7" height="4" fill="currentColor" />
-        <circle cx="39" cy="49" r="9" fill="currentColor" />
-        <circle cx="39" cy="49" r="6" fill="var(--color-ink)" fillOpacity="0.55" />
-        <circle cx="39" cy="49" r="2" fill="currentColor" />
-      </g>
-    </svg>
+    <>
+      <Ground />
+      <span className={`uc-truck absolute bottom-[7px] block h-16 w-[220px] ${flip ? "uc-from-right" : ""}`}>
+        <Flatbed className={`h-16 w-[220px] ${flip ? "-scale-x-100" : ""}`} />
+        <Sign className={`absolute bottom-[28px] ${flip ? "right-[10px]" : "left-[10px]"}`} />
+      </span>
+    </>
   );
 }
 
-/** Cement mixer: the drum turns and concrete pours down the chute until the foundation form is full. */
-function MixerSite({ className, style }: { className?: string; style?: React.CSSProperties }) {
-  const drum = `cz-drum${useId().replace(/:/g, "")}`;
-  return (
-    <svg viewBox="0 0 200 64" className={className} style={style} fill="none" overflow="visible" aria-hidden>
-      <defs><clipPath id={drum}><ellipse cx="138" cy="35" rx="29" ry="11.5" transform="rotate(-10 138 35)" /></clipPath></defs>
-      <rect x="0" y="58" width="200" height="1.5" rx=".75" fill="currentColor" fillOpacity="0.45" />
-      {/* Foundation form, filling up */}
-      <rect x="56" y="45" width="40" height="13" rx="1" stroke="currentColor" strokeOpacity="0.8" strokeWidth="1.5" />
-      <rect className="cz-a cz-mx-fill" x="57.5" y="46.5" width="37" height="11.5" fill="currentColor" fillOpacity="0.6" />
-      {/* Concrete falling from the chute */}
-      <g className="cz-a cz-mx-pour">
-        {[0, 1, 2].map((i) => <circle key={i} className="cz-a cz-mx-drop" cx="93" cy="45" r="1.6" fill="currentColor" style={{ animationDelay: `calc(var(--cz-delay, 0s) - ${i * 0.3}s)` }} />)}
-      </g>
-      <path d="M108 40L95 44.5L96 46.5L109 43Z" fill="currentColor" />
-      {/* Truck: chassis, wheels, cab facing right */}
-      <rect x="104" y="47" width="72" height="5" rx="1" fill="currentColor" fillOpacity="0.8" />
-      {[116, 132, 180].map((x) => <g key={x}><circle cx={x} cy="53" r="5" fill="currentColor" /><circle cx={x} cy="53" r="2" fill="var(--color-ink)" fillOpacity="0.7" /></g>)}
-      <path d="M170 31H186L192 41V52H170Z" fill="currentColor" />
-      <path d="M175 34H185L189 41H175Z" fill="var(--color-ink)" fillOpacity="0.8" />
-      {/* Drum with turning stripes */}
-      <ellipse cx="138" cy="35" rx="29" ry="11.5" transform="rotate(-10 138 35)" fill="currentColor" />
-      <g clipPath={`url(#${drum})`}>
-        <g className="cz-a cz-mx-turn">
-          {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${92 + i * 9} 52L${100 + i * 9} 18H${104 + i * 9}L${96 + i * 9} 52Z`} fill="var(--color-ink)" fillOpacity="0.45" />)}
-        </g>
-      </g>
-      <rect x="160" y="40" width="10" height="7" fill="currentColor" />
-    </svg>
-  );
-}
+const cardScenes = [CraneScene, ForkliftScene, TruckScene];
 
-const scenes = [CraneSite, DozerSite, RollerSite, MixerSite];
-
-/** Little work site along the bottom of a rush card that has no date yet: cones at one end and, at the other, one of four
-    crews at work (crane, bulldozer, roller, cement mixer). `seed` picks the crew, mirrors some of them, and offsets the
-    timing so neighbouring cards don't move in step. Timing lives in globals.css (.cz-*). */
-export function CardWorkSite({ seed }: { seed: number }) {
-  const Scene = scenes[seed % scenes.length];
-  const flip = Math.floor(seed / scenes.length) % 2 === 1;
+/** The machine and sign over a rush card that has no date yet. `n` counts the undated cards down the line, so
+    neighbours get different machines (crane, forklift, truck, then again mirrored). */
+export function UndatedCardScene({ n }: { n: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { once: true, amount: 0.6 });
+  const Scene = cardScenes[n % cardScenes.length];
   return (
-    <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 block h-[76px] border-t border-line-2 bg-ink/70 text-maize">
-      <span className={`absolute bottom-3 flex gap-2 ${flip ? "right-4" : "left-4"}`}><Cone className="h-4 w-4" /><Cone className="h-4 w-4" /></span>
-      <Scene
-        className={`absolute bottom-1.5 h-16 w-[200px] ${flip ? "left-3 -scale-x-100" : "right-3"}`}
-        style={{ ["--cz-delay" as string]: `-${((seed * 3.7) % 14.5).toFixed(1)}s` }}
-      />
+    <span ref={ref} className={`absolute inset-0 z-10 overflow-hidden text-maize ${seen ? "uc-on" : ""}`}>
+      <Scene flip={n % 2 === 1} />
     </span>
   );
 }

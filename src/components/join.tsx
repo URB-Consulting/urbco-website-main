@@ -1,6 +1,6 @@
 "use client";
 
-import { CardWorkSite } from "./construction";
+import { UndatedCardScene } from "./construction";
 import Link from "@/components/Lnk";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
@@ -57,20 +57,13 @@ function PlaneIcon({ className }: { className?: string }) {
 
 // Events without a date yet show blurred, with a "Details coming soon" label over them.
 const isHidden = (e: RushEvent) => !e.date;
-// A small number from the event name, so each blurred card gets its own crane timing and direction.
-const seedOf = (name: string) => [...name].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7);
 
-function EventCard({ e, align, state }: { e: RushEvent; align: "left" | "right"; state: "next" | "done" | "upcoming" }) {
+function EventCard({ e, align, state, n = 0 }: { e: RushEvent; align: "left" | "right"; state: "next" | "done" | "upcoming"; n?: number }) {
   const tag = state === "next" ? "Next up" : e.optional ? "Optional" : e.name === "Application Due" ? "Deadline" : null;
   const hidden = isHidden(e);
   return (
     <div className={`relative w-full max-w-[460px] overflow-hidden rounded-[20px] border bg-panel ${state === "next" ? "border-maize shadow-[0_0_0_6px_rgba(255,203,5,.12)]" : "border-line"}`}>
-    {hidden && (
-      <span className="absolute inset-0 z-10 flex items-center justify-center">
-        <span className="rounded-full border border-line-2 bg-ink/80 px-4 py-2 font-mono text-[12px] uppercase tracking-[.06em] text-sub">Details coming soon</span>
-        <CardWorkSite seed={seedOf(e.name)} />
-      </span>
-    )}
+    {hidden && <UndatedCardScene n={n} />}
     <div
       aria-hidden={hidden || undefined}
       className={`flex flex-col gap-2.5 p-6 ${align === "left" ? "lg:items-end lg:text-right" : ""} ${hidden ? "pointer-events-none select-none blur-[7px]" : ""}`}
@@ -140,6 +133,8 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
     ...closed.map((e, i) => ({ kind: "event" as const, e, idx: open.length + i })),
   ];
   let side = 0;
+  // Counts the undated cards, so each gets the next machine in turn.
+  let undated = 0;
 
   return (
     <div ref={ref} className="relative">
@@ -173,6 +168,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
               </li>
             );
           const left = side++ % 2 === 0;
+          const n = isHidden(r.e) ? undated++ : 0;
           const state = nextUp === null ? "upcoming" : r.idx === nextUp ? "next" : r.idx < nextUp ? "done" : "upcoming";
           const dot = (
             <span
@@ -180,14 +176,14 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
               style={{ width: state === "next" ? 30 : 20, height: state === "next" ? 30 : 20, boxShadow: state === "next" ? "0 0 0 8px rgba(255,203,5,.2)" : undefined }}
             />
           );
-          const date = <span className={`hidden text-2xl font-bold tracking-tight lg:block ${state === "next" ? "text-maize" : "text-faint"}`}>{r.e.date ?? ""}</span>;
+          const date = <span className={`hidden text-2xl font-bold tracking-tight lg:block ${state === "next" ? "text-maize" : "text-fg"}`}>{r.e.date ?? ""}</span>;
           return (
             <li key={i} className={`grid grid-cols-[44px_1fr] items-center gap-4 py-3 lg:grid-cols-[1fr_72px_1fr] lg:gap-0 ${state === "done" ? "opacity-60" : ""}`}>
-              <div className="hidden justify-end pr-6 lg:flex">{left ? <EventCard e={r.e} align="left" state={state} /> : date}</div>
+              <div className="hidden justify-end pr-6 lg:flex">{left ? <EventCard e={r.e} align="left" state={state} n={n} /> : date}</div>
               <div className="flex justify-center">{dot}</div>
               <div className="lg:pl-6">
-                <div className="lg:hidden"><EventCard e={r.e} align="right" state={state} /></div>
-                <div className="hidden lg:block">{left ? date : <EventCard e={r.e} align="right" state={state} />}</div>
+                <div className="lg:hidden"><EventCard e={r.e} align="right" state={state} n={n} /></div>
+                <div className="hidden lg:block">{left ? date : <EventCard e={r.e} align="right" state={state} n={n} />}</div>
               </div>
             </li>
           );

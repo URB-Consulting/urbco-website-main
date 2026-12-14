@@ -61,52 +61,24 @@ html.lenis, html.lenis body { height: auto; }
 
 @keyframes snap { from { transform: scale(1.18); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes blink { 50% { opacity: 0; } }
-/* Rush cards with no date yet: a tower crane stacks blocks into a little building, then starts over (CardWorkSite).
-   Generated timing: 4 blocks x 3s, then a 2.5s pause on the finished building. */
-.cz-trolley,.cz-hoist,.cz-carry,.cz-floor{animation-duration:14.5s;animation-iteration-count:infinite;animation-delay:var(--cz-delay,0s)}
-.cz-trolley{animation-name:cz-trolley;animation-timing-function:ease-in-out}
-.cz-hoist{animation-name:cz-hoist;animation-timing-function:ease-in-out}
-.cz-carry{animation-name:cz-carry;animation-timing-function:steps(1,end)}
-@keyframes cz-trolley{0.00%{transform:translateX(0px)}2.48%{transform:translateX(0px)}9.31%{transform:translateX(100px)}12.41%{transform:translateX(100px)}13.66%{transform:translateX(100px)}15.52%{transform:translateX(100px)}19.66%{transform:translateX(0px)}20.69%{transform:translateX(0px)}23.17%{transform:translateX(0px)}30.00%{transform:translateX(100px)}33.10%{transform:translateX(100px)}34.34%{transform:translateX(100px)}36.21%{transform:translateX(100px)}40.34%{transform:translateX(0px)}41.38%{transform:translateX(0px)}43.86%{transform:translateX(0px)}50.69%{transform:translateX(100px)}53.79%{transform:translateX(100px)}55.03%{transform:translateX(100px)}56.90%{transform:translateX(100px)}61.03%{transform:translateX(0px)}62.07%{transform:translateX(0px)}64.55%{transform:translateX(0px)}71.38%{transform:translateX(100px)}74.48%{transform:translateX(100px)}75.72%{transform:translateX(100px)}77.59%{transform:translateX(100px)}81.72%{transform:translateX(0px)}82.76%{transform:translateX(0px)}100.00%{transform:translateX(0px)}}
-@keyframes cz-hoist{0.00%{transform:translateY(0px)}2.48%{transform:translateY(-34px)}9.31%{transform:translateY(-34px)}12.41%{transform:translateY(0px)}13.66%{transform:translateY(0px)}15.52%{transform:translateY(-34px)}19.66%{transform:translateY(-34px)}20.69%{transform:translateY(0px)}23.17%{transform:translateY(-34px)}30.00%{transform:translateY(-34px)}33.10%{transform:translateY(-9px)}34.34%{transform:translateY(-9px)}36.21%{transform:translateY(-34px)}40.34%{transform:translateY(-34px)}41.38%{transform:translateY(0px)}43.86%{transform:translateY(-34px)}50.69%{transform:translateY(-34px)}53.79%{transform:translateY(-18px)}55.03%{transform:translateY(-18px)}56.90%{transform:translateY(-34px)}61.03%{transform:translateY(-34px)}62.07%{transform:translateY(0px)}64.55%{transform:translateY(-34px)}71.38%{transform:translateY(-34px)}74.48%{transform:translateY(-27px)}75.72%{transform:translateY(-27px)}77.59%{transform:translateY(-34px)}81.72%{transform:translateY(-34px)}82.76%{transform:translateY(0px)}100.00%{transform:translateY(0px)}}
-@keyframes cz-carry{0.00%{opacity:1}13.63%{opacity:1}13.66%{opacity:0}20.67%{opacity:0}20.69%{opacity:1}34.32%{opacity:1}34.34%{opacity:0}41.36%{opacity:0}41.38%{opacity:1}55.01%{opacity:1}55.03%{opacity:0}62.05%{opacity:0}62.07%{opacity:1}75.70%{opacity:1}75.72%{opacity:0}82.74%{opacity:0}82.76%{opacity:1}100.00%{opacity:1}}
-.cz-floor-0{animation-name:cz-floor-0;animation-timing-function:steps(1,end)}
-@keyframes cz-floor-0{0%{opacity:0}13.66%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
-.cz-floor-1{animation-name:cz-floor-1;animation-timing-function:steps(1,end)}
-@keyframes cz-floor-1{0%{opacity:0}34.34%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
-.cz-floor-2{animation-name:cz-floor-2;animation-timing-function:steps(1,end)}
-@keyframes cz-floor-2{0%{opacity:0}55.03%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
-.cz-floor-3{animation-name:cz-floor-3;animation-timing-function:steps(1,end)}
-@keyframes cz-floor-3{0%{opacity:0}75.72%{opacity:1}99.9%{opacity:1}100%{opacity:0}}
-/* The other card crews. .cz-a marks every moving part; each card sets --cz-delay so they run out of step. */
-.cz-a { animation-iteration-count: infinite; animation-delay: var(--cz-delay, 0s); transform-box: fill-box; }
-/* Bulldozer: 8s push-and-back, three pushes build the pile (24s). */
-.cz-dz-move { animation: cz-dz-move 8s ease-in-out infinite; animation-delay: var(--cz-delay, 0s); }
-@keyframes cz-dz-move { 0%, 10% { transform: translateX(0); } 55%, 60% { transform: translateX(100px); } 95%, 100% { transform: translateX(0); } }
-.cz-dz-load { transform-origin: 0 100%; animation: cz-dz-load 8s linear infinite; animation-delay: var(--cz-delay, 0s); }
-@keyframes cz-dz-load { 0%, 10% { transform: scale(.3); } 57% { transform: scale(1); } 58%, 96% { transform: scale(0); } 100% { transform: scale(.3); } }
-.cz-dz-pile { transform-origin: 50% 100%; animation: cz-dz-pile 24s steps(1, end) infinite; animation-delay: var(--cz-delay, 0s); }
-@keyframes cz-dz-pile { 0% { transform: scale(0); } 19.3% { transform: scale(.55, .45); } 52.6% { transform: scale(.8, .75); } 86% { transform: scale(1); } 99.9% { transform: scale(1); } 100% { transform: scale(0); } }
-/* Roller: drives right at a steady pace with the pavement growing behind it, pauses, the strip clears, it backs up. */
-.cz-rl-move { animation: cz-rl-move 9s ease-in-out infinite; animation-delay: var(--cz-delay, 0s); }
-@keyframes cz-rl-move { 0%, 8% { transform: translateX(0); animation-timing-function: linear; } 70%, 80% { transform: translateX(120px); } 100% { transform: translateX(0); } }
-.cz-rl-pave { transform-origin: 0 50%; animation: cz-rl-pave 9s linear infinite; animation-delay: var(--cz-delay, 0s); }
-@keyframes cz-rl-pave { 0%, 8% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(.73); opacity: 1; } 80% { transform: scaleX(.73); opacity: 1; } 86%, 100% { transform: scaleX(.73); opacity: 0; } }
-/* Cement mixer: the drum turns all the time; concrete pours for most of a 10s cycle while the form fills. */
-.cz-mx-turn { animation: cz-mx-turn 1.6s linear infinite; }
-@keyframes cz-mx-turn { from { transform: translateX(0); } to { transform: translateX(-9px); } }
-.cz-mx-fill { transform-origin: 50% 100%; animation: cz-mx-fill 10s linear infinite; animation-delay: var(--cz-delay, 0s); }
-@keyframes cz-mx-fill { 0%, 10% { transform: scaleY(0); } 80%, 97% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
-.cz-mx-pour { animation: cz-mx-pour 10s steps(1, end) infinite; animation-delay: var(--cz-delay, 0s); }
-@keyframes cz-mx-pour { 0% { opacity: 0; } 10% { opacity: 1; } 80%, 100% { opacity: 0; } }
-.cz-mx-drop { animation: cz-mx-drop .9s ease-in infinite; transform-box: view-box; }
-@keyframes cz-mx-drop { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(-6px, 10px); opacity: .2; } }
+/* Rush cards with no date yet (UndatedCardScene): the crane's sign sways; the forklift raises its sign and the flatbed
+   drives in and parks once, when the card scrolls into view (.uc-on), then they hold still. */
+.uc-sway { transform-origin: 50% 0; animation: uc-sway 6s ease-in-out infinite; }
+@keyframes uc-sway { 0%, 100% { transform: rotate(1.5deg); } 50% { transform: rotate(-1.5deg); } }
+.uc-lift { transition: transform 2.6s cubic-bezier(.45, 0, .25, 1) .4s; }
+.uc-on .uc-lift { transform: translateY(var(--lift)); }
+.uc-truck { left: -240px; transition: left 3.2s cubic-bezier(.2, .6, .3, 1) .3s; }
+.uc-truck.uc-from-right { left: calc(100% + 20px); }
+.uc-on .uc-truck { left: calc(50% - 110px); }
+.uc-blink { animation: uc-blink 1.8s steps(1) infinite; }
+@keyframes uc-blink { 50% { opacity: .2; } }
 .caret { display: inline-block; width: .08em; height: .9em; margin-left: .06em; background: var(--color-maize); vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .rise > span > span, .caret { animation: none !important; }
-  .cz-trolley, .cz-hoist, .cz-carry { animation: none !important; } .cz-carry { opacity: 0; } .cz-floor { animation: none !important; opacity: 1; }
-  /* Still pictures of finished work: a full pile, a paved strip, a filled form. */
-  .cz-a { animation: none !important; } .cz-dz-load, .cz-mx-pour { opacity: 0; } .cz-rl-pave { transform: scaleX(.73); }
+  /* The card machines start where they finish: sign hanging still, forks up, truck parked. */
+  .uc-sway, .uc-blink { animation: none !important; }
+  .uc-lift { transform: translateY(var(--lift)); }
+  .uc-truck, .uc-truck.uc-from-right { left: calc(50% - 110px); }
   *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
