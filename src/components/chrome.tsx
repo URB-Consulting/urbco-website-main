@@ -137,6 +137,12 @@ export function Footer() {
           <span className="max-w-[420px] text-sm leading-relaxed text-dim">
             Affiliated with the {site.affiliations.slice(0, -1).join(", ")} and {site.affiliations.at(-1)}
           </span>
+          <div className="mt-2 flex items-end gap-7">
+            {site.affiliationLogos.map((l) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={l.src} src={l.src} alt={l.name} className="h-12 w-auto opacity-90 sm:h-14" />
+            ))}
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-x-14 gap-y-0 text-sm sm:gap-y-3 sm:grid-cols-3">
           {[{ href: "/", label: "Home" }, ...nav, joinLink].map((n) => <Link key={n.href} href={n.href} className="py-2 text-sub hover:text-maize sm:py-0">{n.label}</Link>)}
