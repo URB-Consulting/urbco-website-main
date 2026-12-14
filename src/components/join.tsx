@@ -62,7 +62,7 @@ function EventCard({ e, align, state, n = 0 }: { e: RushEvent; align: "left" | "
   const tag = state === "next" ? "Next up" : e.optional ? "Optional" : e.name === "Application Due" ? "Deadline" : null;
   const hidden = isHidden(e);
   return (
-    <div className={`relative w-full max-w-[460px] overflow-hidden rounded-[20px] border bg-panel ${state === "next" ? "border-maize shadow-[0_0_0_6px_rgba(255,203,5,.12)]" : "border-line"}`}>
+    <div className={`relative w-full max-w-[460px] overflow-hidden rounded-[20px] border bg-panel ${hidden ? "min-h-[184px]" : ""} ${state === "next" ? "border-maize shadow-[0_0_0_6px_rgba(255,203,5,.12)]" : "border-line"}`}>
     {hidden && <UndatedCardScene n={n} />}
     <div
       aria-hidden={hidden || undefined}

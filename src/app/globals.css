@@ -61,15 +61,22 @@ html.lenis, html.lenis body { height: auto; }
 
 @keyframes snap { from { transform: scale(1.18); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes blink { 50% { opacity: 0; } }
-/* Rush cards with no date yet (UndatedCardScene): the crane's sign sways; the forklift raises its sign and the flatbed
-   drives in and parks once, when the card scrolls into view (.uc-on), then they hold still. */
+/* Rush cards with no date yet (UndatedCardScene). The crane's sign sways. Once the card scrolls into view (.uc-on)
+   the forklift raises its sign and holds it, and the flatbed drives in, parks, and later drives on; both repeat slowly. */
 .uc-sway { transform-origin: 50% 0; animation: uc-sway 6s ease-in-out infinite; }
 @keyframes uc-sway { 0%, 100% { transform: rotate(1.5deg); } 50% { transform: rotate(-1.5deg); } }
-.uc-lift { transition: transform 2.6s cubic-bezier(.45, 0, .25, 1) .4s; }
-.uc-on .uc-lift { transform: translateY(var(--lift)); }
-.uc-truck { left: -240px; transition: left 3.2s cubic-bezier(.2, .6, .3, 1) .3s; }
+.uc-on .uc-lift { animation: uc-lift 20s cubic-bezier(.45, 0, .25, 1) .4s infinite both; }
+@keyframes uc-lift { 0% { transform: none; } 13%, 86% { transform: translateY(var(--lift)); } 96%, 100% { transform: none; } }
+.uc-truck { left: -240px; }
 .uc-truck.uc-from-right { left: calc(100% + 20px); }
-.uc-on .uc-truck { left: calc(50% - 110px); }
+.uc-on .uc-truck { animation: uc-drive 24s .3s infinite both; }
+.uc-on .uc-truck.uc-from-right { animation-name: uc-drive-r; }
+@keyframes uc-drive { 0% { left: -240px; animation-timing-function: cubic-bezier(.2, .6, .3, 1); } 14%, 86% { left: calc(50% - 110px); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 100% { left: calc(100% + 20px); } }
+@keyframes uc-drive-r { 0% { left: calc(100% + 20px); animation-timing-function: cubic-bezier(.2, .6, .3, 1); } 14%, 86% { left: calc(50% - 110px); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 100% { left: -240px; } }
+/* The wheels turn on the same timing as the drive, so they stop when the truck does. */
+.uc-wheel { transform-box: fill-box; transform-origin: center; }
+.uc-on .uc-wheel { animation: uc-roll 24s .3s infinite both; }
+@keyframes uc-roll { 0% { transform: rotate(0); animation-timing-function: cubic-bezier(.2, .6, .3, 1); } 14%, 86% { transform: rotate(1080deg); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 100% { transform: rotate(2160deg); } }
 .uc-blink { animation: uc-blink 1.8s steps(1) infinite; }
 @keyframes uc-blink { 50% { opacity: .2; } }
 .caret { display: inline-block; width: .08em; height: .9em; margin-left: .06em; background: var(--color-maize); vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
@@ -77,7 +84,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .rise > span > span, .caret { animation: none !important; }
   /* The card machines start where they finish: sign hanging still, forks up, truck parked. */
-  .uc-sway, .uc-blink { animation: none !important; }
+  .uc-sway, .uc-blink, .uc-lift, .uc-truck, .uc-wheel { animation: none !important; }
   .uc-lift { transform: translateY(var(--lift)); }
   .uc-truck, .uc-truck.uc-from-right { left: calc(50% - 110px); }
   *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }

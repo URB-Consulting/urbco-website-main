@@ -86,8 +86,8 @@ export function Cone({ className }: { className?: string }) {
 
 // ---------- Rush cards with no date yet ----------
 // One of three machines holds the card's "Details coming soon" sign: a crane hangs it from its hook, a forklift
-// raises it, or a flatbed drives it in and parks. The forklift and truck play once, when the card scrolls into view,
-// then hold still; the crane's sign sways gently. Timing lives in globals.css (.uc-*).
+// raises it, or a flatbed drives it in and parks. The forklift and truck start when the card scrolls into view, then
+// hold for most of a slow cycle before going again; the crane's sign sways gently. Timing lives in globals.css (.uc-*).
 
 const sign = "whitespace-nowrap rounded-full border border-maize/60 bg-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[.06em] text-fg";
 const Sign = ({ className = "" }: { className?: string }) => <span className={`${sign} ${className}`}>Details coming soon</span>;
@@ -97,20 +97,24 @@ const Ground = () => <span aria-hidden className="absolute inset-x-0 bottom-[10p
 function CraneScene({ flip }: { flip: boolean }) {
   // Pattern ids must be unique: each card renders twice (phone and desktop), and a pattern inside the hidden copy would not paint.
   const id = useId().replace(/:/g, "");
-  const side = flip ? "left-7" : "right-7";
+  // Positions on the mast's side, written out in full so Tailwind finds them.
+  const at = flip ? { weight: "left-4", mast: "left-[42px]", peak: "left-[41px]", cab: "left-[54px]" } : { weight: "right-4", mast: "right-[42px]", peak: "right-[41px]", cab: "right-[54px]" };
   return (
     <>
       <Ground />
-      <svg aria-hidden className="absolute inset-x-0 top-[10px] h-[8px] w-full">
+      {/* Jib: a lattice beam inset from the card's edges, with the counterweight on the mast's short end. */}
+      <svg aria-hidden className="absolute inset-x-4 top-[14px] h-[8px] w-[calc(100%-2rem)]">
         <defs>
           <pattern id={`jib${id}`} width="16" height="8" patternUnits="userSpaceOnUse">
             <rect width="16" height="8" fill="var(--color-maize)" />
             <path d="M0 1.5L8 6.5L16 1.5" stroke="var(--color-ink)" strokeOpacity=".75" strokeWidth="1.3" fill="none" />
           </pattern>
         </defs>
-        <rect width="100%" height="8" fill={`url(#jib${id})`} />
+        <rect width="100%" height="8" rx="2" fill={`url(#jib${id})`} />
       </svg>
-      <svg aria-hidden className={`absolute bottom-[10px] top-[4px] w-[10px] ${side}`}>
+      <span aria-hidden className={`absolute top-[22px] h-[14px] w-[18px] rounded-b-[3px] bg-maize/75 [background-image:repeating-linear-gradient(90deg,transparent_0_5px,rgba(10,12,16,.45)_5px_6px)] ${at.weight}`} />
+      {/* Mast, from the ground up through the jib, with a peak and tie lines above it. */}
+      <svg aria-hidden className={`absolute bottom-[10px] top-[8px] w-[10px] ${at.mast}`}>
         <defs>
           <pattern id={`mast${id}`} width="10" height="12" patternUnits="userSpaceOnUse">
             <rect width="10" height="12" fill="var(--color-maize)" fillOpacity=".9" />
@@ -119,17 +123,18 @@ function CraneScene({ flip }: { flip: boolean }) {
         </defs>
         <rect width="10" height="100%" fill={`url(#mast${id})`} />
       </svg>
-      {/* Cab under the jib, beside the mast, and the counterweight on the jib's short end. */}
-      <span aria-hidden className={`absolute top-[18px] flex h-3 w-3 items-center justify-center rounded-[3px] bg-maize ${flip ? "left-[38px]" : "right-[38px]"}`}>
-        <span className="h-1.5 w-1.5 rounded-[1px] bg-ink/80" />
+      <span aria-hidden className={`absolute top-[3px] h-0 w-0 border-x-[6px] border-b-[11px] border-x-transparent border-b-maize ${at.peak}`} />
+      {/* Cab just under the jib, on the working side of the mast. */}
+      <span aria-hidden className={`absolute top-[22px] flex h-[13px] w-[14px] items-center justify-center rounded-[3px] bg-maize ${at.cab}`}>
+        <span className="h-[6px] w-[7px] rounded-[1px] bg-ink/80" />
       </span>
-      <span aria-hidden className={`absolute top-[18px] h-3 w-4 rounded-sm bg-maize/75 ${flip ? "left-1" : "right-1"}`} />
-      {/* Trolley, cable, hook and the sign, swaying a little. */}
-      <span className="absolute left-1/2 top-[16px] flex h-[calc(50%-16px)] -translate-x-1/2 flex-col items-center">
-        <span aria-hidden className="h-[5px] w-4 rounded-sm bg-maize" />
+      {/* Trolley, cable, hook block and the sign, swaying a little. The sign hangs a bit below the middle of the card. */}
+      <span className="absolute left-1/2 top-[20px] flex h-[calc(58%-20px)] -translate-x-1/2 flex-col items-center">
+        <span aria-hidden className="h-[5px] w-5 rounded-sm bg-maize" />
         <span className="uc-sway flex flex-1 flex-col items-center">
-          <span aria-hidden className="w-px flex-1 bg-maize/90" />
-          <span aria-hidden className="h-2 w-3 rounded-b-full border-2 border-t-0 border-maize" />
+          <span aria-hidden className="flex w-[5px] flex-1 justify-between"><span className="w-px bg-maize/90" /><span className="w-px bg-maize/90" /></span>
+          <span aria-hidden className="flex h-[9px] w-[14px] items-center justify-center rounded-[2px] bg-maize"><span className="h-[3px] w-[3px] rounded-full bg-ink/80" /></span>
+          <span aria-hidden className="h-[7px] w-[9px] rounded-b-full border-2 border-t-0 border-maize" />
           <Sign className="-mt-px" />
         </span>
       </span>
@@ -145,7 +150,9 @@ function Forklift({ className }: { className?: string }) {
       <rect x="12" y="44" width="64" height="22" rx="3" fill="currentColor" />
       <path d="M22 44V13H56L66 44" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
       <rect x="18" y="9" width="42" height="5" rx="2" fill="currentColor" />
-      <rect x="28" y="30" width="14" height="14" rx="2" fill="currentColor" fillOpacity=".6" />
+      <rect x="28" y="34" width="12" height="10" rx="2" fill="currentColor" fillOpacity=".6" />
+      <rect x="31" y="25" width="10" height="12" rx="3" fill="currentColor" fillOpacity=".9" />
+      <circle cx="36" cy="20" r="4" fill="currentColor" fillOpacity=".9" />
       <path d="M50 44L56 30" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
       <rect x="76" y="48" width="8" height="8" fill="currentColor" />
       <rect x="84" y="2" width="5" height="78" rx="1" fill="currentColor" />
@@ -182,7 +189,14 @@ function Flatbed({ className }: { className?: string }) {
       <path d="M172 20H190L202 33H172Z" fill="var(--color-ink)" fillOpacity=".8" />
       <rect x="208" y="38" width="4" height="5" rx="1" fill="currentColor" />
       <circle className="uc-blink" cx="178" cy="13" r="3" fill="currentColor" />
-      {[32, 58, 188].map((x) => <g key={x}><circle cx={x} cy="52" r="9" fill="currentColor" /><circle cx={x} cy="52" r="4" fill="var(--color-ink)" fillOpacity=".75" /></g>)}
+      {[32, 58, 188].map((x) => (
+        <g key={x} className="uc-wheel">
+          <circle cx={x} cy="52" r="9" fill="currentColor" />
+          <circle cx={x} cy="52" r="5.5" fill="var(--color-ink)" fillOpacity=".75" />
+          <path d={`M${x - 5.5} 52H${x + 5.5}M${x} 46.5V57.5`} stroke="currentColor" strokeWidth="1.6" />
+          <circle cx={x} cy="52" r="1.8" fill="currentColor" />
+        </g>
+      ))}
     </svg>
   );
 }
