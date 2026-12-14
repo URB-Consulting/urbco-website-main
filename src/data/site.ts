@@ -6,6 +6,7 @@ export const site = {
   // Shown in the footer on every page, under "@ The University of Michigan".
   affiliations: ["School of Information", "College of Engineering", "Taubman College"],
   // Footer logos, in the same order (maize-and-white versions for the dark footer).
+  // Each file is scaled so its block M is the same size and padded to the same height, so the M's line up.
   affiliationLogos: [
     { name: "University of Michigan School of Information", src: "/images/schools/umsi.png" },
     { name: "Michigan Engineering", src: "/images/schools/engineering.png" },
