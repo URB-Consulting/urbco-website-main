@@ -57,6 +57,8 @@ function PlaneIcon({ className }: { className?: string }) {
 
 // Events without a date yet show blurred, with a "Details coming soon" label over them.
 const isHidden = (e: RushEvent) => !e.date;
+// A small number from the event name, so each blurred card gets its own crane timing and direction.
+const seedOf = (name: string) => [...name].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7);
 
 function EventCard({ e, align, state }: { e: RushEvent; align: "left" | "right"; state: "next" | "done" | "upcoming" }) {
   const tag = state === "next" ? "Next up" : e.optional ? "Optional" : e.name === "Application Due" ? "Deadline" : null;
@@ -66,7 +68,7 @@ function EventCard({ e, align, state }: { e: RushEvent; align: "left" | "right";
     {hidden && (
       <span className="absolute inset-0 z-10 flex items-center justify-center">
         <span className="rounded-full border border-line-2 bg-ink/80 px-4 py-2 font-mono text-[12px] uppercase tracking-[.06em] text-sub">Details coming soon</span>
-        <CardWorkSite seed={e.name.length} />
+        <CardWorkSite seed={seedOf(e.name)} />
       </span>
     )}
     <div

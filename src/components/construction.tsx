@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { TrainIcon } from "./join";
 
 // Top-down construction vehicles in the same style as the rush-line train and plane:
@@ -80,17 +81,144 @@ export function Cone({ className }: { className?: string }) {
   );
 }
 
-/** Little work site along the bottom of a rush card that has no date yet: cones at one end, a truck or roller working back and forth.
-    `seed` picks the vehicle and offsets the timing so neighbouring cards don't move in step. */
-export function CardWorkSite({ seed }: { seed: number }) {
-  const roller = seed % 2 === 1;
+/** One building block: a maize floor with two windows. */
+function Block({ x, y }: { x: number; y: number }) {
   return (
-    <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 block h-12 border-t border-line-2 bg-ink/70 text-maize">
-      <span className="absolute inset-x-0 top-1/2 border-t-2 border-dashed border-line-2" />
-      <span className="absolute right-3 top-1/2 flex -translate-y-1/2 gap-2"><Cone className="h-4 w-4" /><Cone className="h-4 w-4" /></span>
-      <span className="cz-card absolute top-1/2 -translate-y-1/2" style={{ animationDelay: `-${(seed * 2.3) % 9}s` }}>
-        {roller ? <Roller className="h-6 w-[46px]" /> : <DumpTruck className="h-6 w-12" />}
-      </span>
+    <g>
+      <rect x={x} y={y} width="16" height="9" rx="1" fill="currentColor" />
+      <rect x={x + 3} y={y + 3} width="3.5" height="3" rx=".5" fill="var(--color-ink)" fillOpacity="0.8" />
+      <rect x={x + 9.5} y={y + 3} width="3.5" height="3" rx=".5" fill="var(--color-ink)" fillOpacity="0.8" />
+    </g>
+  );
+}
+
+/** Side view of a tower crane building a four-floor block: the trolley picks a block off the pile, carries it over,
+    and lowers it onto the stack, then the finished building clears and it starts again (timing in globals.css, .cz-*). */
+function CraneSite({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  // Each crane needs its own clip id: the card is rendered twice (mobile and desktop), and a clip inside the hidden copy would not apply.
+  const clip = `cz-clip${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 200 64" className={className} style={style} fill="none" overflow="visible" aria-hidden>
+      <defs><clipPath id={clip}><rect x="-200" y="11" width="600" height="60" /></clipPath></defs>
+      <rect x="0" y="58" width="200" height="1.5" rx=".75" fill="currentColor" fillOpacity="0.45" />
+      {/* Supply pile */}
+      <Block x={3} y={49} /><Block x={6} y={40} />
+      {/* The building, one floor at a time */}
+      {[0, 1, 2, 3].map((i) => <g key={i} className={`cz-floor cz-floor-${i}`}><Block x={122} y={49 - 9 * i} /></g>)}
+      {/* Crane: lattice mast, jib with counterweight, cab and tie lines */}
+      <rect x="157" y="7" width="6" height="51" fill="currentColor" fillOpacity="0.9" />
+      <path d="M157 14L163 21M163 21L157 28M157 28L163 35M163 35L157 42M157 42L163 49M163 49L157 56" stroke="var(--color-ink)" strokeOpacity="0.7" strokeWidth="1.2" />
+      <path d="M160 0L156.5 6H163.5Z" fill="currentColor" />
+      <path d="M160 1L14 6.5M160 1L176 7" stroke="currentColor" strokeOpacity="0.6" strokeWidth=".8" />
+      <rect x="12" y="6" width="166" height="3" rx="1" fill="currentColor" />
+      <rect x="168" y="9" width="10" height="7" rx="1" fill="currentColor" fillOpacity="0.75" />
+      <rect x="151" y="10" width="7" height="7" rx="1.5" fill="currentColor" />
+      <rect x="152.5" y="11.5" width="3" height="3" rx=".5" fill="var(--color-ink)" fillOpacity="0.8" />
+      {/* Trolley, cable, hook and the block it's carrying */}
+      <g className="cz-trolley">
+        <rect x="26" y="8.5" width="8" height="3" rx="1" fill="currentColor" />
+        <g clipPath={`url(#${clip})`}>
+          <g className="cz-hoist">
+            <rect x="29.5" y="-40" width="1" height="86" fill="currentColor" fillOpacity="0.8" />
+            <path d="M27 46H33L31.5 48.5H28.5Z" fill="currentColor" />
+            <g className="cz-carry"><Block x={22} y={49} /></g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/** Bulldozer pushes dirt to the right; the pile it leaves grows over three pushes, then clears. */
+function DozerSite({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg viewBox="0 0 200 64" className={className} style={style} fill="none" overflow="visible" aria-hidden>
+      <rect x="0" y="58" width="200" height="1.5" rx=".75" fill="currentColor" fillOpacity="0.45" />
+      <path className="cz-a cz-dz-pile" d="M150 58Q167 36 190 58Z" fill="currentColor" fillOpacity="0.45" />
+      <g className="cz-a cz-dz-move">
+        <path className="cz-a cz-dz-load" d="M45 58Q52 46 62 58Z" fill="currentColor" fillOpacity="0.45" />
+        <rect x="2" y="48" width="38" height="10" rx="5" fill="currentColor" fillOpacity="0.6" />
+        {[7, 14, 21, 28, 35].map((x) => <circle key={x} cx={x} cy="53" r="2.4" fill="var(--color-ink)" fillOpacity="0.7" />)}
+        <rect x="6" y="35" width="28" height="13" rx="2" fill="currentColor" />
+        <rect x="10" y="23" width="14" height="12" rx="2" fill="currentColor" />
+        <rect x="12.5" y="25.5" width="9" height="6" rx="1" fill="var(--color-ink)" fillOpacity="0.8" />
+        <rect x="27" y="27" width="2.4" height="8" rx="1" fill="currentColor" />
+        <rect x="33" y="43" width="8" height="3" rx="1" fill="currentColor" />
+        <path d="M40 35Q47 46 45 58H40Z" fill="currentColor" />
+      </g>
+    </svg>
+  );
+}
+
+/** Road roller drives along and leaves smooth pavement behind it, then the strip clears and it backs up to start over. */
+function RollerSite({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg viewBox="0 0 200 64" className={className} style={style} fill="none" overflow="visible" aria-hidden>
+      {Array.from({ length: 33 }, (_, i) => <rect key={i} x={4 + i * 6} y="56.5" width="2.5" height="1.5" rx=".75" fill="currentColor" fillOpacity="0.35" />)}
+      <rect className="cz-a cz-rl-pave" x="2" y="55" width="168" height="4" rx="1" fill="currentColor" fillOpacity="0.75" />
+      <g className="cz-a cz-rl-move">
+        <circle cx="9" cy="51" r="6" fill="currentColor" />
+        <circle cx="9" cy="51" r="2.4" fill="var(--color-ink)" fillOpacity="0.7" />
+        <rect x="3" y="37" width="26" height="12" rx="2" fill="currentColor" />
+        <rect x="9" y="26" width="2" height="11" fill="currentColor" />
+        <rect x="5" y="24" width="16" height="2.5" rx="1" fill="currentColor" />
+        <rect x="14" y="30" width="6" height="7" rx="1" fill="currentColor" fillOpacity="0.7" />
+        <rect x="27" y="40" width="7" height="4" fill="currentColor" />
+        <circle cx="39" cy="49" r="9" fill="currentColor" />
+        <circle cx="39" cy="49" r="6" fill="var(--color-ink)" fillOpacity="0.55" />
+        <circle cx="39" cy="49" r="2" fill="currentColor" />
+      </g>
+    </svg>
+  );
+}
+
+/** Cement mixer: the drum turns and concrete pours down the chute until the foundation form is full. */
+function MixerSite({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  const drum = `cz-drum${useId().replace(/:/g, "")}`;
+  return (
+    <svg viewBox="0 0 200 64" className={className} style={style} fill="none" overflow="visible" aria-hidden>
+      <defs><clipPath id={drum}><ellipse cx="138" cy="35" rx="29" ry="11.5" transform="rotate(-10 138 35)" /></clipPath></defs>
+      <rect x="0" y="58" width="200" height="1.5" rx=".75" fill="currentColor" fillOpacity="0.45" />
+      {/* Foundation form, filling up */}
+      <rect x="56" y="45" width="40" height="13" rx="1" stroke="currentColor" strokeOpacity="0.8" strokeWidth="1.5" />
+      <rect className="cz-a cz-mx-fill" x="57.5" y="46.5" width="37" height="11.5" fill="currentColor" fillOpacity="0.6" />
+      {/* Concrete falling from the chute */}
+      <g className="cz-a cz-mx-pour">
+        {[0, 1, 2].map((i) => <circle key={i} className="cz-a cz-mx-drop" cx="93" cy="45" r="1.6" fill="currentColor" style={{ animationDelay: `calc(var(--cz-delay, 0s) - ${i * 0.3}s)` }} />)}
+      </g>
+      <path d="M108 40L95 44.5L96 46.5L109 43Z" fill="currentColor" />
+      {/* Truck: chassis, wheels, cab facing right */}
+      <rect x="104" y="47" width="72" height="5" rx="1" fill="currentColor" fillOpacity="0.8" />
+      {[116, 132, 180].map((x) => <g key={x}><circle cx={x} cy="53" r="5" fill="currentColor" /><circle cx={x} cy="53" r="2" fill="var(--color-ink)" fillOpacity="0.7" /></g>)}
+      <path d="M170 31H186L192 41V52H170Z" fill="currentColor" />
+      <path d="M175 34H185L189 41H175Z" fill="var(--color-ink)" fillOpacity="0.8" />
+      {/* Drum with turning stripes */}
+      <ellipse cx="138" cy="35" rx="29" ry="11.5" transform="rotate(-10 138 35)" fill="currentColor" />
+      <g clipPath={`url(#${drum})`}>
+        <g className="cz-a cz-mx-turn">
+          {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${92 + i * 9} 52L${100 + i * 9} 18H${104 + i * 9}L${96 + i * 9} 52Z`} fill="var(--color-ink)" fillOpacity="0.45" />)}
+        </g>
+      </g>
+      <rect x="160" y="40" width="10" height="7" fill="currentColor" />
+    </svg>
+  );
+}
+
+const scenes = [CraneSite, DozerSite, RollerSite, MixerSite];
+
+/** Little work site along the bottom of a rush card that has no date yet: cones at one end and, at the other, one of four
+    crews at work (crane, bulldozer, roller, cement mixer). `seed` picks the crew, mirrors some of them, and offsets the
+    timing so neighbouring cards don't move in step. Timing lives in globals.css (.cz-*). */
+export function CardWorkSite({ seed }: { seed: number }) {
+  const Scene = scenes[seed % scenes.length];
+  const flip = Math.floor(seed / scenes.length) % 2 === 1;
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 block h-[76px] border-t border-line-2 bg-ink/70 text-maize">
+      <span className={`absolute bottom-3 flex gap-2 ${flip ? "right-4" : "left-4"}`}><Cone className="h-4 w-4" /><Cone className="h-4 w-4" /></span>
+      <Scene
+        className={`absolute bottom-1.5 h-16 w-[200px] ${flip ? "left-3 -scale-x-100" : "right-3"}`}
+        style={{ ["--cz-delay" as string]: `-${((seed * 3.7) % 14.5).toFixed(1)}s` }}
+      />
     </span>
   );
 }
