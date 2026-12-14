@@ -137,10 +137,10 @@ export function Footer() {
           <span className="max-w-[420px] text-sm leading-relaxed text-dim">
             Affiliated with the {site.affiliations.slice(0, -1).join(", ")} and {site.affiliations.at(-1)}
           </span>
-          <div className="mt-2 flex items-end gap-7">
+          <div className="mt-2 flex items-start gap-7">
             {site.affiliationLogos.map((l) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={l.src} src={l.src} alt={l.name} className="h-12 w-auto opacity-90 sm:h-14" />
+              <img key={l.src} src={l.src} alt={l.name} className="h-14 w-auto opacity-90 sm:h-[72px]" />
             ))}
           </div>
         </div>
