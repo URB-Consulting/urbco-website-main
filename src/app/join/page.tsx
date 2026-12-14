@@ -6,7 +6,10 @@ import { RiseText } from "@/components/basics";
 import { RushLine, Typewriter } from "@/components/join";
 import { ConstructionZone } from "@/components/construction";
 
-export const metadata: Metadata = { title: "Join", description: "Rush URB Consulting. Any major, any year, no experience needed." };
+export const metadata: Metadata = {
+  title: "Join: Consulting Club Rush at UMich",
+  description: "Rush URB Consulting, a tech consulting club at the University of Michigan. Any major, any year, no experience needed.",
+};
 
 export default function JoinPage() {
   return (

@@ -5,7 +5,7 @@ import { buildMap } from "@/lib/usmap";
 import { Marquee, RiseText } from "@/components/basics";
 import { ProjectExplorer } from "@/components/projects";
 
-export const metadata: Metadata = { title: "Projects", description: "Strategy, product, and engineering work URB teams have delivered for clients." };
+export const metadata: Metadata = { title: "Projects", description: "Strategy, product, and engineering work URB Consulting teams at the University of Michigan have delivered for clients." };
 
 export default function ProjectsPage() {
   const map = buildMap(projects);
