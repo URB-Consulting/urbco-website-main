@@ -85,9 +85,9 @@ export function Cone({ className }: { className?: string }) {
 }
 
 // ---------- Rush cards with no date yet ----------
-// One of three machines holds the card's "Details coming soon" sign: a crane hangs it from its hook, a forklift
-// raises it, or a flatbed drives it in and parks. The forklift and truck start when the card scrolls into view, then
-// hold for most of a slow cycle before going again; the crane's sign sways gently. Timing lives in globals.css (.uc-*).
+// One of four machines holds the card's "Details coming soon" sign: a crane hangs it from its hook, a forklift
+// raises it, a flatbed drives it in and parks, or a digger lifts it on its arm. The forklift, truck and digger start
+// when the card scrolls into view, then hold for most of a slow cycle before going again; the crane's sign sways gently. Timing lives in globals.css (.uc-*).
 
 const sign = "whitespace-nowrap rounded-full border border-maize/60 bg-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[.06em] text-fg";
 const Sign = ({ className = "" }: { className?: string }) => <span className={`${sign} ${className}`}>Details coming soon</span>;
@@ -114,7 +114,7 @@ function CraneScene({ flip }: { flip: boolean }) {
       </svg>
       <span aria-hidden className={`absolute top-[22px] h-[14px] w-[18px] rounded-b-[3px] bg-maize/75 [background-image:repeating-linear-gradient(90deg,transparent_0_5px,rgba(10,12,16,.45)_5px_6px)] ${at.weight}`} />
       {/* Mast, from the ground up through the jib, with a peak and tie lines above it. */}
-      <svg aria-hidden className={`absolute bottom-[10px] top-[8px] w-[10px] ${at.mast}`}>
+      <svg aria-hidden className={`absolute top-[8px] h-[calc(100%-18px)] w-[10px] ${at.mast}`}>
         <defs>
           <pattern id={`mast${id}`} width="10" height="12" patternUnits="userSpaceOnUse">
             <rect width="10" height="12" fill="var(--color-maize)" fillOpacity=".9" />
@@ -213,17 +213,67 @@ function TruckScene({ flip }: { flip: boolean }) {
   );
 }
 
-const cardScenes = [CraneScene, ForkliftScene, TruckScene];
+/** Digger (excavator) seen from the side, facing right: tracks, house and cab. The arm is drawn separately so it can lift. */
+function DiggerBody({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 62" className={className} fill="none" aria-hidden>
+      <rect x="2" y="44" width="80" height="17" rx="8.5" fill="currentColor" fillOpacity=".6" />
+      {[11, 26, 41, 56, 71].map((x) => <circle key={x} cx={x} cy="52.5" r="4" fill="var(--color-ink)" fillOpacity=".7" />)}
+      <rect x="2" y="22" width="16" height="18" rx="3" fill="currentColor" fillOpacity=".75" />
+      <rect x="8" y="26" width="66" height="18" rx="3" fill="currentColor" />
+      <rect x="40" y="4" width="28" height="22" rx="3" fill="currentColor" />
+      <rect x="50" y="8" width="14" height="13" rx="1.5" fill="var(--color-ink)" fillOpacity=".8" />
+      <rect x="44" y="8" width="3" height="13" rx="1" fill="var(--color-ink)" fillOpacity=".45" />
+    </svg>
+  );
+}
+
+/** Boom, stick and bucket. The boom's pivot is at (6, 100); the sign hangs from the bucket at (151, 80). */
+function DiggerArm({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 170 110" className={className} fill="none" aria-hidden>
+      <path d="M20 104L72 50" stroke="currentColor" strokeOpacity=".6" strokeWidth="4" strokeLinecap="round" />
+      <path d="M6 100L98 14" stroke="currentColor" strokeWidth="10" strokeLinecap="round" />
+      <path d="M98 14L150 62" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+      <path d="M112 16L140 44" stroke="currentColor" strokeOpacity=".6" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="6" cy="100" r="3" fill="var(--color-ink)" fillOpacity=".7" />
+      <circle cx="98" cy="14" r="3" fill="var(--color-ink)" fillOpacity=".7" />
+      <path d="M143 57L161 60L159 75Q151 83 142 75Z" fill="currentColor" />
+      {[145, 150, 155].map((x) => <rect key={x} x={x} y="77" width="2.4" height="4" rx="1" fill="currentColor" />)}
+    </svg>
+  );
+}
+
+/** The digger raises the sign, hung from its bucket by a short chain, and the sign stays level as the arm turns. */
+function DiggerScene({ flip }: { flip: boolean }) {
+  return (
+    <>
+      <Ground />
+      <span className={`absolute bottom-[10px] left-1/2 block h-[150px] w-[248px] -translate-x-1/2 ${flip ? "-scale-x-100" : ""}`}>
+        <DiggerBody className="absolute bottom-0 left-0 h-[62px] w-[100px]" />
+        <span className="uc-dig absolute left-[66px] top-[18px] block h-[110px] w-[170px] origin-[6px_100px]">
+          <DiggerArm className="h-[110px] w-[170px]" />
+          <span className="uc-level absolute left-[151px] top-[79px] block origin-top-left">
+            <span aria-hidden className="absolute left-0 top-0 block h-3 w-px bg-maize/90" />
+            <Sign className={`absolute right-[-30px] top-3 ${flip ? "-scale-x-100" : ""}`} />
+          </span>
+        </span>
+      </span>
+    </>
+  );
+}
+
+const cardScenes = [CraneScene, ForkliftScene, TruckScene, DiggerScene];
 
 /** The machine and sign over a rush card that has no date yet. `n` counts the undated cards down the line, so
-    neighbours get different machines (crane, forklift, truck, then again mirrored). */
+    neighbours get different machines (crane, forklift, truck, digger, then round again), facing alternate ways. */
 export function UndatedCardScene({ n }: { n: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.6 });
   const Scene = cardScenes[n % cardScenes.length];
   return (
     <span ref={ref} className={`absolute inset-0 z-10 overflow-hidden text-maize ${seen ? "uc-on" : ""}`}>
-      <Scene flip={n % 2 === 1} />
+      <Scene flip={(n + Math.floor(n / cardScenes.length)) % 2 === 1} />
     </span>
   );
 }
