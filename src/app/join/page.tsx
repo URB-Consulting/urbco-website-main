@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { closedRush, majors, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
+import { closedRush, joinFaq, majors, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
 import { RiseText } from "@/components/basics";
 import { RushLine, Typewriter } from "@/components/join";
 import { ConstructionZone } from "@/components/construction";
 
-export const metadata: Metadata = { title: "Join", description: "Rush URB Consulting. Any major, any year, no experience needed." };
+export const metadata: Metadata = {
+  title: "Join: Consulting Club Rush at UMich",
+  description: "Rush URB Consulting, a tech consulting club at the University of Michigan. Any major, any year, no experience needed.",
+};
 
 export default function JoinPage() {
   return (
@@ -42,6 +45,32 @@ export default function JoinPage() {
             Our current members are majoring in <Typewriter words={majors} />
           </p>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8">
+        <h2 className="display pb-8 text-[clamp(40px,5vw,72px)]">Questions we get.</h2>
+        <div className="border-t border-line">
+          {joinFaq.map((f) => (
+            <details key={f.q} className="faq group border-b border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-bold tracking-[-0.02em] transition-colors hover:text-maize sm:text-2xl">
+                {f.q}
+                <span aria-hidden className="shrink-0 text-2xl text-maize transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="max-w-[760px] pb-7 text-lg leading-relaxed text-sub">{f.a}</p>
+            </details>
+          ))}
+        </div>
+        {/* The same questions as FAQ markup, so Google and its AI answers can read them directly. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: joinFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
       </section>
 
       {(() => {

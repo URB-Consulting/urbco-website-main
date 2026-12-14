@@ -6,7 +6,7 @@ import { clientAsks, clientQuote, partnerFaq, phases, services } from "@/data/co
 import { Marquee, Ph, Photo, Reveal, RiseText } from "@/components/basics";
 import { ServicePicker } from "@/components/clients";
 
-export const metadata: Metadata = { title: "Partner", description: "Strategy, software, and research projects from University of Michigan student teams." };
+export const metadata: Metadata = { title: "Partner", description: "Work with URB Consulting, a tech consulting club at the University of Michigan: strategy, software, and research projects from student teams." };
 
 export default function WorkWithUs() {
   const c = site.clientContact;

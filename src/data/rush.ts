@@ -68,3 +68,32 @@ export const majors = [
   "Urban Technology.", "Computer Science.", "Business.", "Industrial and Operations Engineering.",
   "Information Analysis.", "Environment.", "Economics.", "Civil Engineering.", "Mathematics.", "UX Design.",
 ];
+
+// Join-page FAQ: the questions rushees ask (also given to Google as FAQ markup). The rush answer
+// follows rushWhen and scheduleOut above, so it stays right from one semester to the next.
+export const joinFaq = [
+  {
+    q: "What is URB Consulting?",
+    a: "URB Consulting is a tech and urban consulting club at the University of Michigan, affiliated with the School of Information, College of Engineering and Taubman College. Members work on semester-long projects for real clients, from startups to companies like Adobe and the World Economic Forum, and go on treks to companies in New York and Chicago.",
+  },
+  {
+    q: "Is URB a tech consulting club or a business consulting club?",
+    a: "Both. Projects include go-to-market strategy, web and app builds, product strategy, data, UX, policy research and market entry.",
+  },
+  {
+    q: "Do I need consulting experience to join?",
+    a: "No. Any major, any year, no experience needed. New members get analyst training in resumes, communication and building decks before and during their first project.",
+  },
+  {
+    q: "What majors are in URB?",
+    a: "Members come from all over the university, including Urban Technology, Computer Science, Business, Industrial and Operations Engineering, Information Analysis, Economics, Civil Engineering, Mathematics, Environment and UX Design.",
+  },
+  {
+    q: "When is rush?",
+    a: `URB recruits at the start of each semester. The next rush is in ${rushWhen}. ${scheduleOut ? "The full schedule is above." : "The schedule will be posted on this page."}`,
+  },
+  {
+    q: "How does recruitment work?",
+    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two general meetings. Then you apply on this site. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
+  },
+];

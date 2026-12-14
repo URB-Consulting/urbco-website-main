@@ -4,7 +4,7 @@ import { avatar, eboard, teams, teamsTag, type Person } from "@/data/team";
 import { Ph, Photo, Reveal, RiseText } from "@/components/basics";
 import { IntroGlide } from "@/components/home";
 
-export const metadata: Metadata = { title: "Team", description: "The executive board and project teams behind URB Consulting." };
+export const metadata: Metadata = { title: "Team", description: "The executive board and project teams behind URB Consulting, a tech consulting club at the University of Michigan." };
 
 function Card({ p, square }: { p: Person; square?: boolean }) {
   return (
