@@ -78,7 +78,7 @@ export const joinFaq = [
   },
   {
     q: "Is URB a tech consulting club or a business consulting club?",
-    a: "Both. Projects include go-to-market strategy, web and app builds, product strategy, data, UX, policy research and market entry. Most of them sit where technology meets cities and real-world problems.",
+    a: "Both. Projects include go-to-market strategy, web and app builds, product strategy, data, UX, policy research and market entry.",
   },
   {
     q: "Do I need consulting experience to join?",
