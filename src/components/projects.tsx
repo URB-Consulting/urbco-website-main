@@ -45,13 +45,16 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
   const cityOk = (p: Project) => (insetCity ? p.city === insetCity : pin ? pin.cities.includes(p.city) : true);
   const domainOk = (p: Project) => domain === "All" || p.domain === domain;
   const shown = projects.filter((p) => domainOk(p) && cityOk(p));
-  const countFor = (cities: string[]) => projects.filter((p) => domainOk(p) && cities.includes(p.city)).length;
+  const countFor = (cities: string[]) => projects.filter((p) => cities.includes(p.city)).length;
   const showInset = !!map.inset && (pin === null || pin.cities.length > 1);
 
   const chip = (on: boolean) =>
     `min-h-[44px] rounded-full border px-4 text-sm font-medium transition-colors ${on ? "border-fg bg-fg text-ink" : "border-line-2 bg-panel text-fg hover:border-maize"}`;
 
+  // One filter at a time: picking a domain drops the city and picking a city drops the domain,
+  // so the number on a button or pin is always how many projects it shows.
   const clear = () => { setPinKey(null); setInsetCity(null); };
+  const pickDomain = (d: Domain | "All") => { clear(); setDomain(d); };
   // Picking a city jumps down to the filtered project grid.
   const toGrid = () => requestAnimationFrame(() => scrollToElement(document.getElementById("all")));
   const filterLabel = insetCity ? insetCity.split(",")[0] : pin?.label;
@@ -72,7 +75,7 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
               <svg viewBox={`0 0 ${map.w} ${map.h}`} className="absolute inset-0 h-full w-full" aria-hidden>
                 <path d={map.dots} stroke="#2a303a" strokeWidth={5.2} strokeLinecap="round" />
               </svg>
-              {map.pins.map((p) => <MapPin key={p.key} pin={p} n={countFor(p.cities)} on={pinKey === p.key} onPick={() => { setInsetCity(null); if (pinKey === p.key) setPinKey(null); else { setPinKey(p.key); toGrid(); } }} />)}
+              {map.pins.map((p) => <MapPin key={p.key} pin={p} n={countFor(p.cities)} on={pinKey === p.key} onPick={() => { setDomain("All"); setInsetCity(null); if (pinKey === p.key) setPinKey(null); else { setPinKey(p.key); toGrid(); } }} />)}
             </div>
             {map.inset && (
               <div className={`flex flex-col gap-4 rounded-3xl border bg-ink p-5 transition-colors ${showInset && (pinKey || insetCity) ? "border-maize" : "border-line"}`}>
@@ -85,7 +88,7 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
                     <path d={map.inset.dots} stroke="#262b34" strokeWidth={4.4} strokeLinecap="round" />
                   </svg>
                   {map.inset.pins.map((p) => (
-                    <MapPin key={p.key} pin={p} small n={countFor(p.cities)} on={insetCity === p.key} onPick={() => { setPinKey(null); if (insetCity === p.key) setInsetCity(null); else { setInsetCity(p.key); toGrid(); } }} />
+                    <MapPin key={p.key} pin={p} small n={countFor(p.cities)} on={insetCity === p.key} onPick={() => { setDomain("All"); setPinKey(null); if (insetCity === p.key) setInsetCity(null); else { setInsetCity(p.key); toGrid(); } }} />
                   ))}
                 </div>
                 <p className="text-sm leading-relaxed text-sub">
@@ -103,7 +106,7 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by domain">
           {(["All", ...domains] as const).map((d) => (
-            <button key={d} className={chip(domain === d)} aria-pressed={domain === d} onClick={() => setDomain(d)}>
+            <button key={d} className={chip(domain === d && !filterLabel)} aria-pressed={domain === d && !filterLabel} onClick={() => pickDomain(d)}>
               {d} <span className="opacity-55">{d === "All" ? projects.length : projects.filter((p) => p.domain === d).length}</span>
             </button>
           ))}
@@ -141,7 +144,6 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
               </div>
             </a>
           ))}
-          {shown.length === 0 && <p className="text-sub">No projects match that filter yet.</p>}
         </div>
       </section>
 
