@@ -66,7 +66,7 @@ export default function Home() {
         <Reveal className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
           <span className="eyebrow !text-maize">Treks</span>
           <h2 className="display text-[clamp(44px,5vw,76px)]">We go where it&apos;s built.</h2>
-          <p className="text-lg leading-relaxed text-sub">Our second annual NYC trek: six companies in two days.</p>
+          <p className="text-lg leading-relaxed text-sub">Our annual NYC trek: six companies in two days.</p>
           <div className="flex flex-wrap gap-2">
             {nycTrek2026.map((c) => <span key={c} className="rounded-full border border-line-2 px-3.5 py-2 text-sm font-semibold">{c}</span>)}
           </div>
