@@ -30,7 +30,7 @@ export default function ApplyPage() {
           <p className="text-xl font-bold leading-snug tracking-[-0.02em] text-fg sm:text-2xl">
             To be considered, attend at least one <Link href="/join/" className="text-maize underline-offset-4 hover:underline">mass meeting</Link>.
           </p>
-          {site.applicationDeadline && <p className="text-lg text-sub">Due {site.applicationDeadline} at 11:59pm.</p>}
+          {site.applicationDeadline && <p className="text-lg text-sub">Due {site.applicationDeadline} at 11:59pm</p>}
         </div>
       </div>
       <ApplicationForm url={site.tallyUrl} background={site.tallyBackground} />
