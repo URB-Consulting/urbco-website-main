@@ -103,7 +103,7 @@ export const services = [
   {
     name: "Software",
     head: "Web platforms, maps, and internal tools",
-    gets: ["A working web tool your staff can use", "Source code and documentation", "UX research behind the design"],
+    gets: ["A working web tool your team can use", "Source code and documentation", "UX research behind the design"],
     projectId: "detroit-sustainability-map",
   },
   {

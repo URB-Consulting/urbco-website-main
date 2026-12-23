@@ -53,7 +53,7 @@ export default function AboutPage() {
       <section className="border-t border-line bg-[#0a0c10]">
         <div className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-10">
-            <h2 className="display text-[clamp(44px,6vw,88px)]">{teamsTag} project teams</h2>
+            <h2 className="display text-[clamp(44px,6vw,88px)]">{teamsTag} client teams</h2>
             <p className="max-w-[440px] text-lg leading-relaxed text-sub">
               Each team has one client, a project manager and three to five analysts.
             </p>
