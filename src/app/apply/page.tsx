@@ -28,7 +28,7 @@ export default function ApplyPage() {
         <h1 className="display text-[clamp(52px,8vw,96px)]">Apply to URB</h1>
         <p className="max-w-[600px] text-lg leading-relaxed text-sub">
           {site.applicationDeadline && <><span className="font-semibold text-fg">Due {site.applicationDeadline} at 11:59pm.</span> </>}
-          You also need to come to at least one <Link href="/join/" className="font-semibold text-maize underline-offset-4 hover:underline">mass meeting</Link>. Have a headshot and a project you&apos;re proud of ready to upload.
+          To be considered, attend at least one <Link href="/join/" className="font-semibold text-maize underline-offset-4 hover:underline">mass meeting</Link>.
         </p>
       </div>
       <ApplicationForm url={site.tallyUrl} background={site.tallyBackground} />
