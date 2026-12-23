@@ -3,6 +3,7 @@
 import { scrollToElement } from "@/components/chrome";
 import { useMemo, useState } from "react";
 import { Photo } from "./basics";
+import { IntroGlide } from "./home";
 import { img } from "@/data/site";
 import type { Domain, Project } from "@/data/projects";
 import type { MapData, Pin } from "@/lib/usmap";
@@ -61,6 +62,8 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
 
   return (
     <>
+      {/* On laptops the photo fills the screen, so the page glides down to show the map is there. */}
+      <IntroGlide wideOnly duration={1.8}>
       <section className="border-y border-line bg-[#0a0c10]">
         <div className="mx-auto max-w-[1280px] px-4 py-20 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-5">
@@ -94,6 +97,7 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
           </div>
         </div>
       </section>
+      </IntroGlide>
       <section id="all" className="mx-auto max-w-[1280px] scroll-mt-24 px-4 pb-24 pt-20 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="display text-[clamp(44px,6vw,88px)]">All projects</h2>

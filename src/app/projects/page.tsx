@@ -3,6 +3,7 @@ import Link from "@/components/Lnk";
 import { domains, projects } from "@/data/projects";
 import { buildMap } from "@/lib/usmap";
 import { RiseText } from "@/components/basics";
+import { PhotoHero } from "@/components/photo-hero";
 import { ProjectExplorer } from "@/components/projects";
 
 export const metadata: Metadata = { title: "Projects", description: "Strategy, product, and engineering work URB Consulting teams at the University of Michigan have delivered for clients." };
@@ -11,10 +12,11 @@ export default function ProjectsPage() {
   const map = buildMap(projects);
   return (
     <>
-      <section className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-4 pb-12 pt-40 text-center sm:px-8">
-        <h1 className="display text-[clamp(72px,11vw,170px)] !leading-[.84]"><RiseText text="Projects" /></h1>
-      </section>
-      <div className="pb-12" />
+      <PhotoHero photo="projects-team" phone={{ height: "94.6vw", text: "69vw" }} alt="The Adobe project team in front of their presentation" className="mb-12">
+        <div className="relative mx-auto w-full max-w-[1280px] px-4 pb-6 sm:px-8">
+          <h1 className="display text-[clamp(76px,11vw,144px)] !leading-[.84]"><RiseText text="Projects" /></h1>
+        </div>
+      </PhotoHero>
 
       <ProjectExplorer projects={projects} domains={domains} map={map} />
 

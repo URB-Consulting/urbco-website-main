@@ -57,6 +57,23 @@ export function glideToCenter(el: HTMLElement, duration = 1.4) {
   return true;
 }
 
+/** A button that scrolls to a section of the same page, fast but eased. Instant for reduced motion. */
+export function JumpLink({ to, className, children }: { to: string; className?: string; children: React.ReactNode }) {
+  return (
+    <a href={`#${to}`} className={className} onClick={(e) => {
+      const el = document.getElementById(to);
+      if (!el || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      // The section's own top padding leaves room for the bar.
+      if (smooth) smooth.scrollTo(el, { duration: 0.9, easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), force: true });
+      else window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY);
+      // Keyboard users carry on from the section they jumped to.
+      el.tabIndex = -1;
+      el.focus({ preventScroll: true });
+    }}>{children}</a>
+  );
+}
+
 /** The URB cube: white letter faces with grey depth; turns maize when its link is hovered or focused. */
 export function Logo({ size = 44 }: { size?: number }) {
   const layer = (uri: string, cls: string) => (

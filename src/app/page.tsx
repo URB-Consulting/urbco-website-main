@@ -1,8 +1,9 @@
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
 import { heroShots, nycTrek2026, trekCards, testimonials, hackTheLease, community } from "@/data/content";
-import { PhotoMarquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
+import { LogoMarquee, PhotoMarquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
 import { DealtCards, IntroGlide, PhotoFrame, WorkRows } from "@/components/home";
+import { companyLogos } from "@/data/logos";
 import { featured, projects } from "@/data/projects";
 import { HeroStage, HeroHeadline } from "@/components/hero";
 
@@ -25,6 +26,7 @@ export default function Home() {
               : <Link href="/join/" className="btn btn-maize">How to join →</Link>}
             <Link href="/projects/" className="btn btn-ghost">See our work</Link>
           </div>
+          <p className="text-balance text-sm leading-relaxed text-dim">Affiliated with the {site.affiliations.slice(0, -1).join(", ")} and {site.affiliations.at(-1)}</p>
         </div>
       </HeroStage>
 
@@ -32,15 +34,27 @@ export default function Home() {
         <IntroGlide><PhotoFrame shots={heroShots} /></IntroGlide>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
-        <SectionHead
-          title="Recent clients"
-          aside={<Link href="/projects/" className="font-semibold text-maize underline-offset-4 hover:underline">All {projects.length} projects →</Link>}
-          className="pb-10"
-        />
-        <WorkRows items={featured} />
+      <section className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-14 px-4 py-28 sm:px-8">
+        <Reveal className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
+          <h2 className="display text-[clamp(44px,5vw,76px)]">Treks</h2>
+          <p className="text-lg leading-relaxed text-sub">Every fall we spend two days in New York visiting companies. In 2026 that was six:</p>
+          <div className="flex flex-wrap gap-2">
+            {nycTrek2026.map((c) => <span key={c} className="rounded-full border border-line-2 px-3.5 py-2 text-sm font-semibold">{c}</span>)}
+          </div>
+          <p className="pt-2 text-2xl font-extrabold tracking-[-0.03em]">Next up: <span className="text-[#ff5fa8]">Miami</span></p>
+        </Reveal>
+        <div className="min-w-0 flex-[1.3_1_480px] overflow-x-clip py-6"><DealtCards shots={trekCards} /></div>
       </section>
 
+      <section className="pb-28">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+          <SectionHead title="Where we've been" className="pb-10" />
+        </div>
+        <SlowOnHover className="flex flex-col gap-3">
+          <LogoMarquee items={companyLogos.slice(0, 14)} label="Companies where members have worked, row one" />
+          <LogoMarquee items={companyLogos.slice(14)} reverse label="Companies where members have worked, row two" />
+        </SlowOnHover>
+      </section>
 
       <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
         <Reveal className="grid overflow-hidden rounded-[28px] border border-line sm:grid-cols-[1.3fr_1fr]">
@@ -56,16 +70,14 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-14 px-4 pb-28 sm:px-8">
-        <Reveal className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
-          <h2 className="display text-[clamp(44px,5vw,76px)]">Treks</h2>
-          <p className="text-lg leading-relaxed text-sub">Every fall we spend two days in New York visiting companies. In 2026 that was six:</p>
-          <div className="flex flex-wrap gap-2">
-            {nycTrek2026.map((c) => <span key={c} className="rounded-full border border-line-2 px-3.5 py-2 text-sm font-semibold">{c}</span>)}
-          </div>
-          <p className="text-[15px] leading-relaxed text-dim">We&apos;ve also been to Chicago, AECOM, JPMorganChase, and Newlab in Brooklyn and Detroit. Next up: Miami.</p>
-        </Reveal>
-        <div className="min-w-0 flex-[1.3_1_480px] overflow-x-clip py-6"><DealtCards shots={trekCards} /></div>
+      <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
+        <SectionHead
+          small
+          title="Recent clients"
+          aside={<Link key="all" href="/projects/" className="font-semibold text-maize underline-offset-4 hover:underline">All {projects.length} projects →</Link>}
+          className="pb-6"
+        />
+        <WorkRows items={featured} />
       </section>
 
       <section className="pb-28">

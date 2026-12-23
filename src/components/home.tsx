@@ -1,20 +1,26 @@
 "use client";
 
 import Link from "@/components/Lnk";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { motion, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Photo } from "./basics";
 import type { Shot } from "@/data/content";
 import type { Project } from "@/data/projects";
 import { img } from "@/data/site";
 import { glideToCenter } from "./chrome";
 
-/* ---------- Page intro: hold on the headline, then glide down to this (homepage and Team page) ---------- */
+// Reduced motion, read after the page hydrates. Motion's own hook reads it during the first render, which then doesn't match the server's HTML.
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const onReduceChange = (cb: () => void) => { const m = window.matchMedia(REDUCE); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
+const useReducedMotion = () => useSyncExternalStore(onReduceChange, () => window.matchMedia(REDUCE).matches, () => false);
+
+/* ---------- Page intro: hold on the headline, then glide down to this (homepage, Team and Projects) ---------- */
 // Every time the page loads (reloads too), unless the visitor scrolls, taps or presses a key during the hold.
-export function IntroGlide({ children, hold = 1500 }: { children: ReactNode; hold?: number }) {
+// `wideOnly` leaves phones and tablets alone.
+export function IntroGlide({ children, hold = 1500, duration, wideOnly = false }: { children: ReactNode; hold?: number; duration?: number; wideOnly?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (window.location.hash) return;
+    if (window.location.hash || (wideOnly && !window.matchMedia("(min-width: 1024px)").matches)) return;
     // Every load starts at the top and plays the glide, reloads included: don't let the browser restore the old spot.
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
@@ -23,11 +29,11 @@ export function IntroGlide({ children, hold = 1500 }: { children: ReactNode; hol
     const t = setTimeout(() => {
       cancel();
       if (window.scrollY > 4 || !ref.current) return;
-      glideToCenter(ref.current);
+      glideToCenter(ref.current, duration);
     }, hold);
     events.forEach((e) => window.addEventListener(e, cancel, { passive: true }));
     return () => { cancel(); history.scrollRestoration = "auto"; };
-  }, [hold]);
+  }, [hold, duration, wideOnly]);
   return <div ref={ref}>{children}</div>;
 }
 
@@ -183,10 +189,10 @@ export function WorkRows({ items }: { items: Project[] }) {
           href={`/projects/#${p.id}`}
           onMouseEnter={() => setHov(i)}
           onFocus={() => setHov(i)}
-          className="group flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-line py-6 transition-colors hover:text-maize focus-visible:text-maize focus-visible:outline-none"
+          className="group flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-line py-4 transition-colors hover:text-maize focus-visible:text-maize focus-visible:outline-none"
         >
           <span className="eyebrow w-10">{String(i + 1).padStart(2, "0")}</span>
-          <span className="w-full text-[clamp(32px,3.7vw,50px)] font-extrabold leading-none tracking-[-0.05em] transition-transform duration-300 group-hover:translate-x-3 lg:w-[560px] lg:whitespace-nowrap">{p.partner}</span>
+          <span className="w-full text-[clamp(23px,2.2vw,30px)] font-extrabold leading-none tracking-[-0.04em] transition-transform duration-300 group-hover:translate-x-3 lg:w-[380px] lg:whitespace-nowrap">{p.partner}</span>
           <span className="min-w-[200px] flex-1 text-base text-sub">{p.short}</span>
           <span className="eyebrow">{p.domain}</span>
         </Link>
