@@ -10,6 +10,8 @@ export type Project = {
   /** Partner's website. null = no live site; the name shows without a link. */
   partnerUrl: string | null;
   domain: Domain;
+  /** Kind of work, shown on the homepage list. Same names as the services on the Partner page. */
+  work?: string;
   city: string;
   lat: number;
   lng: number;
@@ -86,6 +88,7 @@ export const projects: Project[] = [
     partnerUrl: "https://www.adobe.com",
     logo: "/images/clients/adobe.svg",
     domain: "Product",
+    work: "Product",
     city: "San Jose, CA", lat: 37.3382, lng: -121.8863,
     title: "Growing Adobe's AI Study Hub",
     short: "Student growth strategy for Adobe's AI study hub",
@@ -101,6 +104,7 @@ export const projects: Project[] = [
     partnerUrl: "https://www.weforum.org",
     logo: "/images/clients/wef.svg",
     domain: "Government",
+    work: "Research",
     ...NYC,
     title: "Brain Economy Playbook",
     short: "A brain-health playbook for cities",
@@ -116,6 +120,7 @@ export const projects: Project[] = [
     partnerUrl: null,
     logo: "/images/clients/throne.svg",
     domain: "Government",
+    work: "Strategy",
     city: "Washington, D.C.", lat: 38.9072, lng: -77.0369,
     title: "Restroom Operations Funding Playbook",
     short: "How cities can fund public restrooms",
@@ -130,6 +135,7 @@ export const projects: Project[] = [
     partnerUrl: "https://www.dronedeploy.com",
     logo: "/images/clients/dronedeploy.svg",
     domain: "Architecture",
+    work: "Strategy",
     city: "San Francisco, CA", lat: 37.7749, lng: -122.4194,
     title: "ADU Market-Entry GTM Strategy",
     short: "ADU market-entry strategy for California",
@@ -144,6 +150,7 @@ export const projects: Project[] = [
     partner: "City of Detroit",
     partnerUrl: "https://detroitmi.gov/government/mayors-office/office-sustainability",
     domain: "Government",
+    work: "Software",
     ...DETROIT,
     title: "Sustainability Resources Map",
     short: "Sustainability map for the Office of Sustainability",

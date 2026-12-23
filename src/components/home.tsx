@@ -194,7 +194,7 @@ export function WorkRows({ items }: { items: Project[] }) {
           <span className="eyebrow hidden w-10 sm:block">{String(i + 1).padStart(2, "0")}</span>
           <span className="flex-1 text-lg font-bold leading-tight tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-2 sm:w-[230px] sm:flex-none sm:text-xl lg:w-[300px]">{p.partner}</span>
           <span className="hidden min-w-0 flex-1 text-[15px] text-sub sm:block">{p.short}</span>
-          <span className="eyebrow">{p.domain}</span>
+          <span className="eyebrow">{p.work ?? p.domain}</span>
         </Link>
       ))}
       <div
