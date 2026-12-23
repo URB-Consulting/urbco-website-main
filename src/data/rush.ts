@@ -65,8 +65,8 @@ export const closedRush: RushEvent[] = [
   { name: "Optimization Challenge", date: null, time: null, place: null, description: "Solve a business problem in a small team with other rushees." },
   { name: "Community Service Social", date: null, time: null, place: null, description: "Volunteer alongside URB members." },
   { name: "Professional Development Event", date: null, time: null, place: null, description: "Work in a group to create and present a solution to a real urban technology problem." },
-  { name: "Optional Coffee Chats", date: null, time: "Times vary", place: "Locations vary", description: "An optional opportunity to speak with an URB member ahead of interviews.", optional: true },
-  { name: "Interviews", date: null, time: "Times vary", place: "Locations vary", description: "Individual interviews offered to qualified applicants so we can learn as much about you as we can." },
+  { name: "Optional Coffee Chats", date: null, time: "Times vary", place: "Locations vary", description: "Talk one-on-one with a URB member before interviews.", optional: true },
+  { name: "Interviews", date: null, time: "Times vary", place: "Locations vary", description: "One-on-one interviews for selected applicants." },
 ];
 
 // Index across openRush + closedRush (0-based). null = nothing highlighted.

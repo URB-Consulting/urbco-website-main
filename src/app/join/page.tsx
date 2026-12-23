@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { closedRush, joinFaq, majors, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
+import { closedRush, joinFaq, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
 import { RiseText } from "@/components/basics";
-import { RushLine, Typewriter } from "@/components/join";
+import { RushLine } from "@/components/join";
 import { ConstructionZone } from "@/components/construction";
 
 export const metadata: Metadata = {
@@ -15,9 +15,8 @@ export default function JoinPage() {
   return (
     <>
       <section className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-4 pb-16 pt-40 text-center sm:px-8">
-        <span className="eyebrow !text-maize">{site.recruitingTerm} recruitment</span>
-        <h1 className="display text-[clamp(72px,11vw,170px)] !leading-[.84]"><RiseText text="Join URB." accent="URB" /></h1>
-        <p className="max-w-[620px] text-lg leading-relaxed text-sub sm:text-xl">UMich&apos;s fastest-growing tech consulting club wants to get to know you! Any major, any year, no experience needed.</p>
+        <h1 className="display text-[clamp(72px,11vw,170px)] !leading-[.84]"><RiseText text="Join URB" /></h1>
+        <p className="max-w-[620px] text-lg leading-relaxed text-sub sm:text-xl">We recruit at the start of every semester. Any major, any year, no consulting experience needed.</p>
         <div className="flex flex-wrap justify-center gap-3">
           {site.applicationsOpen
             ? <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>
@@ -28,7 +27,7 @@ export default function JoinPage() {
 
       <section className="mx-auto max-w-[1100px] px-4 pb-28 sm:px-8">
         <h2 className="display pb-6 text-center text-[clamp(44px,6vw,88px)]">
-          {scheduleOut ? <>All aboard: the <span className="text-maize">{rushTerm} rush line.</span></> : <>{rushTerm} <span className="text-maize">Rush</span></>}
+          {scheduleOut ? <>{site.recruitingTerm} rush</> : <>{site.recruitingTerm} rush</>}
         </h2>
         {scheduleOut ? <RushLine open={openRush} closed={closedRush} nextUp={nextUp} /> : <ConstructionZone when={rushTerm} />}
       </section>
@@ -36,19 +35,16 @@ export default function JoinPage() {
       <section className="border-t border-line bg-[#0a0c10]">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-24 sm:px-8">
           <h2 className="display max-w-[1000px] text-[clamp(36px,4.6vw,64px)] !leading-[.95]">
-            Not familiar with urban tech? No problem! We look for <span className="text-maize">problem-solvers</span> from a wide variety of majors!
+            No urban tech background needed
           </h2>
           <p className="max-w-[760px] text-lg leading-relaxed text-sub">
-            We value members with unique perspectives, a bias to action, and an ambition to solve problems, regardless of major and level of familiarity with urban tech. We encourage anyone interested to apply!
-          </p>
-          <p className="text-[clamp(22px,2.6vw,32px)] font-medium tracking-tight">
-            Our current members are majoring in <Typewriter words={majors} />
+            We look for people who solve problems and follow through. New members get training in research, communication and building decks before and during their first project.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8">
-        <h2 className="display pb-8 text-[clamp(40px,5vw,72px)]">Questions we get.</h2>
+        <h2 className="display pb-8 text-[clamp(40px,5vw,72px)]">Common questions</h2>
         <div className="border-t border-line">
           {joinFaq.map((f) => (
             <details key={f.q} className="faq group border-b border-line">

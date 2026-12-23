@@ -42,7 +42,9 @@ export const site = {
   // and /apply shows a holding message instead of the form. Set tallyUrl to the new form, then flip this.
   applicationsOpen: false,
   applyUrl: "/apply/",
-  tallyUrl: "https://tally.so/r/9qKRqV",
+  tallyUrl: "https://tally.so/r/J1Ryvr",
+  // Background of the card the form sits on. Match it to the background set in Tally's design settings.
+  tallyBackground: "#0e1117",
   interestFormUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSe_oYZDCmPuZW4uZrw5hjEQI5K_2umwy_V5C0tYw4y9y3a5Qw/viewform",
 

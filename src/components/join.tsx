@@ -209,7 +209,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
       <div ref={finalRef} className="flex flex-col gap-3 pb-2 lg:items-center lg:text-center">
         <span className="relative -ml-[6px] flex h-14 w-14 items-center justify-center rounded-2xl bg-maize text-2xl font-black text-ink lg:ml-0" aria-hidden>✓</span>
         <span className="eyebrow pt-2 !text-maize">Final destination</span>
-        <span className="display text-[clamp(40px,5vw,72px)]">Decisions released.<br />Welcome to URB!</span>
+        <span className="display text-[clamp(40px,5vw,72px)]">Decisions released<br />Welcome to URB</span>
       </div>
     </div>
   );

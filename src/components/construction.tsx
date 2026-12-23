@@ -314,7 +314,7 @@ export function ConstructionZone({ when }: { when: string }) {
 
       <div className="relative flex flex-col items-center gap-4 px-6 pb-4 pt-10 text-center">
         <span className="eyebrow !text-maize">Under construction</span>
-        <h3 className="display text-[clamp(40px,5.4vw,76px)] !leading-[.9] text-fg">Rush schedule<br /><span className="text-maize">coming soon.</span></h3>
+        <h3 className="display text-[clamp(40px,5.4vw,76px)] !leading-[.9] text-fg">Rush schedule<br />coming soon</h3>
         <p className="max-w-[520px] text-base leading-relaxed text-sub sm:text-lg">
           Our crew is laying the track for {when} rush. Check back soon for the full schedule.
         </p>
