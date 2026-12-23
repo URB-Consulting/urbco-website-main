@@ -104,7 +104,7 @@ export const joinFaq = [
   },
   {
     q: "When is rush?",
-    a: `URB recruits at the start of each semester. The next rush is in ${rushWhen}. ${scheduleOut ? "The open rush schedule is above. Dates may still change." : "The schedule will be posted on this page."}`,
+    a: `URB recruits at the start of each semester. The next rush is in ${rushWhen}. ${scheduleOut ? "The open rush schedule is above." : "The schedule will be posted on this page."}`,
   },
   {
     q: "How does recruitment work?",

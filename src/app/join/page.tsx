@@ -22,7 +22,7 @@ export default function JoinPage() {
             ? <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>
             : <span className="btn cursor-default border border-maize/40 bg-maize/10 text-maize">Applications open {site.applicationsOpenOn ?? rushWhen}</span>}
         </div>
-        <span className="pt-4 text-lg font-semibold text-fg">{scheduleOut ? `Applications due ${site.applicationDeadline ?? `${rushWhen}, exact date TBA`} · dates may change` : "Schedule coming soon"}</span>
+        <span className="pt-4 text-lg font-semibold text-fg">{scheduleOut ? `Applications due ${site.applicationDeadline ? `${site.applicationDeadline}, 11:59pm` : `${rushWhen}, exact date TBA`}` : "Schedule coming soon"}</span>
       </section>
 
       <section className="mx-auto max-w-[1100px] px-4 pb-28 sm:px-8">
