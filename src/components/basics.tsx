@@ -119,8 +119,10 @@ export function LogoMarquee({ items, reverse, duration = 60, label }: { items: {
 /** Row of photos sliding across the page; sits inside SlowOnHover so hovering eases it to a crawl. */
 /* Speed is set per photo (8s each), so both rows move at the same pace however many photos they hold. */
 export function PhotoMarquee({ photos, reverse, secondsPerPhoto = 8, label }: { photos: { src: string; focus?: string }[]; reverse?: boolean; secondsPerPhoto?: number; label: string }) {
-  const duration = photos.length * secondsPerPhoto;
-  const doubled = [...photos, ...photos];
+  // The track slides by half its length, so each half has to be wider than the screen. Two passes cover very wide monitors.
+  const half = [...photos, ...photos];
+  const duration = half.length * secondsPerPhoto;
+  const doubled = [...half, ...half];
   return (
     <div className="marquee-mask" aria-label={label} role="region">
       <div className={`marquee-track ${reverse ? "reverse" : ""}`} style={{ ["--dur" as string]: `${duration}s` }}>
