@@ -4,7 +4,8 @@ import { UndatedCardScene } from "./construction";
 import Link from "@/components/Lnk";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { googleCalendarUrl, type RushEvent } from "@/data/rush";
+import { googleCalendarUrl, rushWhen, type RushEvent } from "@/data/rush";
+import { site } from "@/data/site";
 
 /** Reduced-motion setting, read only after the first render so it always matches the prebuilt HTML. */
 function useReduced() {
@@ -87,8 +88,10 @@ function EventCard({ e, align, state, n = 0 }: { e: RushEvent; align: "left" | "
       </span>
       <p className="text-[15px] leading-relaxed text-sub">{e.description}</p>
       {(e.link || e.calendar) && (
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          {e.link && <Link href={e.link.href} className="w-fit font-semibold text-maize">{e.link.label} →</Link>}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
+          {e.link && (site.applicationsOpen
+            ? <Link href={e.link.href} className="btn btn-maize">{e.link.label} →</Link>
+            : <span className="btn cursor-default border border-maize/40 bg-maize/10 text-maize">Opens {rushWhen}</span>)}
           {e.calendar && (
             <a href={googleCalendarUrl(e)!} target="_blank" rel="noreferrer" className="w-fit font-semibold text-maize underline-offset-4 hover:underline">
               Add to Google Calendar ↗
