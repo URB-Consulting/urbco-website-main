@@ -31,7 +31,7 @@ export const site = {
   ],
   heroStyle: "parcels" as "survey" | "lens" | "parcels",
   subhead:
-    "URB Consulting is a student club at the University of Michigan. Each semester our teams take on strategy, software and research projects for startups, cities and companies like Adobe and the World Economic Forum.",
+    "URB Consulting is the fastest-growing tech consulting club at the University of Michigan. Each semester our teams take on strategy, software and research projects for startups, cities and companies like Adobe and the World Economic Forum.",
 
   // Recruiting
   recruitingTerm: "Winter 2027",
