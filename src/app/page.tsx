@@ -63,7 +63,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-2">
             {nycTrek2026.map((c) => <span key={c} className="rounded-full border border-line-2 px-3.5 py-2 text-sm font-semibold">{c}</span>)}
           </div>
-          <p className="text-[15px] leading-relaxed text-dim">Past treks also went to Chicago, AECOM, JPMorganChase HQ, and Newlab in Brooklyn and Detroit. Next up in Winter 2027: Miami and Detroit.</p>
+          <p className="text-[15px] leading-relaxed text-dim">We&apos;ve also been to Chicago, AECOM, JPMorganChase, and Newlab in Brooklyn and Detroit. Next up: Miami.</p>
         </Reveal>
         <div className="min-w-0 flex-[1.3_1_480px] overflow-x-clip py-6"><DealtCards shots={trekCards} /></div>
       </section>
