@@ -62,8 +62,8 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes snap { from { transform: scale(1.18); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes blink { 50% { opacity: 0; } }
 /* Rush cards with no date yet (UndatedCardScene). The crane's sign sways. Once the card scrolls into view (.uc-on)
-   the forklift raises its sign and holds it, the flatbed drives in, parks, and later drives on, and the digger lifts
-   its sign on its arm; all three repeat slowly. */
+   the forklift raises its sign and holds it, the flatbed drives in, parks, and later drives on, the digger lifts
+   its sign on its arm, and the drone flies in; all repeat slowly. */
 .uc-sway { transform-origin: 50% 0; animation: uc-sway 6s ease-in-out infinite; }
 @keyframes uc-sway { 0%, 100% { transform: rotate(1.5deg); } 50% { transform: rotate(-1.5deg); } }
 /* Text under the machines: blurred with a text shadow, which phones draw far faster than filter: blur(). */
@@ -89,16 +89,25 @@ html.lenis, html.lenis body { height: auto; }
 .uc-on .uc-level { animation: uc-level 22s cubic-bezier(.45, 0, .25, 1) .4s infinite both; }
 @keyframes uc-dig { 0% { transform: none; } 14%, 86% { transform: rotate(-25deg); } 96%, 100% { transform: none; } }
 @keyframes uc-level { 0% { transform: none; } 14%, 86% { transform: rotate(25deg); } 96%, 100% { transform: none; } }
+/* Drone: leans into the flight in and out, and bobs a little while it hovers. --side is 1 from the right, -1 from the left. */
+.uc-fly { transform: translate(calc(var(--side) * 95cqw), -70px); }
+.uc-on .uc-fly { animation: uc-fly 22s .3s infinite both; }
+@keyframes uc-fly { 0% { transform: translate(calc(var(--side) * 95cqw), -70px) rotate(calc(var(--side) * -12deg)); animation-timing-function: cubic-bezier(.2, .6, .3, 1); } 14%, 86% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 100% { transform: translate(calc(var(--side) * -95cqw), -70px) rotate(calc(var(--side) * -12deg)); } }
+.uc-hover { animation: uc-hover 3.6s ease-in-out infinite; }
+@keyframes uc-hover { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+.uc-rotor { transform-box: fill-box; transform-origin: center; animation: uc-rotor .16s linear infinite alternate; }
+@keyframes uc-rotor { from { transform: scaleX(1); } to { transform: scaleX(.35); } }
 .uc-blink { animation: uc-blink 1.8s steps(1) infinite; }
 @keyframes uc-blink { 50% { opacity: .2; } }
 .caret { display: inline-block; width: .08em; height: .9em; margin-left: .06em; background: var(--color-maize); vertical-align: -0.08em; animation: blink 1s steps(1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .rise > span > span, .caret { animation: none !important; }
-  /* The card machines start where they finish: sign hanging still, forks up, truck parked. */
-  .uc-sway, .uc-blink, .uc-lift, .uc-truck, .uc-wheel, .uc-dig, .uc-level { animation: none !important; }
+  /* The card machines start where they finish: sign hanging still, forks up, truck parked, drone hovering. */
+  .uc-sway, .uc-blink, .uc-lift, .uc-truck, .uc-wheel, .uc-dig, .uc-level, .uc-fly, .uc-hover, .uc-rotor { animation: none !important; }
   .uc-dig { transform: rotate(-25deg); } .uc-level { transform: rotate(25deg); }
   .uc-lift { transform: translateY(var(--lift)); }
   .uc-truck, .uc-truck.uc-from-right { transform: translateX(calc(50cqw - 110px)); }
+  .uc-fly { transform: none; }
   *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
