@@ -83,9 +83,10 @@ function EventCard({ e, align, state, n = 0 }: { e: RushEvent; align: "left" | "
       {e.date && (
         <span className="text-[19px] font-bold leading-snug tracking-tight text-maize lg:hidden">{e.date}<br />{e.time ?? "Time TBA"}</span>
       )}
-      <span className="text-[15px] font-semibold text-[#c9cdd4]">
+      {/* The application card has a button instead of a place. */}
+      {!(e.date && e.link && !e.place) && <span className="text-[15px] font-semibold text-[#c9cdd4]">
         {!e.date && !e.time && !e.place ? "Date, time and place TBA" : !e.date ? `${e.time ?? "Time TBA"} · ${e.place ?? "Place TBA"}` : e.place ?? "Place TBA"}
-      </span>
+      </span>}
       <p className="text-[15px] leading-relaxed text-sub">{e.description}</p>
       {(e.link || e.calendar) && (
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
