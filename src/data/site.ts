@@ -42,7 +42,7 @@ export const site = {
   applicationsOpenOn: "Jan 13" as string | null,
   // false until the application form is ready: every Apply button becomes "Applications open soon"
   // and /apply shows a holding message instead of the form. Set tallyUrl to the new form, then flip this.
-  applicationsOpen: false,
+  applicationsOpen: true,
   applyUrl: "/apply/",
   tallyUrl: "https://tally.so/r/J1Ryvr",
   // Background of the card the form sits on. Match it to the background set in Tally's design settings.
