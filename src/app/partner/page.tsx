@@ -19,7 +19,7 @@ export default function WorkWithUs() {
           <h1 className="display text-[12.8vw] sm:text-[clamp(64px,8.4vw,120px)] !leading-[.84]"><RiseText text="Work with URB" /></h1>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <p className="max-w-[720px] text-lg leading-relaxed text-[#d5d9e0]">
-              Each semester, a team of five or six University of Michigan students works on one client&apos;s project for the full term: strategy, software or research. Startups, companies, nonprofits and cities have all worked with us.
+              Each semester, a team of four to six University of Michigan students works on one client&apos;s project for the full term: strategy, software or research. Startups, companies, nonprofits and cities have all worked with us.
             </p>
             <div className="flex shrink-0 flex-wrap gap-3">
               <a href="#contact" className="btn btn-maize">Contact us →</a>

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function JoinPage() {
   return (
     <>
-      <PhotoHero photo="join-team" phone={{ height: "76.4vw", text: "56vw" }} alt="An URB client team at their final presentation" className="mb-2">
+      <PhotoHero photo="join-team" phone={{ height: "76.4vw", text: "56vw" }} alt="An URB project team at their final presentation" className="mb-2">
         <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 pb-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-4 lg:shrink-0">
             <h1 className="display text-[clamp(76px,11vw,144px)] !leading-[.84]"><RiseText text="Join URB" /></h1>

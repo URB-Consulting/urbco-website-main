@@ -53,9 +53,9 @@ export default function AboutPage() {
       <section className="border-t border-line bg-[#0a0c10]">
         <div className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-10">
-            <h2 className="display text-[clamp(44px,6vw,88px)]">{teamsTag} client teams</h2>
+            <h2 className="display text-[clamp(44px,6vw,88px)]">{teamsTag} project teams</h2>
             <p className="max-w-[440px] text-lg leading-relaxed text-sub">
-              Each team has one client, a project manager and four or five analysts.
+              Each team has one client, a project manager and three to five analysts.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -88,7 +88,7 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-7 rounded-[28px] bg-maize p-10 text-ink sm:p-14">
-          <h2 className="display max-w-[700px] text-[clamp(40px,5vw,72px)]">Want to be on next semester&apos;s team?</h2>
+          <h2 className="display max-w-[700px] text-[clamp(40px,5vw,72px)]">Want to join next semester?</h2>
           <Link href="/join/" className="btn bg-ink text-fg">How to join →</Link>
         </div>
       </section>

@@ -6,7 +6,7 @@ export type Shot = { when: string; place: string; photo: string | null; focus?: 
 
 // Photos the homepage frame steps through.
 export const heroShots: Shot[] = [
-  { when: "URB Consulting", place: "The team", photo: "/images/URB_heroshot.JPG", focus: "center 18%" },
+  { when: "URB Consulting", place: "Our members", photo: "/images/URB_heroshot.JPG", focus: "center 18%" },
   { when: "NYC trek · Fall 2026", place: "Madison Energy, New York", photo: "/images/nyc-rooftop-f26.jpg", focus: "center 70%" },
   { when: "NYC trek · Fall 2026", place: "New York", photo: "/images/nyc-trek-f26-group.jpg", focus: "center 40%" },
   { when: "Chicago trek · Winter 2026", place: "Chicago", photo: "/images/chicago-trek-w26.jpg", focus: "center 62%" },
@@ -16,7 +16,7 @@ export const heroShots: Shot[] = [
 ];
 
 export const pillars = [
-  { title: "Client projects", body: "A semester on a real client team: go-to-market, web and app builds, product strategy, data, UX, policy research, and market entry." },
+  { title: "Client projects", body: "A semester on a project team with a real client: go-to-market, web and app builds, product strategy, data, UX, policy research, and market entry." },
   { title: "Professional development", body: "Treks and speaker events with leading companies in consulting and tech, planned so you learn as much as possible." },
   { title: "Analyst training", body: "Resume building, communication, decks, and the professional skills you'll use in your first internship." },
   { title: "Community", body: "We prioritize our community above all else. Join URB and meet your new best friends!" },
@@ -103,7 +103,7 @@ export const services = [
   {
     name: "Software",
     head: "Web platforms, maps, and internal tools",
-    gets: ["A working web tool your team can use", "Source code and documentation", "UX research behind the design"],
+    gets: ["A working web tool your staff can use", "Source code and documentation", "UX research behind the design"],
     projectId: "detroit-sustainability-map",
   },
   {
@@ -132,7 +132,7 @@ export const partnerFaq = [
   },
   {
     q: "Who works on our project?",
-    a: "A project manager and about four analysts, picked for the skills your project needs: strategy, software, research, or design. The same team stays with you for the whole semester.",
+    a: "A project manager and three to five analysts, picked for the skills your project needs: strategy, software, research, or design. The same team stays with you for the whole semester.",
   },
   {
     q: "How much of our time does it take?",
