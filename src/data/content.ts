@@ -6,7 +6,7 @@ export type Shot = { when: string; place: string; photo: string | null; focus?: 
 
 // Photos the homepage frame steps through.
 export const heroShots: Shot[] = [
-  { when: "URB Consulting", place: "The team", photo: "/images/URB_heroshot.JPG", focus: "center 18%" },
+  { when: "URB Consulting", place: "Our members", photo: "/images/URB_heroshot.JPG", focus: "center 18%" },
   { when: "NYC trek · Fall 2026", place: "Madison Energy, New York", photo: "/images/nyc-rooftop-f26.jpg", focus: "center 70%" },
   { when: "NYC trek · Fall 2026", place: "New York", photo: "/images/nyc-trek-f26-group.jpg", focus: "center 40%" },
   { when: "Chicago trek · Winter 2026", place: "Chicago", photo: "/images/chicago-trek-w26.jpg", focus: "center 62%" },
@@ -16,7 +16,7 @@ export const heroShots: Shot[] = [
 ];
 
 export const pillars = [
-  { title: "Client projects", body: "A semester on a real client team: go-to-market, web and app builds, product strategy, data, UX, policy research, and market entry." },
+  { title: "Client projects", body: "A semester on a project team with a real client: go-to-market, web and app builds, product strategy, data, UX, policy research, and market entry." },
   { title: "Professional development", body: "Treks and speaker events with leading companies in consulting and tech, planned so you learn as much as possible." },
   { title: "Analyst training", body: "Resume building, communication, decks, and the professional skills you'll use in your first internship." },
   { title: "Community", body: "We prioritize our community above all else. Join URB and meet your new best friends!" },
@@ -89,28 +89,28 @@ export const hackTheLease = {
 
 export const services = [
   {
+    name: "Product",
+    head: "User research to product decisions",
+    gets: ["Customer and user interviews", "Journey maps and key insights", "Growth and product recommendations", "Wireframes or a clickable prototype when you need one"],
+    projectId: "adobe-student-spaces",
+  },
+  {
     name: "Strategy",
-    head: "Go-to-market, market entry, and pricing.",
+    head: "Go-to-market, market entry, and pricing",
     gets: ["Market sizing and competitive landscape", "A go-to-market or market-entry plan", "Pricing options with a financial model", "A final deck and presentation"],
-    projectId: "multifamily-solar",
+    projectId: "adu-market-entry",
   },
   {
     name: "Software",
-    head: "Web platforms, maps, and internal tools.",
+    head: "Web platforms, maps, and internal tools",
     gets: ["A working web tool your team can use", "Source code and documentation", "UX research behind the design"],
     projectId: "detroit-sustainability-map",
   },
   {
     name: "Research",
-    head: "Users, stakeholders, and policy.",
+    head: "Users, stakeholders, and policy",
     gets: ["User or stakeholder interviews", "Segmentation and key insights", "A policy or regulation scan", "Recommendations you can act on"],
-    projectId: "air-quality-market-entry",
-  },
-  {
-    name: "Design",
-    head: "UX research to clickable prototype.",
-    gets: ["User research and journey maps", "Wireframes and a clickable prototype", "A design handoff your engineers can build from"],
-    projectId: "ebike-app-ux",
+    projectId: "wef-brain-economy-playbook",
   },
 ];
 
@@ -132,7 +132,7 @@ export const partnerFaq = [
   },
   {
     q: "Who works on our project?",
-    a: "A project manager and about four analysts, picked for the skills your project needs: strategy, software, research, or design. The same team stays with you for the whole semester.",
+    a: "A project manager and three to five analysts, picked for the skills your project needs: strategy, software, research, or design. The same team stays with you for the whole semester.",
   },
   {
     q: "How much of our time does it take?",

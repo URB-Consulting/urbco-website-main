@@ -206,6 +206,7 @@ const parcels: Draw = (() => {
 
 const DRAW: Record<HeroStyle, Draw> = { survey, lens, parcels };
 
+/** Corner tag naming the block under the mouse (parcel number, acres, and Campus, Park, Residential...). */
 function Readout() {
   const [text, setText] = useState("");
   useEffect(() => { const id = setInterval(() => setText(hud.text), 90); return () => clearInterval(id); }, []);
@@ -217,40 +218,8 @@ function Readout() {
   );
 }
 
-/* ---------- Maize crop marks that snap around buttons and links you point at ---------- */
-function FocusLayer() {
-  const host = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  useEffect(() => {
-    const el = host.current?.parentElement;
-    if (!el) return;
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const r = el.getBoundingClientRect();
-      const target = (e.target as HTMLElement).closest("a,button") as HTMLElement | null;
-      if (target && el.contains(target)) {
-        const b = target.getBoundingClientRect();
-        setBox({ x: b.left - r.left - 10, y: b.top - r.top - 8, w: b.width + 20, h: b.height + 16 });
-      } else setBox(null);
-    };
-    const leave = () => setBox(null);
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerleave", leave);
-    return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); };
-  }, []);
-  return (
-    <div ref={host} aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      {box && (
-        <div className="absolute transition-all duration-200 ease-out" style={{ left: box.x, top: box.y, width: box.w, height: box.h }}>
-          <Corners />
-        </div>
-      )}
-    </div>
-  );
-}
-
 function Corners({ size = "h-3.5 w-3.5" }: { size?: string }) {
-  const c = `absolute ${size} border-maize`;
+  const c = `absolute ${size} border-fg/70`;
   return (
     <>
       <span className={`${c} left-0 top-0 border-l-2 border-t-2`} />
@@ -280,14 +249,14 @@ export function DecodeWord({ words, hold = 2200, onChange }: { words: string[]; 
       tick = setInterval(() => {
         frame++;
         const done = Math.floor(frame / 1.6);
-        setText(target.split("").map((ch, k) => (k < done || ch === " " || ch === "." ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)])).join(""));
+        setText(target.split("").map((ch, k) => (k < done || ch === " " ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)])).join(""));
         if (done >= target.length) { clearInterval(tick); setText(target); setI(next); }
       }, 28);
     }, hold);
     return () => { clearTimeout(t); if (tick) clearInterval(tick); };
   }, [i, words, hold, onChange]);
   return (
-    <span className="relative inline-block whitespace-nowrap px-[.08em] text-maize" data-word>
+    <span className="relative inline-block whitespace-nowrap px-[.08em] text-fg" data-word>
       {text}
       <span key={i} aria-hidden className="pointer-events-none absolute -inset-x-[.12em] -inset-y-[.02em] animate-[snap_.45s_cubic-bezier(.2,.8,.2,1)_both]">
         <Corners size="h-[.14em] w-[.14em] min-h-2.5 min-w-2.5" />
@@ -296,7 +265,7 @@ export function DecodeWord({ words, hold = 2200, onChange }: { words: string[]; 
   );
 }
 
-/** "Consulting for ___." plus a small line under it naming the real project behind the current word. */
+/** "Consulting for ___" plus a small line under it naming the real project behind the current word. */
 export function HeroHeadline({ lead, items, label }: { lead: ReactNode; items: HeadlineWord[]; label: string }) {
   const [i, setI] = useState(0);
   const words = useMemo(() => items.map((w) => w.word), [items]);
@@ -309,7 +278,7 @@ export function HeroHeadline({ lead, items, label }: { lead: ReactNode; items: H
       </h1>
       <Link key={i} href={it.href}
         className="-mt-2 flex h-6 max-w-full animate-[rise_.5s_cubic-bezier(.2,.7,.1,1)_both] items-center gap-2 overflow-hidden whitespace-nowrap font-mono text-[11.5px] uppercase tracking-[.06em] text-dim transition-colors hover:text-fg sm:text-xs">
-        <span className="text-maize">↳ {it.client}</span>
+        <span className="text-fg">↳ {it.client}</span>
         <span className="truncate">· {it.note}</span>
       </Link>
     </>
@@ -324,7 +293,6 @@ export function HeroStage({ initial, children }: { initial: HeroStyle; children:
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-80" style={{ WebkitMaskImage: mask, maskImage: mask }}>
         <MapCanvas draw={DRAW[initial]} />
       </div>
-      <FocusLayer />
       <div className="relative">{children}</div>
       <Readout />
     </section>

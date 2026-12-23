@@ -9,7 +9,7 @@ export default function NotFound() {
     <section className="mx-auto flex min-h-[78vh] max-w-[1280px] flex-col items-center justify-center gap-6 px-4 pb-20 pt-40 text-center sm:px-8">
       <span className="eyebrow !text-maize">404 · Off the map</span>
       <h1 className="display text-[clamp(64px,10vw,150px)] !leading-[.86]">
-        This block <span className="text-maize">isn&apos;t built yet.</span>
+        This block isn&apos;t built yet
       </h1>
       <p className="max-w-[520px] text-lg leading-relaxed text-sub">The page you&apos;re looking for doesn&apos;t exist or has moved.</p>
       <div className="flex flex-wrap justify-center gap-3">
