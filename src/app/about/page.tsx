@@ -34,8 +34,7 @@ export default function AboutPage() {
       {/* Headline beside the e-board group photo; after a short hold the page glides down to the headshots. */}
       <section className="mx-auto grid max-w-[1280px] items-center gap-10 px-4 pt-40 sm:px-8 lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col gap-6">
-          <span className="eyebrow !text-maize">Who runs URB</span>
-          <h1 className="display text-[clamp(64px,9vw,140px)] !leading-[.84]"><RiseText text="Our team." /></h1>
+          <h1 className="display text-[clamp(64px,9vw,140px)] !leading-[.84]"><RiseText text="Our team" /></h1>
         </div>
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-line">
           <Photo src="/images/about_pics/eboard-w27.jpg" alt="The URB Consulting executive board" label="E-board photo" className="h-full w-full" style={{ objectPosition: "50% 50%" }} />
@@ -44,7 +43,7 @@ export default function AboutPage() {
 
       <IntroGlide>
         <section className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
-          <h2 className="display pb-10 text-[clamp(44px,6vw,88px)]">The Executive Board.</h2>
+          <h2 className="display pb-10 text-[clamp(44px,6vw,88px)]">Executive board</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
             {eboard.map((p, i) => <Reveal key={p.name} delay={(i % 4) * 70}><Card p={p} /></Reveal>)}
           </div>
@@ -54,9 +53,9 @@ export default function AboutPage() {
       <section className="border-t border-line bg-[#0a0c10]">
         <div className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-10">
-            <h2 className="display text-[clamp(44px,6vw,88px)]">{teamsTag} Client Teams</h2>
+            <h2 className="display text-[clamp(44px,6vw,88px)]">{teamsTag} client teams</h2>
             <p className="max-w-[440px] text-lg leading-relaxed text-sub">
-              One client per team, a PM running the work, and analysts doing it.
+              Each team has one client, a project manager and four or five analysts.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -89,8 +88,8 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-7 rounded-[28px] bg-maize p-10 text-ink sm:p-14">
-          <h2 className="display max-w-[700px] text-[clamp(40px,5vw,72px)]">Your photo goes here next.</h2>
-          <Link href="/join/" className="btn bg-ink text-fg">Sign up for Rush →</Link>
+          <h2 className="display max-w-[700px] text-[clamp(40px,5vw,72px)]">Want to be on next semester&apos;s team?</h2>
+          <Link href="/join/" className="btn bg-ink text-fg">How to join →</Link>
         </div>
       </section>
     </>
