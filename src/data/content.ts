@@ -90,25 +90,25 @@ export const hackTheLease = {
 export const services = [
   {
     name: "Product",
-    head: "User research to product decisions.",
+    head: "User research to product decisions",
     gets: ["Customer and user interviews", "Journey maps and key insights", "Growth and product recommendations", "Wireframes or a clickable prototype when you need one"],
     projectId: "adobe-student-spaces",
   },
   {
     name: "Strategy",
-    head: "Go-to-market, market entry, and pricing.",
+    head: "Go-to-market, market entry, and pricing",
     gets: ["Market sizing and competitive landscape", "A go-to-market or market-entry plan", "Pricing options with a financial model", "A final deck and presentation"],
     projectId: "adu-market-entry",
   },
   {
     name: "Software",
-    head: "Web platforms, maps, and internal tools.",
+    head: "Web platforms, maps, and internal tools",
     gets: ["A working web tool your team can use", "Source code and documentation", "UX research behind the design"],
     projectId: "detroit-sustainability-map",
   },
   {
     name: "Research",
-    head: "Users, stakeholders, and policy.",
+    head: "Users, stakeholders, and policy",
     gets: ["User or stakeholder interviews", "Segmentation and key insights", "A policy or regulation scan", "Recommendations you can act on"],
     projectId: "wef-brain-economy-playbook",
   },
