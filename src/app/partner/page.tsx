@@ -65,7 +65,7 @@ export default function WorkWithUs() {
           <figure className="card m-0 flex min-w-0 flex-[1_1_420px] flex-col justify-between gap-6 p-8">
             <blockquote className="text-2xl font-semibold leading-snug tracking-tight">&ldquo;{clientQuote.quote}&rdquo;</blockquote>
             <figcaption className="flex items-center gap-3">
-              {clientQuote.photo ? <Photo src={clientQuote.photo} alt={clientQuote.name} className="h-11 w-11 rounded-full" /> : null}
+              {clientQuote.photo ? <Photo src={clientQuote.photo} alt={clientQuote.name} sizes="44px" className="h-11 w-11 rounded-full" /> : null}
               <span className="flex flex-col text-sm"><b>{clientQuote.name}</b><span className="text-dim">{clientQuote.title}</span></span>
             </figcaption>
           </figure>
@@ -93,7 +93,7 @@ export default function WorkWithUs() {
             <h2 className="display text-[clamp(40px,5vw,72px)]">Tell us about your project</h2>
           </div>
           <div className="flex min-w-0 flex-[1_1_340px] items-center gap-5 rounded-3xl bg-ink p-6 text-fg">
-            <Photo src={c.photo} alt={c.name ?? c.title} label="" className="h-20 w-20 shrink-0 rounded-full" />
+            <Photo src={c.photo} alt={c.name ?? c.title} label="" sizes="80px" className="h-20 w-20 shrink-0 rounded-full" />
             <div className="flex min-w-0 flex-col gap-1.5">
               <span className="text-xl font-bold"><Ph value={c.name}>Name</Ph></span>
               <span className="eyebrow !text-[11px] !text-maize">{c.title}</span>

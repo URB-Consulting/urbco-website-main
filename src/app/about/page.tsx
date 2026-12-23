@@ -10,6 +10,7 @@ function Card({ p, square }: { p: Person; square?: boolean }) {
   return (
     <div className="group flex flex-col gap-3">
       <Photo
+        sizes="(min-width: 1024px) 292px, (min-width: 768px) 33vw, 50vw"
         src={p.photo}
         alt={p.name ?? "Team member"}
         label={p.name ? "Headshot" : ""}
@@ -37,7 +38,7 @@ export default function AboutPage() {
           <h1 className="display text-[clamp(64px,9vw,140px)] !leading-[.84]"><RiseText text="Our team" /></h1>
         </div>
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-line">
-          <Photo src="/images/about_pics/eboard-w27.jpg" alt="The URB Consulting executive board" label="E-board photo" className="h-full w-full" style={{ objectPosition: "50% 50%" }} />
+          <Photo src="/images/about_pics/eboard-w27.jpg" alt="The URB Consulting executive board" label="E-board photo" priority sizes="(min-width: 1280px) 620px, (min-width: 1024px) 52vw, 100vw" className="h-full w-full" style={{ objectPosition: "50% 50%" }} />
         </div>
       </section>
 
@@ -68,7 +69,7 @@ export default function AboutPage() {
                   </div>
                   <div className="flex pl-2" aria-hidden>
                     {t.members.map((m, j) => (
-                      <Photo key={j} src={avatar(m.photo)} alt="" label="" className={`-ml-2 h-12 w-12 rounded-full ring-[3px] ${j === 0 ? "ring-maize" : "ring-panel"}`} />
+                      <Photo key={j} sizes="48px" src={avatar(m.photo)} alt="" label="" className={`-ml-2 h-12 w-12 rounded-full ring-[3px] ${j === 0 ? "ring-maize" : "ring-panel"}`} />
                     ))}
                   </div>
                   <ul className="m-0 flex list-none flex-col p-0">
