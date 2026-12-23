@@ -14,11 +14,11 @@ export type RushEvent = {
   link?: { label: string; href: string };
   /** Exact start and end in Ann Arbor time, e.g. "2027-01-13T16:00". Shows an "Add to Google Calendar" button. */
   calendar?: { start: string; end: string; where: string };
-  /** Same shape as `calendar`, for events that belong in the subscribed calendar but have no button on their card. */
+  /** Same shape as `calendar`, for open rush events that belong in the subscribed calendar but have no button on their card. */
   feed?: { start: string; end: string; where: string };
 };
 
-/** The rush calendar people can subscribe to (built by src/app/rush.ics/route.ts). */
+/** The open rush calendar people can subscribe to (built by src/app/rush.ics/route.ts). */
 export const rushFeed = {
   webcal: "webcal://urbumich.com/rush.ics",
   google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent("webcal://urbumich.com/rush.ics")}`,

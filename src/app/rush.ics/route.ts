@@ -1,7 +1,8 @@
-import { closedRush, openRush, scheduleOut } from "@/data/rush";
+import { openRush, scheduleOut } from "@/data/rush";
 
 // The rush calendar people subscribe to from /join. It is rebuilt from src/data/rush.ts on every deploy,
 // so changing a date there updates everyone's calendar. Events show up once they have a `calendar` or `feed` time.
+// Open rush only: anyone can subscribe, and closed rush is by invitation, so its events must never be added here.
 export const dynamic = "force-static";
 
 const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
@@ -21,7 +22,7 @@ function fold(line: string) {
 export function GET() {
   const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
   const seen: Record<string, number> = {};
-  const events = (scheduleOut ? [...openRush, ...closedRush] : []).flatMap((e) => {
+  const events = (scheduleOut ? openRush : []).flatMap((e) => {
     // Ids come from the name, not the date, so a moved event updates instead of showing up twice.
     const slug = e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const nth = (seen[slug] = (seen[slug] ?? 0) + 1);
@@ -42,7 +43,7 @@ export function GET() {
   });
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//URB Consulting//Rush//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-    "X-WR-CALNAME:URB Consulting Rush", "X-WR-TIMEZONE:America/Detroit",
+    "X-WR-CALNAME:URB Open Rush", "X-WR-TIMEZONE:America/Detroit",
     "REFRESH-INTERVAL;VALUE=DURATION:PT6H", "X-PUBLISHED-TTL:PT6H",
     "BEGIN:VTIMEZONE", "TZID:America/Detroit",
     "BEGIN:DAYLIGHT", "TZOFFSETFROM:-0500", "TZOFFSETTO:-0400", "TZNAME:EDT", "DTSTART:20070311T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU", "END:DAYLIGHT",
