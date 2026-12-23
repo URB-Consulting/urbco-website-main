@@ -46,12 +46,12 @@ export const openRush: RushEvent[] = [
   },
   {
     name: "Winterfest Central", date: "Thu, Jan 14", time: "4–7pm", place: "Michigan Union",
-    description: "Day two of Winterfest at the Union.",
+    description: "Day two of Winterfest at the Union",
     calendar: { start: "2027-01-14T16:00", end: "2027-01-14T19:00", where: "Michigan Union, 530 S State St, Ann Arbor, MI" },
   },
   {
     name: "Winterfest North", date: "Fri, Jan 15", time: "1–4pm", place: "Pierpont Commons",
-    description: "Meet URB members at Winterfest North.",
+    description: "Meet URB members at Winterfest North",
     calendar: { start: "2027-01-15T13:00", end: "2027-01-15T16:00", where: "Pierpont Commons, 2101 Bonisteel Blvd, Ann Arbor, MI" },
   },
   { name: "Mass Meeting 1 (Hybrid)", date: "Mon, Jan 18", time: "6–8pm", place: "Room TBD", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person.", tag: "Required: attend at least one" },
@@ -61,12 +61,12 @@ export const openRush: RushEvent[] = [
 
 // Closed rush stays blurred on the page while its dates are null.
 export const closedRush: RushEvent[] = [
-  { name: "Speed Dating", date: null, time: null, place: null, description: "Quick one-on-one conversations with URB members." },
-  { name: "Optimization Challenge", date: null, time: null, place: null, description: "Solve a business problem in a small team with other rushees." },
-  { name: "Community Service Social", date: null, time: null, place: null, description: "Volunteer alongside URB members." },
-  { name: "Professional Development Event", date: null, time: null, place: null, description: "Work in a group to create and present a solution to a real urban technology problem." },
-  { name: "Optional Coffee Chats", date: null, time: "Times vary", place: "Locations vary", description: "Talk one-on-one with a URB member before interviews.", optional: true },
-  { name: "Interviews", date: null, time: "Times vary", place: "Locations vary", description: "One-on-one interviews for selected applicants." },
+  { name: "Speed Dating", date: null, time: null, place: null, description: "Quick one-on-one conversations with URB members" },
+  { name: "Optimization Challenge", date: null, time: null, place: null, description: "Solve a business problem in a small team with other rushees" },
+  { name: "Community Service Social", date: null, time: null, place: null, description: "Volunteer alongside URB members" },
+  { name: "Professional Development Event", date: null, time: null, place: null, description: "Work in a group to create and present a solution to a real urban technology problem" },
+  { name: "Optional Coffee Chats", date: null, time: "Times vary", place: "Locations vary", description: "Talk one-on-one with a URB member before interviews", optional: true },
+  { name: "Interviews", date: null, time: "Times vary", place: "Locations vary", description: "One-on-one interviews for selected applicants" },
 ];
 
 // Index across openRush + closedRush (0-based). null = nothing highlighted.
