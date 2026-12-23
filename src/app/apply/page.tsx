@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
+import { ApplicationForm } from "@/components/apply";
 import { site } from "@/data/site";
 import { rushWhen } from "@/data/rush";
 
@@ -10,7 +11,7 @@ export default function ApplyPage() {
     return (
       <section className="mx-auto flex min-h-[70vh] max-w-[900px] flex-col items-start justify-center gap-6 px-4 pb-24 pt-40 sm:px-8">
         <span className="eyebrow !text-maize">{site.recruitingTerm} recruitment</span>
-        <h1 className="display text-[clamp(56px,8vw,112px)]">Applications open <span className="text-maize">soon.</span></h1>
+        <h1 className="display text-[clamp(56px,8vw,112px)]">Applications open soon</h1>
         <p className="max-w-[560px] text-lg leading-relaxed text-sub">
           The {site.recruitingTerm} application opens in {rushWhen}. Follow us on Instagram to hear the moment it&apos;s live.
         </p>
@@ -21,20 +22,18 @@ export default function ApplyPage() {
       </section>
     );
   return (
-    <section className="mx-auto flex max-w-[900px] flex-col gap-8 px-4 pb-24 pt-40 sm:px-8">
-      <span className="eyebrow !text-maize">{site.recruitingTerm} recruitment</span>
-      <h1 className="display text-[clamp(56px,8vw,112px)]">Apply to <span className="text-maize">URB!</span></h1>
-      <div className="overflow-hidden rounded-3xl border border-line bg-panel">
-        <iframe
-          title="URB Consulting application"
-          src={site.tallyUrl.replace("/r/", "/embed/") + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"}
-          className="h-[1100px] w-full"
-          loading="lazy"
-        />
+    <section className="mx-auto flex max-w-[860px] flex-col gap-8 px-4 pb-24 pt-36 sm:px-8">
+      <div className="flex flex-col gap-5">
+        <span className="eyebrow !text-maize">{site.recruitingTerm} recruitment</span>
+        <h1 className="display text-[clamp(52px,8vw,96px)]">Apply to URB</h1>
+        <div className="flex max-w-[640px] flex-col gap-2">
+          <p className="text-xl font-bold leading-snug tracking-[-0.02em] text-fg sm:text-2xl">
+            To be considered, attend at least one <Link href="/join/" className="text-maize underline-offset-4 hover:underline">mass meeting</Link>.
+          </p>
+          {site.applicationDeadline && <p className="text-lg text-sub">Due {site.applicationDeadline} at 11:59pm.</p>}
+        </div>
       </div>
-      <p className="text-sub">
-        Form not loading? <a href={site.tallyUrl} target="_blank" rel="noreferrer" className="font-semibold text-maize underline underline-offset-4">Open the application in a new tab</a>.
-      </p>
+      <ApplicationForm url={site.tallyUrl} background={site.tallyBackground} />
     </section>
   );
 }

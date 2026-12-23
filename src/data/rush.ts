@@ -9,6 +9,8 @@ export type RushEvent = {
   place: string | null;
   description: string;
   optional?: boolean;
+  /** Small label above the event name, e.g. "Required: attend at least one". */
+  tag?: string;
   link?: { label: string; href: string };
   /** Exact start and end in Ann Arbor time, e.g. "2027-01-13T16:00". Shows an "Add to Google Calendar" button. */
   calendar?: { start: string; end: string; where: string };
@@ -38,27 +40,33 @@ export const scheduleOut = true;
 
 export const openRush: RushEvent[] = [
   {
-    name: "Winterfest Central", date: "Jan 13", time: "4–7pm", place: "Michigan Union, Rogel Ballroom",
-    description: "Come to our Winterfest table to meet URB members and learn about what we do! Find us at table 30 in the Business & Entrepreneurship section.",
+    name: "Winterfest Central", date: "Wed, Jan 13", time: "4–7pm", place: "Michigan Union, Rogel Ballroom",
+    description: "Come to our Winterfest table to meet URB members and learn what we do. Find us at table 30 in the Business & Entrepreneurship section.",
     calendar: { start: "2027-01-13T16:00", end: "2027-01-13T19:00", where: "Michigan Union, Rogel Ballroom (table 30), 530 S State St, Ann Arbor, MI" },
   },
   {
-    name: "Winterfest North", date: "Jan 15", time: "1–4pm", place: "Pierpont Commons",
-    description: "Come find us at Winterfest North to learn more about URB!",
+    name: "Winterfest Central", date: "Thu, Jan 14", time: "4–7pm", place: "Michigan Union",
+    description: "Day two of Winterfest at the Union.",
+    calendar: { start: "2027-01-14T16:00", end: "2027-01-14T19:00", where: "Michigan Union, 530 S State St, Ann Arbor, MI" },
+  },
+  {
+    name: "Winterfest North", date: "Fri, Jan 15", time: "1–4pm", place: "Pierpont Commons",
+    description: "Meet URB members at Winterfest North.",
     calendar: { start: "2027-01-15T13:00", end: "2027-01-15T16:00", where: "Pierpont Commons, 2101 Bonisteel Blvd, Ann Arbor, MI" },
   },
-  { name: "General Meeting 1 (Hybrid)", date: null, time: null, place: null, description: "Come to a general meeting to learn what URB has planned for the semester and meet a ton of our members. Attending a general meeting in-person is HIGHLY recommended!" },
-  { name: "General Meeting 2 (Hybrid)", date: null, time: null, place: null, description: "Final opportunity to meet the team and ask questions before applications close." },
-  { name: "Application Due", date: null, time: "11:59pm", place: "urbumich.com/apply", description: "Submit your application before the deadline to be considered for closed rush.", link: { label: "Apply", href: "/apply/" } },
+  { name: "Mass Meeting 1 (Hybrid)", date: "Mon, Jan 18", time: "6–8pm", place: "Room TBD", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person.", tag: "Required: attend at least one" },
+  { name: "Mass Meeting 2 (Hybrid)", date: "Wed, Jan 20", time: "6–8pm", place: "Room TBD", description: "Missed the first one? Come meet the team and ask questions before applications close.", tag: "Required: attend at least one" },
+  { name: "Application Due", date: "Sat, Jan 23", time: "11:59pm", place: "urbumich.com/apply", description: "Submit your application before the deadline to be considered for closed rush. You need to have attended at least one mass meeting.", link: { label: "Apply", href: "/apply/" } },
 ];
 
+// Closed rush stays blurred on the page while its dates are null.
 export const closedRush: RushEvent[] = [
-  { name: "Slideshow Karaoke", date: null, time: null, place: null, description: "Show off your impromptu presentation and collaboration skills!" },
-  { name: "Optimization Challenge", date: null, time: null, place: null, description: "Does your team have what it takes to fly? This challenge will push you to solve a fun business problem with fellow rushees." },
-  { name: "Speed Dating", date: null, time: null, place: null, description: "Answer a barrage of fun questions from URB members." },
+  { name: "Speed Dating", date: null, time: null, place: null, description: "Quick one-on-one conversations with URB members." },
+  { name: "Optimization Challenge", date: null, time: null, place: null, description: "Solve a business problem in a small team with other rushees." },
+  { name: "Community Service Social", date: null, time: null, place: null, description: "Volunteer alongside URB members." },
   { name: "Professional Development Event", date: null, time: null, place: null, description: "Work in a group to create and present a solution to a real urban technology problem." },
-  { name: "Optional Coffee Chats", date: null, time: "Times vary", place: "Locations vary", description: "An optional opportunity to speak with an URB member ahead of interviews.", optional: true },
-  { name: "Interviews", date: null, time: "Times vary", place: "Locations vary", description: "Individual interviews offered to qualified applicants so we can learn as much about you as we can." },
+  { name: "Optional Coffee Chats", date: null, time: "Times vary", place: "Locations vary", description: "Talk one-on-one with a URB member before interviews.", optional: true },
+  { name: "Interviews", date: null, time: "Times vary", place: "Locations vary", description: "One-on-one interviews for selected applicants." },
 ];
 
 // Index across openRush + closedRush (0-based). null = nothing highlighted.
@@ -74,7 +82,7 @@ export const majors = [
 export const joinFaq = [
   {
     q: "What is URB Consulting?",
-    a: "URB Consulting is a tech and urban consulting club at the University of Michigan, affiliated with the School of Information, College of Engineering and Taubman College. Members work on semester-long projects for real clients, from startups to companies like Adobe and the World Economic Forum, and go on treks to companies in New York and Chicago.",
+    a: "URB Consulting is a tech and urban consulting club at the University of Michigan, affiliated with the School of Information, College of Engineering and Taubman College. Members work on semester-long projects for real clients, from startups to companies like Adobe and the World Economic Forum, and go on treks to companies in New York and Chicago. Next up: Miami.",
   },
   {
     q: "Is URB a tech consulting club or a business consulting club?",
@@ -90,10 +98,10 @@ export const joinFaq = [
   },
   {
     q: "When is rush?",
-    a: `URB recruits at the start of each semester. The next rush is in ${rushWhen}. ${scheduleOut ? "The full schedule is above." : "The schedule will be posted on this page."}`,
+    a: `URB recruits at the start of each semester. The next rush is in ${rushWhen}. ${scheduleOut ? "The open rush schedule is above. Dates may still change." : "The schedule will be posted on this page."}`,
   },
   {
     q: "How does recruitment work?",
-    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two general meetings. Then you apply on this site. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
+    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two mass meetings. You need to attend at least one mass meeting. Then you apply on this site. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
   },
 ];

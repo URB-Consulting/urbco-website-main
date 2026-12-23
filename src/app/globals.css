@@ -66,14 +66,20 @@ html.lenis, html.lenis body { height: auto; }
    its sign on its arm; all three repeat slowly. */
 .uc-sway { transform-origin: 50% 0; animation: uc-sway 6s ease-in-out infinite; }
 @keyframes uc-sway { 0%, 100% { transform: rotate(1.5deg); } 50% { transform: rotate(-1.5deg); } }
+/* Text under the machines: blurred with a text shadow, which phones draw far faster than filter: blur(). */
+.uc-blurred, .uc-blurred * { color: transparent !important; background: none !important; }
+.uc-blurred { text-shadow: 0 0 10px rgb(255 255 255 / .55); }
+.uc-paused, .uc-paused * { animation-play-state: paused !important; }
 .uc-on .uc-lift { animation: uc-lift 20s cubic-bezier(.45, 0, .25, 1) .4s infinite both; }
 @keyframes uc-lift { 0% { transform: none; } 13%, 86% { transform: translateY(var(--lift)); } 96%, 100% { transform: none; } }
-.uc-truck { left: -240px; }
-.uc-truck.uc-from-right { left: calc(100% + 20px); }
+/* The truck moves with a transform, measured against the card (cqw), so driving never re-lays out the page. */
+.uc-scene { container-type: inline-size; }
+.uc-truck { left: 0; transform: translateX(-240px); }
+.uc-truck.uc-from-right { transform: translateX(calc(100cqw + 20px)); }
 .uc-on .uc-truck { animation: uc-drive 24s .3s infinite both; }
 .uc-on .uc-truck.uc-from-right { animation-name: uc-drive-r; }
-@keyframes uc-drive { 0% { left: -240px; animation-timing-function: cubic-bezier(.2, .6, .3, 1); } 14%, 86% { left: calc(50% - 110px); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 100% { left: calc(100% + 20px); } }
-@keyframes uc-drive-r { 0% { left: calc(100% + 20px); animation-timing-function: cubic-bezier(.2, .6, .3, 1); } 14%, 86% { left: calc(50% - 110px); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 100% { left: -240px; } }
+@keyframes uc-drive { 0% { transform: translateX(-240px); animation-timing-function: cubic-bezier(.2, .6, .3, 1); } 14%, 86% { transform: translateX(calc(50cqw - 110px)); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 100% { transform: translateX(calc(100cqw + 20px)); } }
+@keyframes uc-drive-r { 0% { transform: translateX(calc(100cqw + 20px)); animation-timing-function: cubic-bezier(.2, .6, .3, 1); } 14%, 86% { transform: translateX(calc(50cqw - 110px)); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 100% { transform: translateX(-240px); } }
 /* The wheels turn on the same timing as the drive, so they stop when the truck does. */
 .uc-wheel { transform-box: fill-box; transform-origin: center; }
 .uc-on .uc-wheel { animation: uc-roll 24s .3s infinite both; }
@@ -93,6 +99,6 @@ html.lenis, html.lenis body { height: auto; }
   .uc-sway, .uc-blink, .uc-lift, .uc-truck, .uc-wheel, .uc-dig, .uc-level { animation: none !important; }
   .uc-dig { transform: rotate(-25deg); } .uc-level { transform: rotate(25deg); }
   .uc-lift { transform: translateY(var(--lift)); }
-  .uc-truck, .uc-truck.uc-from-right { left: calc(50% - 110px); }
+  .uc-truck, .uc-truck.uc-from-right { transform: translateX(calc(50cqw - 110px)); }
   *, *::before, *::after { transition-duration: 0s !important; scroll-behavior: auto !important; }
 }

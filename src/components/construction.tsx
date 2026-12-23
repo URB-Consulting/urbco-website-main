@@ -269,10 +269,12 @@ const cardScenes = [CraneScene, ForkliftScene, TruckScene, DiggerScene];
     neighbours get different machines (crane, forklift, truck, digger, then round again), facing alternate ways. */
 export function UndatedCardScene({ n }: { n: number }) {
   const ref = useRef<HTMLSpanElement>(null);
+  // Starts once the card is well in view, and pauses whenever it is off screen so it costs nothing.
   const seen = useInView(ref, { once: true, amount: 0.6 });
+  const visible = useInView(ref);
   const Scene = cardScenes[n % cardScenes.length];
   return (
-    <span ref={ref} className={`absolute inset-0 z-10 overflow-hidden text-maize ${seen ? "uc-on" : ""}`}>
+    <span ref={ref} className={`uc-scene absolute inset-0 z-10 overflow-hidden text-maize ${seen ? "uc-on" : ""} ${visible ? "" : "uc-paused"}`}>
       <Scene flip={(n + Math.floor(n / cardScenes.length)) % 2 === 1} />
     </span>
   );
@@ -312,7 +314,7 @@ export function ConstructionZone({ when }: { when: string }) {
 
       <div className="relative flex flex-col items-center gap-4 px-6 pb-4 pt-10 text-center">
         <span className="eyebrow !text-maize">Under construction</span>
-        <h3 className="display text-[clamp(40px,5.4vw,76px)] !leading-[.9] text-fg">Rush schedule<br /><span className="text-maize">coming soon.</span></h3>
+        <h3 className="display text-[clamp(40px,5.4vw,76px)] !leading-[.9] text-fg">Rush schedule<br />coming soon</h3>
         <p className="max-w-[520px] text-base leading-relaxed text-sub sm:text-lg">
           Our crew is laying the track for {when} rush. Check back soon for the full schedule.
         </p>

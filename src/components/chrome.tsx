@@ -10,18 +10,21 @@ import { URB_DEPTH, URB_FACE } from "@/data/urbLogo";
 let smooth: Lenis | null = null;
 
 export function SmoothScroll() {
+  const pathname = usePathname();
+  // The Apply page scrolls natively: with the mouse over the embedded form the browser does the scrolling,
+  // and Lenis, still easing from the last wheel turn, would pull the page back.
+  const native = /\/apply\/?$/.test(pathname ?? "");
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (native || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
     smooth = lenis;
     let id = 0;
     const raf = (t: number) => { lenis.raf(t); id = requestAnimationFrame(raf); };
     id = requestAnimationFrame(raf);
     return () => { cancelAnimationFrame(id); lenis.destroy(); smooth = null; };
-  }, []);
+  }, [native]);
   // Lenis keeps its scroll position across page changes, so a new page would open partway down.
   // Start each page at the top, unless the link points at a section (#hash).
-  const pathname = usePathname();
   useEffect(() => {
     if (window.location.hash) return;
     smooth?.scrollTo(0, { immediate: true, force: true });
@@ -80,8 +83,9 @@ export function Nav() {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setHidden(y > 160 && y > last + 2);
-      if (y < last - 2) setHidden(false);
+      // Wait for a real move: a scroll that's easing to a stop shifts a pixel or two at a time.
+      if (y > 160 && Math.abs(y - last) < 8) return;
+      setHidden(y > 160 && y > last);
       last = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -97,7 +101,7 @@ export function Nav() {
       className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-4 transition-transform duration-300"
       style={{ transform: hidden ? "translateY(-130%)" : "none" }}
     >
-      <nav aria-label="Main" className="flex items-center gap-0.5 rounded-[20px] border border-line-2 bg-[#141821]/90 p-1 text-[13.5px] max-[359px]:text-[12.5px] font-semibold sm:p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)] backdrop-blur-md sm:gap-1 sm:text-[15px]">
+      <nav aria-label="Main" className="flex items-center gap-0.5 rounded-[20px] border border-line-2 bg-[#141821]/95 lg:bg-[#141821]/90 p-1 text-[13.5px] max-[359px]:text-[12.5px] font-semibold sm:p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)] lg:backdrop-blur-md sm:gap-1 sm:text-[15px]">
         <Link href="/" aria-label="URB Consulting, home" className="group mr-0.5 block border-r border-line-2 py-1 pl-0.5 pr-2 max-[359px]:pr-1.5 outline-none sm:mr-1 sm:pl-1 sm:pr-3">
           <span className="block sm:hidden"><Logo size={30} /></span><span className="hidden sm:block"><Logo size={38} /></span>
         </Link>
