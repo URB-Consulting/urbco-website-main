@@ -65,7 +65,7 @@ export default function Home() {
           </div>
           {/* The photo takes the text's height beside it, so it never makes the card taller. */}
           <div className="relative min-h-64">
-            <Photo src={hackTheLease.photo} alt="The Hack the Lease title slide on stage at the event" label="Photo · Hack the Lease" className="absolute inset-0 h-full w-full" style={{ objectPosition: "center 40%" }} />
+            <Photo src={hackTheLease.photo} alt="The Hack the Lease title slide on stage at the event" label="Photo · Hack the Lease" sizes="(min-width: 640px) 45vw, 100vw" className="absolute inset-0 h-full w-full" style={{ objectPosition: "center 40%" }} />
           </div>
         </Reveal>
       </section>
@@ -101,7 +101,7 @@ export default function Home() {
                   {t.quote}
                 </blockquote>
                 <figcaption className="flex items-center gap-4 border-t border-line pt-6">
-                  <Photo src={t.photo} alt={t.name} label="" className="h-14 w-14 shrink-0 rounded-full" />
+                  <Photo src={t.photo} alt={t.name} label="" sizes="56px" className="h-14 w-14 shrink-0 rounded-full" />
                   <span className="flex flex-col"><b className="font-semibold">{t.name}</b><span className="text-sm text-dim">{t.detail}</span></span>
                 </figcaption>
               </figure>

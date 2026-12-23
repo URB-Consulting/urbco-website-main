@@ -40,7 +40,6 @@ export const community: CommunityPhoto[][] = [
     { src: "/images/community/social-f26-3.jpg" },
     { src: "/images/pic4.jpeg" },
     { src: "/images/community/nyc-f25-1.jpg", focus: "center 60%" },
-    { src: "/images/community/nyc-f26-lunch-2.jpg" },
     { src: "/images/pic5.jpeg" },
     { src: "/images/community/social-f26-5.jpg" },
   ],

@@ -52,6 +52,14 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
     const t = setTimeout(() => setI((n) => (n + 1) % shots.length), interval);
     return () => clearTimeout(t);
   }, [i, running, interval, shots.length]);
+  // The first photo loads with the page; the rest wait until everything else is in, or until someone clicks.
+  const [rest, setRest] = useState(false);
+  useEffect(() => {
+    const ready = () => setRest(true);
+    if (document.readyState === "complete") { ready(); return; }
+    window.addEventListener("load", ready);
+    return () => window.removeEventListener("load", ready);
+  }, []);
   const s = shots[i];
   const go = (d: number) => setI((n) => (n + d + shots.length) % shots.length);
   // Clicking the photo steps through it: the left third goes back, anywhere else goes forward.
@@ -68,7 +76,7 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
     >
       {shots.map((sh, n) => (
         <div key={n} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: n === i ? 1 : 0 }} aria-hidden={n !== i}>
-          <Photo src={sh.photo} alt={`${sh.place}, ${sh.when}`} label={`Photo · ${sh.place}`} className="h-full w-full" style={sh.focus ? { objectPosition: sh.focus } : undefined} />
+          {(n === 0 || rest) && <Photo priority={n === 0} sizes="(min-width: 1360px) 1296px, 90vw" src={sh.photo} alt={`${sh.place}, ${sh.when}`} label={`Photo · ${sh.place}`} className="h-full w-full" style={sh.focus ? { objectPosition: sh.focus } : undefined} />}
         </div>
       ))}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
@@ -267,7 +275,7 @@ export function DealtCards({ shots }: { shots: Shot[] }) {
               onTap={() => (isFront ? next() : toFront(idx))}
               className={`absolute m-0 w-[50%] touch-pan-y select-none overflow-hidden rounded-[20px] border-[6px] transition-colors duration-300 ${isFront ? "cursor-grab border-maize active:cursor-grabbing" : "cursor-pointer border-fg"}`}
             >
-              <Photo src={s.photo} alt={`${s.place}, ${s.when}`} label={s.place} className="pointer-events-none aspect-[4/5] w-full" style={s.focus ? { objectPosition: s.focus } : undefined} />
+              <Photo src={s.photo} alt={`${s.place}, ${s.when}`} label={s.place} sizes="(min-width: 640px) 600px, 65vw" className="pointer-events-none aspect-[4/5] w-full" style={s.focus ? { objectPosition: s.focus } : undefined} />
               <figcaption className={`absolute bottom-3 left-3 rounded-lg bg-ink px-3 py-2 text-sm font-semibold transition-opacity duration-300 ${isFront ? "opacity-100" : "opacity-0"}`}>{s.place}</figcaption>
             </motion.figure>
           );

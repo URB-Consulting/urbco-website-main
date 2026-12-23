@@ -2,19 +2,27 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { img } from "@/data/site";
+import { photoSet } from "@/data/photo";
 
 /** Photo with a grey placeholder when the path is missing or fails to load. */
+/**
+ * `sizes` is how wide the photo shows on screen, so the browser picks the right copy. `priority` is for a page's top photo.
+ */
 export function Photo({
-  src, alt, label, className = "", style, grayscale,
-}: { src: string | null | undefined; alt: string; label?: string; className?: string; style?: CSSProperties; grayscale?: boolean }) {
-  const [failed, setFailed] = useState(false);
+  src, alt, label, className = "", style, grayscale, sizes = "(min-width: 1024px) 640px, 100vw", priority,
+}: { src: string | null | undefined; alt: string; label?: string; className?: string; style?: CSSProperties; grayscale?: boolean; sizes?: string; priority?: boolean }) {
+  // If a WebP copy is missing, use the original; if that fails too, the placeholder.
+  const [stage, setStage] = useState<"sized" | "original" | "failed">("sized");
   const ref = useRef<HTMLImageElement>(null);
   const url = img(src);
+  const set = photoSet(src);
+  const onError = () => setStage((s) => (s === "sized" && set ? "original" : "failed"));
   useEffect(() => {
     const el = ref.current;
-    if (el && el.complete && el.naturalWidth === 0) setFailed(true);
+    if (el && el.complete && el.naturalWidth === 0) onError();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url]);
-  if (!url || failed) {
+  if (!url || stage === "failed") {
     return (
       <div className={`ph ${className}`} style={style} role="img" aria-label={alt}>
         <span className="px-4">{label ?? "Photo"}</span>
@@ -25,10 +33,13 @@ export function Photo({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       ref={ref}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+      sizes={set && stage === "sized" ? sizes : undefined}
+      srcSet={stage === "sized" ? set : undefined}
       src={url}
       alt={alt}
-      loading="lazy"
-      onError={() => setFailed(true)}
+      onError={onError}
       className={`object-cover ${grayscale ? "grayscale" : ""} ${className}`}
       style={style}
     />
@@ -94,9 +105,9 @@ export function LogoMarquee({ items, reverse, duration = 60, label }: { items: {
         {doubled.map((l, i) => (
           <span key={i} tabIndex={i < items.length ? 0 : -1} aria-hidden={i >= items.length} className="logomark" title={l.name}>
             <span role="img" aria-label={l.name} className="logomark-img" style={{ width: l.w, height: l.h }}>
-              <span aria-hidden className="logomark-mask" style={{ WebkitMaskImage: `url("${l.src}")`, maskImage: `url("${l.src}")` }} />
+              <span aria-hidden className="logomark-mask" style={{ WebkitMaskImage: `url("${img(l.src)}")`, maskImage: `url("${img(l.src)}")` }} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img aria-hidden alt="" src={l.color} className="logomark-color" decoding="async" />
+              <img aria-hidden alt="" src={img(l.color)!} className="logomark-color" decoding="async" loading="lazy" />
             </span>
           </span>
         ))}
@@ -108,14 +119,16 @@ export function LogoMarquee({ items, reverse, duration = 60, label }: { items: {
 /** Row of photos sliding across the page; sits inside SlowOnHover so hovering eases it to a crawl. */
 /* Speed is set per photo (8s each), so both rows move at the same pace however many photos they hold. */
 export function PhotoMarquee({ photos, reverse, secondsPerPhoto = 8, label }: { photos: { src: string; focus?: string }[]; reverse?: boolean; secondsPerPhoto?: number; label: string }) {
-  const duration = photos.length * secondsPerPhoto;
-  const doubled = [...photos, ...photos];
+  // The track slides by half its length, so each half has to be wider than the screen. Two passes cover very wide monitors.
+  const half = [...photos, ...photos];
+  const duration = half.length * secondsPerPhoto;
+  const doubled = [...half, ...half];
   return (
     <div className="marquee-mask" aria-label={label} role="region">
       <div className={`marquee-track ${reverse ? "reverse" : ""}`} style={{ ["--dur" as string]: `${duration}s` }}>
         {doubled.map((p, i) => (
           <div key={i} aria-hidden={i >= photos.length} className="mr-3 shrink-0">
-            <Photo src={p.src} alt={i < photos.length ? "URB members together" : ""} label="" className="aspect-[4/3] h-[190px] w-auto rounded-2xl sm:h-[260px]" style={p.focus ? { objectPosition: p.focus } : undefined} />
+            <Photo src={p.src} alt={i < photos.length ? "URB members together" : ""} label="" sizes="(min-width: 640px) 347px, 253px" className="aspect-[4/3] h-[190px] w-auto rounded-2xl sm:h-[260px]" style={p.focus ? { objectPosition: p.focus } : undefined} />
           </div>
         ))}
       </div>
