@@ -91,7 +91,7 @@ function EventCard({ e, align, state, n = 0 }: { e: RushEvent; align: "left" | "
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
           {e.link && (site.applicationsOpen
             ? <Link href={e.link.href} className="btn btn-maize">{e.link.label} →</Link>
-            : <span className="btn cursor-default border border-maize/40 bg-maize/10 text-maize">Opens {rushWhen}</span>)}
+            : <span className="btn cursor-default border border-maize/40 bg-maize/10 text-maize">Opens {site.applicationsOpenOn ?? rushWhen}</span>)}
           {e.calendar && (
             <a href={googleCalendarUrl(e)!} target="_blank" rel="noreferrer" className="w-fit font-semibold text-maize underline-offset-4 hover:underline">
               Add to Google Calendar ↗
