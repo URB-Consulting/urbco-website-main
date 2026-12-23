@@ -206,6 +206,18 @@ const parcels: Draw = (() => {
 
 const DRAW: Record<HeroStyle, Draw> = { survey, lens, parcels };
 
+/** Corner tag naming the block under the mouse (parcel number, acres, and Campus, Park, Residential...). */
+function Readout() {
+  const [text, setText] = useState("");
+  useEffect(() => { const id = setInterval(() => setText(hud.text), 90); return () => clearInterval(id); }, []);
+  if (!text) return null;
+  return (
+    <div aria-hidden className="pointer-events-none absolute bottom-5 left-6 z-[1] hidden items-center gap-2 rounded-md border border-maize/30 bg-ink/85 px-2.5 py-1.5 font-mono text-[11px] tracking-[.04em] text-maize sm:flex">
+      <span className="h-1.5 w-1.5 rounded-full bg-maize" />{text}
+    </div>
+  );
+}
+
 function Corners({ size = "h-3.5 w-3.5" }: { size?: string }) {
   const c = `absolute ${size} border-fg/70`;
   return (
@@ -282,6 +294,7 @@ export function HeroStage({ initial, children }: { initial: HeroStyle; children:
         <MapCanvas draw={DRAW[initial]} />
       </div>
       <div className="relative">{children}</div>
+      <Readout />
     </section>
   );
 }
