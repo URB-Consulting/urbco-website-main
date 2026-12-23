@@ -1,13 +1,12 @@
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { heroShots, pillars, nycTrek2026, trekCards, testimonials, hackTheLease, community } from "@/data/content";
-import { companyLogos as companies } from "@/data/logos";
-import { LogoMarquee, PhotoMarquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
-import { DealtCards, IntroGlide, PhotoFrame, PinnedPanels } from "@/components/home";
+import { heroShots, nycTrek2026, trekCards, testimonials, hackTheLease, community } from "@/data/content";
+import { PhotoMarquee, SlowOnHover, Photo, Reveal, RiseText, SectionHead } from "@/components/basics";
+import { DealtCards, IntroGlide, PhotoFrame, WorkRows } from "@/components/home";
+import { featured, projects } from "@/data/projects";
 import { HeroStage, HeroHeadline } from "@/components/hero";
 
 export default function Home() {
-  const half = Math.ceil(companies.length / 2);
   return (
     <>
       <HeroStage initial={site.heroStyle}>
@@ -33,26 +32,21 @@ export default function Home() {
         <IntroGlide><PhotoFrame shots={heroShots} /></IntroGlide>
       </section>
 
-      <PinnedPanels
-        items={pillars}
-        head={<SectionHead eyebrow="What membership is" title="A semester at URB." aside={<span className="eyebrow hidden lg:block">Scroll to slide through</span>} />}
-      />
-
-      <section className="pb-28">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionHead eyebrow="Our journeys" title="Where we've been." className="pb-10" />
-        </div>
-        <SlowOnHover className="flex flex-col gap-1">
-          <LogoMarquee items={companies.slice(0, half)} label="Companies, row one" />
-          <LogoMarquee items={companies.slice(half)} reverse label="Companies, row two" />
-        </SlowOnHover>
+      <section className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
+        <SectionHead
+          title="Recent clients"
+          aside={<Link href="/projects/" className="font-semibold text-maize underline-offset-4 hover:underline">All {projects.length} projects →</Link>}
+          className="pb-10"
+        />
+        <WorkRows items={featured} />
       </section>
+
 
       <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
         <Reveal className="grid overflow-hidden rounded-[28px] border border-line sm:grid-cols-[1.3fr_1fr]">
           <div className="flex min-w-0 flex-col gap-6 bg-panel p-8 sm:p-12">
-            <span className="eyebrow !text-maize">We host events too · {hackTheLease.when}</span>
-            <h2 className="display text-[clamp(52px,6.6vw,100px)] !leading-[.86]">Hack the <span className="text-maize">Lease.</span></h2>
+            <span className="eyebrow !text-maize">Hackathon · {hackTheLease.when}</span>
+            <h2 className="display text-[clamp(52px,6.6vw,100px)] !leading-[.86]">Hack the Lease</h2>
             <p className="max-w-[540px] text-lg leading-relaxed text-sub">{hackTheLease.body}</p>
           </div>
           {/* The photo takes the text's height beside it, so it never makes the card taller. */}
@@ -64,20 +58,19 @@ export default function Home() {
 
       <section className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-14 px-4 pb-28 sm:px-8">
         <Reveal className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
-          <span className="eyebrow !text-maize">Treks</span>
-          <h2 className="display text-[clamp(44px,5vw,76px)]">We go where it&apos;s built.</h2>
-          <p className="text-lg leading-relaxed text-sub">Our annual NYC trek: six companies in two days.</p>
+          <h2 className="display text-[clamp(44px,5vw,76px)]">Treks</h2>
+          <p className="text-lg leading-relaxed text-sub">Every fall we spend two days in New York visiting companies. In 2026 that was six:</p>
           <div className="flex flex-wrap gap-2">
             {nycTrek2026.map((c) => <span key={c} className="rounded-full border border-line-2 px-3.5 py-2 text-sm font-semibold">{c}</span>)}
           </div>
-          <span className="eyebrow">Also: Chicago, AECOM, JPMorganChase HQ, Newlab Brooklyn + Detroit</span>
+          <p className="text-[15px] leading-relaxed text-dim">Past treks also went to Chicago, AECOM, JPMorganChase HQ, and Newlab in Brooklyn and Detroit. Next up in Winter 2027: Miami and Detroit.</p>
         </Reveal>
         <div className="min-w-0 flex-[1.3_1_480px] overflow-x-clip py-6"><DealtCards shots={trekCards} /></div>
       </section>
 
       <section className="pb-28">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionHead eyebrow="Community" title="Life at URB." className="pb-10" />
+          <SectionHead title="Life at URB" className="pb-10" />
         </div>
         <SlowOnHover className="flex flex-col gap-3">
           <PhotoMarquee photos={community[0]} label="Photos of URB members, row one" />
@@ -86,7 +79,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
-        <SectionHead eyebrow="Testimonials" title="Hear from our members." className="pb-10" />
+        <SectionHead title="From our members" className="pb-10" />
         <div className="grid gap-4 md:grid-cols-2">
           {testimonials.map((t) => (
             <Reveal key={t.name}>
@@ -108,8 +101,7 @@ export default function Home() {
       <section className="mx-auto max-w-[1280px] px-4 pb-20 sm:px-8">
         <Link href="/partner/" className="flex flex-wrap items-center justify-between gap-5 rounded-[20px] border border-dashed border-line-2 px-7 py-6 transition-colors hover:border-maize">
           <span className="flex flex-col gap-1.5">
-            <span className="eyebrow">For organizations</span>
-            <span className="text-xl font-semibold tracking-tight sm:text-2xl">Have a project for a Michigan team? We take on new clients every semester.</span>
+            <span className="text-xl font-semibold tracking-tight sm:text-2xl">Have a project for a student team? We take on new clients every semester.</span>
           </span>
           <span className="font-semibold text-maize">Partner with us →</span>
         </Link>

@@ -11,8 +11,6 @@ export const metadata: Metadata = { title: "Partner", description: "Work with UR
 export default function WorkWithUs() {
   const c = site.clientContact;
   const svc = services.map((s) => ({ ...s, project: projects.find((p) => p.id === s.projectId) }));
-  // The clients shown under "What we do" lead the list, then everyone else.
-  const clients = [...new Set([...svc.flatMap((s) => (s.project ? [s.project.partner] : [])), ...clientNames])];
   return (
     <>
       <section className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-4 pb-16 pt-40 text-center sm:px-8">
@@ -28,7 +26,7 @@ export default function WorkWithUs() {
 
       <section className="border-y border-line py-10">
         <h2 className="pb-5 text-center text-sm font-semibold uppercase tracking-[.08em] text-dim">Past clients</h2>
-        <p className="mx-auto flex max-w-[1100px] flex-wrap justify-center gap-x-7 gap-y-2 px-4 text-lg font-semibold text-sub sm:px-8">{clients.map((n) => <span key={n}>{n}</span>)}</p>
+        <p className="mx-auto flex max-w-[1100px] flex-wrap justify-center gap-x-7 gap-y-2 px-4 text-lg font-semibold text-sub sm:px-8">{clientNames.map((n) => <span key={n}>{n}</span>)}</p>
       </section>
 
       <section className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
