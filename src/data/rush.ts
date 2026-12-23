@@ -72,7 +72,7 @@ export const closedRush: RushEvent[] = [
   { name: "Optimization Challenge", date: null, time: null, place: null, description: "Solve a business problem in a small team with other rushees" },
   { name: "Community Service Social", date: null, time: null, place: null, description: "Volunteer alongside URB members" },
   { name: "Professional Development Event", date: null, time: null, place: null, description: "Work in a group to create and present a solution to a real urban technology problem" },
-  { name: "Interviews", date: null, time: "Times vary", place: "Locations vary", description: "One-on-one interviews for selected applicants. Want to talk to a member first? Coffee chats are optional." },
+  { name: "Interviews", date: null, time: "Times vary", place: "Locations vary", description: "One-on-one interviews for selected applicants. Coffee chats are optional." },
 ];
 
 // Index across openRush + closedRush (0-based). null = nothing highlighted.
@@ -108,6 +108,6 @@ export const joinFaq = [
   },
   {
     q: "How does recruitment work?",
-    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two mass meetings. You apply on this site and need to attend at least one mass meeting, before or after you apply. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
+    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two mass meetings. You apply on this site and need to attend at least one mass meeting. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
   },
 ];
