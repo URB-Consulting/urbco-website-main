@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { ApplicationForm } from "@/components/apply";
 import { site } from "@/data/site";
-import { rushWhen } from "@/data/rush";
 
 export const metadata: Metadata = { title: "Apply", description: "Apply to URB Consulting." };
 
@@ -11,10 +10,7 @@ export default function ApplyPage() {
     return (
       <section className="mx-auto flex min-h-[70vh] max-w-[900px] flex-col items-start justify-center gap-6 px-4 pb-24 pt-40 sm:px-8">
         <span className="eyebrow !text-maize">{site.recruitingTerm} recruitment</span>
-        <h1 className="display text-[clamp(56px,8vw,112px)]">Applications open soon</h1>
-        <p className="max-w-[560px] text-lg leading-relaxed text-sub">
-          The {site.recruitingTerm} application opens in {rushWhen}. Follow us on Instagram to hear the moment it&apos;s live.
-        </p>
+        <h1 className="display text-[clamp(56px,8vw,112px)]">Applications open {site.applicationsOpenOn ?? "soon"}</h1>
         <div className="flex flex-wrap gap-3">
           <a href={site.instagram} target="_blank" rel="noreferrer" className="btn btn-maize">Follow @urb.consulting →</a>
           <Link href="/join/" className="btn btn-ghost">How rush works</Link>

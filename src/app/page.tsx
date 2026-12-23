@@ -14,7 +14,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-7 px-4 pb-14 pt-36 text-center sm:px-8 sm:pt-44">
           <Link href="/join/" className="inline-flex items-center gap-2.5 rounded-full border border-line-2 bg-panel py-1.5 pl-1.5 pr-4 text-[13px] text-[#c9cdd4] transition-colors hover:border-maize">
             <span className="rounded-full bg-maize px-2.5 py-0.5 text-xs font-semibold text-ink">Recruiting</span>
-            {site.recruitingTerm} applications open soon →
+            {site.recruitingTerm} applications {site.applicationsOpen ? "are open" : `open ${site.applicationsOpenOn ?? "soon"}`} →
           </Link>
           <HeroHeadline label={site.headline} lead={<RiseText text="Consulting for" />} items={site.headlineWords} />
           <p className="max-w-[640px] text-lg leading-relaxed text-sub sm:text-xl">

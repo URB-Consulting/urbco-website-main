@@ -20,9 +20,9 @@ export default function JoinPage() {
         <div className="flex flex-wrap justify-center gap-3">
           {site.applicationsOpen
             ? <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>
-            : <span className="btn cursor-default border border-maize/40 bg-maize/10 text-maize">Applications open {rushWhen}</span>}
+            : <span className="btn cursor-default border border-maize/40 bg-maize/10 text-maize">Applications open {site.applicationsOpenOn ?? rushWhen}</span>}
         </div>
-        <span className="pt-4 text-lg font-semibold text-fg">{scheduleOut ? `Applications due ${site.applicationDeadline ?? `${rushWhen}, exact date TBA`} · dates may change` : "Schedule coming soon"}</span>
+        <span className="pt-4 text-lg font-semibold text-fg">{scheduleOut ? `Applications due ${site.applicationDeadline ? `${site.applicationDeadline}, 11:59pm` : `${rushWhen}, exact date TBA`}` : "Schedule coming soon"}</span>
       </section>
 
       <section className="mx-auto max-w-[1100px] px-4 pb-28 sm:px-8">
@@ -35,8 +35,8 @@ export default function JoinPage() {
               Subscribe to Calendar <span aria-hidden className="text-maize transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="absolute left-1/2 top-full mt-2 flex w-[260px] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-line-2 bg-panel">
-              <a href={rushFeed.google} target="_blank" rel="noreferrer" className="px-5 py-3.5 font-semibold transition-colors hover:text-maize">Google Calendar<span className="block text-sm font-normal text-dim">On a computer only</span></a>
-              <a href={rushFeed.webcal} className="border-t border-line px-5 py-3.5 font-semibold transition-colors hover:text-maize">Apple Calendar or Outlook<span className="block text-sm font-normal text-dim">iPhone, Mac, or Outlook on a computer</span></a>
+              <a href={rushFeed.google} target="_blank" rel="noreferrer" className="px-5 py-3.5 font-semibold transition-colors hover:text-maize">Google Calendar<span className="block text-sm font-normal text-dim">Computer only</span></a>
+              <a href={rushFeed.webcal} className="border-t border-line px-5 py-3.5 font-semibold transition-colors hover:text-maize">Apple Calendar or Outlook</a>
             </div>
           </details>
         )}
@@ -85,7 +85,7 @@ export default function JoinPage() {
         const inner = (
           <div className="mx-auto flex max-w-[1360px] flex-col gap-4">
             <span className="font-mono text-[13px] uppercase tracking-[.06em]">
-              {!site.applicationsOpen ? `Applications open ${rushWhen} · follow @urb.consulting for the drop` : scheduleOut && site.applicationDeadline ? `Applications close ${site.applicationDeadline} · 11:59pm` : `Rush is in ${rushWhen} · schedule coming soon`}
+              {!site.applicationsOpen ? `Applications open ${site.applicationsOpenOn ?? rushWhen} · follow @urb.consulting for the drop` : scheduleOut && site.applicationDeadline ? `Applications close ${site.applicationDeadline} · 11:59pm` : `Rush is in ${rushWhen} · schedule coming soon`}
             </span>
             <span className="text-[11vw] font-black leading-[.82] tracking-[-0.065em] transition-transform duration-500 group-hover:translate-x-4">{site.applicationsOpen ? "Apply now →" : "Opening soon →"}</span>
           </div>
