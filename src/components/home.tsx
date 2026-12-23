@@ -189,11 +189,11 @@ export function WorkRows({ items }: { items: Project[] }) {
           href={`/projects/#${p.id}`}
           onMouseEnter={() => setHov(i)}
           onFocus={() => setHov(i)}
-          className="group flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-line py-4 transition-colors hover:text-maize focus-visible:text-maize focus-visible:outline-none"
+          className="group flex items-baseline gap-x-6 border-b border-line py-3 transition-colors hover:text-maize focus-visible:text-maize focus-visible:outline-none"
         >
-          <span className="eyebrow w-10">{String(i + 1).padStart(2, "0")}</span>
-          <span className="w-full text-[clamp(23px,2.2vw,30px)] font-extrabold leading-none tracking-[-0.04em] transition-transform duration-300 group-hover:translate-x-3 lg:w-[380px] lg:whitespace-nowrap">{p.partner}</span>
-          <span className="min-w-[200px] flex-1 text-base text-sub">{p.short}</span>
+          <span className="eyebrow hidden w-10 sm:block">{String(i + 1).padStart(2, "0")}</span>
+          <span className="flex-1 text-lg font-bold leading-tight tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-2 sm:w-[230px] sm:flex-none sm:text-xl lg:w-[300px]">{p.partner}</span>
+          <span className="hidden min-w-0 flex-1 text-[15px] text-sub sm:block">{p.short}</span>
           <span className="eyebrow">{p.domain}</span>
         </Link>
       ))}

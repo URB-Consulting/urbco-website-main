@@ -4,6 +4,7 @@ import { site } from "@/data/site";
 import { clientNames, projects } from "@/data/projects";
 import { clientAsks, clientQuote, partnerFaq, phases, services } from "@/data/content";
 import { Ph, Photo, Reveal, RiseText } from "@/components/basics";
+import { PhotoHero } from "@/components/photo-hero";
 import { ServicePicker } from "@/components/clients";
 
 export const metadata: Metadata = { title: "Partner", description: "Work with URB Consulting, a tech consulting club at the University of Michigan: strategy, software, and research projects from student teams." };
@@ -13,16 +14,20 @@ export default function WorkWithUs() {
   const svc = services.map((s) => ({ ...s, project: projects.find((p) => p.id === s.projectId) }));
   return (
     <>
-      <section className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-4 pb-16 pt-40 text-center sm:px-8">
-        <h1 className="display text-[clamp(64px,10vw,156px)] !leading-[.84]"><RiseText text="Work with URB" /></h1>
-        <p className="max-w-[660px] text-lg leading-relaxed text-sub sm:text-xl">
-          Each semester, a team of five or six University of Michigan students works on one client&apos;s project for the full term: strategy, software or research. Startups, companies, nonprofits and cities have all worked with us.
-        </p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <a href="#contact" className="btn btn-maize">Contact us →</a>
-          <Link href="/projects/" className="btn btn-ghost">See past work</Link>
+      <PhotoHero photo="partner-team" phone={{ height: "87.2vw", text: "54vw" }} alt="The World Economic Forum project team in front of their presentation" className="mb-12 lg:max-xl:!min-h-[600px]">
+        <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-5 px-4 pb-4 sm:px-8">
+          <h1 className="display text-[12.8vw] sm:text-[clamp(64px,8.4vw,120px)] !leading-[.84]"><RiseText text="Work with URB" /></h1>
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+            <p className="max-w-[720px] text-lg leading-relaxed text-[#d5d9e0]">
+              Each semester, a team of five or six University of Michigan students works on one client&apos;s project for the full term: strategy, software or research. Startups, companies, nonprofits and cities have all worked with us.
+            </p>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <a href="#contact" className="btn btn-maize">Contact us →</a>
+              <Link href="/projects/" className="btn btn-ghost">See past work</Link>
+            </div>
+          </div>
         </div>
-      </section>
+      </PhotoHero>
 
       <section className="border-y border-line py-10">
         <h2 className="pb-5 text-center text-sm font-semibold uppercase tracking-[.08em] text-dim">Past clients</h2>

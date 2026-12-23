@@ -75,7 +75,7 @@ export default function Home() {
           small
           title="Recent clients"
           aside={<Link key="all" href="/projects/" className="font-semibold text-maize underline-offset-4 hover:underline">All {projects.length} projects →</Link>}
-          className="pb-6"
+          className="pb-4"
         />
         <WorkRows items={featured} />
       </section>

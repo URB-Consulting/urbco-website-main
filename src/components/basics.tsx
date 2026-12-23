@@ -128,7 +128,7 @@ export function SectionHead({ eyebrow, title, aside, small, className = "" }: { 
     <div className={`flex flex-wrap items-end justify-between gap-4 ${className}`}>
       <div className="flex flex-col gap-4">
         {eyebrow && <span className="eyebrow !text-maize">{eyebrow}</span>}
-        <h2 className={`display ${small ? "text-[clamp(32px,3.6vw,52px)]" : "text-[clamp(44px,6vw,88px)]"}`}>{title}</h2>
+        <h2 className={`display ${small ? "text-[clamp(28px,2.8vw,40px)]" : "text-[clamp(44px,6vw,88px)]"}`}>{title}</h2>
       </div>
       {aside}
     </div>
