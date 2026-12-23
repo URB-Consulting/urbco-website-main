@@ -3,7 +3,7 @@
 import { UndatedCardScene } from "./construction";
 import Link from "@/components/Lnk";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useMotionValueEvent, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { googleCalendarUrl, type RushEvent } from "@/data/rush";
 
 /** Reduced-motion setting, read only after the first render so it always matches the prebuilt HTML. */
@@ -102,9 +102,9 @@ function EventCard({ e, align, state, n = 0 }: { e: RushEvent; align: "left" | "
 }
 
 export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: RushEvent[]; nextUp: number | null }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
   const reduce = useReduced();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end 60%"] });
+  const { scrollYProgress } = useScroll({ target: lineRef, offset: ["start 60%", "end 60%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   // The train rides the front of the maize fill.
   // --th is the train's height, so it stays on the line from the first stop to the last.
@@ -112,10 +112,11 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
   const travel = useMotionValue(0);
   const trainY = useTransform(() => travel.get() * (reduce ? 1 : Math.min(1, Math.max(0, fill.get()))));
   // Once the train reaches the "Closed rush" marker it takes off as a plane.
-  const lineRef = useRef<HTMLDivElement>(null);
   const closedRef = useRef<HTMLLIElement>(null);
   const takeoff = useRef(1);
   const [flying, setFlying] = useState(false);
+  // At the end of the line the plane flies off the page; scrolling back up lands it.
+  const [arrived, setArrived] = useState(false);
   useLayoutEffect(() => {
     const measure = () => {
       const line = lineRef.current, li = closedRef.current;
@@ -125,17 +126,18 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
       const mid = li.offsetTop + li.offsetHeight / 2;
       takeoff.current = (mid - th / 2) / Math.max(1, line.offsetHeight - th);
       setFlying(fill.get() >= takeoff.current);
+      setArrived(fill.get() >= 0.985);
     };
     // Re-measure whenever the line's height changes (fonts and cards settling, window resizes).
     const ro = new ResizeObserver(measure);
     if (lineRef.current) ro.observe(lineRef.current);
     return () => ro.disconnect();
   }, [fill, travel]);
-  useMotionValueEvent(fill, "change", (v) => setFlying(v >= takeoff.current));
-  // When the "Takeoff" stop scrolls into view, the plane flies off the page; scrolling back up lands it.
-  const finalRef = useRef<HTMLDivElement>(null);
-  const atTakeoff = useInView(finalRef, { margin: "0px 0px -30% 0px" });
-  const gone = flying && atTakeoff;
+  useMotionValueEvent(fill, "change", (v) => {
+    setFlying(v >= takeoff.current);
+    setArrived(v >= 0.985);
+  });
+  const gone = flying && arrived;
 
   const rows: ({ kind: "phase"; label: string } | { kind: "event"; e: RushEvent; idx: number })[] = [
     { kind: "phase", label: "Open rush" },
@@ -148,7 +150,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
   let undated = 0;
 
   return (
-    <div ref={ref} className="relative">
+    <div className="relative">
       <div ref={lineRef} className="relative pb-10 [--th:2.75rem] lg:[--th:3.5rem]">
       <div aria-hidden className="absolute bottom-0 left-[22px] top-0 w-1 -translate-x-1/2 rounded bg-line lg:left-1/2" />
       <motion.div aria-hidden className="absolute left-[22px] top-0 w-1 origin-top -translate-x-1/2 rounded bg-maize lg:left-1/2" style={{ height: "100%", scaleY: reduce ? 1 : fill }} />
@@ -206,7 +208,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
         })}
       </ol>
       </div>
-      <div ref={finalRef} className="flex flex-col gap-3 pb-2 lg:items-center lg:text-center">
+      <div className="flex flex-col gap-3 pb-2 lg:items-center lg:text-center">
         <span className="relative -ml-[6px] flex h-14 w-14 items-center justify-center rounded-2xl bg-maize text-2xl font-black text-ink lg:ml-0" aria-hidden>✓</span>
         <span className="eyebrow pt-2 !text-maize">Final destination</span>
         <span className="display text-[clamp(40px,5vw,72px)]">Decisions released<br />Welcome to URB</span>
