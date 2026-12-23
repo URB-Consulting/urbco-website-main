@@ -10,18 +10,21 @@ import { URB_DEPTH, URB_FACE } from "@/data/urbLogo";
 let smooth: Lenis | null = null;
 
 export function SmoothScroll() {
+  const pathname = usePathname();
+  // The Apply page scrolls natively: with the mouse over the embedded form the browser does the scrolling,
+  // and Lenis, still easing from the last wheel turn, would pull the page back.
+  const native = /\/apply\/?$/.test(pathname ?? "");
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (native || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
     smooth = lenis;
     let id = 0;
     const raf = (t: number) => { lenis.raf(t); id = requestAnimationFrame(raf); };
     id = requestAnimationFrame(raf);
     return () => { cancelAnimationFrame(id); lenis.destroy(); smooth = null; };
-  }, []);
+  }, [native]);
   // Lenis keeps its scroll position across page changes, so a new page would open partway down.
   // Start each page at the top, unless the link points at a section (#hash).
-  const pathname = usePathname();
   useEffect(() => {
     if (window.location.hash) return;
     smooth?.scrollTo(0, { immediate: true, force: true });
@@ -80,8 +83,9 @@ export function Nav() {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setHidden(y > 160 && y > last + 2);
-      if (y < last - 2) setHidden(false);
+      // Wait for a real move: a scroll that's easing to a stop shifts a pixel or two at a time.
+      if (y > 160 && Math.abs(y - last) < 8) return;
+      setHidden(y > 160 && y > last);
       last = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
