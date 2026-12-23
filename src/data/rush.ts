@@ -63,7 +63,7 @@ export const openRush: RushEvent[] = [
   },
   { name: "Mass Meeting 1 (Hybrid)", date: "Mon, Jan 18", time: "6–8pm", place: "Room TBA", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person.", calendar: { start: "2027-01-18T18:00", end: "2027-01-18T20:00", where: "Room TBA" }, tag: "Required: attend at least one" },
   { name: "Mass Meeting 2 (Hybrid)", date: "Wed, Jan 20", time: "6–8pm", place: "Room TBA", description: "Missed the first one? Come meet the team and ask questions before applications close.", calendar: { start: "2027-01-20T18:00", end: "2027-01-20T20:00", where: "Room TBA" }, tag: "Required: attend at least one" },
-  { name: "Application Due", date: "Sat, Jan 23", time: "11:59pm", place: "urbumich.com/apply", description: "Submit your application before the deadline to be considered for closed rush. You need to have attended at least one mass meeting.", calendar: { start: "2027-01-23T23:59", end: "2027-01-23T23:59", where: "https://urbumich.com/apply/" }, link: { label: "Apply now", href: "/apply/" } },
+  { name: "Application Due", date: "Sat, Jan 23", time: "11:59pm", place: null, description: "Submit your application before the deadline to be considered for closed rush. You need to have attended at least one mass meeting.", calendar: { start: "2027-01-23T23:59", end: "2027-01-23T23:59", where: "https://urbumich.com/apply/" }, link: { label: "Apply now", href: "/apply/" } },
 ];
 
 // Closed rush stays blurred on the page while its dates are null.
