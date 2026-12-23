@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { closedRush, joinFaq, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
+import { closedRush, joinFaq, nextUp, openRush, rushFeed, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
 import { RiseText } from "@/components/basics";
 import { RushLine } from "@/components/join";
 import { ConstructionZone } from "@/components/construction";
@@ -29,6 +29,17 @@ export default function JoinPage() {
         <h2 className="display pb-6 text-center text-[clamp(44px,6vw,88px)]">
           {scheduleOut ? <>{site.recruitingTerm} rush</> : <>{site.recruitingTerm} rush</>}
         </h2>
+        {scheduleOut && (
+          <details className="group relative z-20 mx-auto mb-4 w-fit">
+            <summary className="btn cursor-pointer list-none border border-line-2 bg-panel text-fg transition-colors hover:border-maize [&::-webkit-details-marker]:hidden">
+              Subscribe to Calendar <span aria-hidden className="text-maize transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div className="absolute left-1/2 top-full mt-2 flex w-[260px] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-line-2 bg-panel">
+              <a href={rushFeed.google} target="_blank" rel="noreferrer" className="px-5 py-3.5 font-semibold transition-colors hover:text-maize">Google Calendar</a>
+              <a href={rushFeed.webcal} className="border-t border-line px-5 py-3.5 font-semibold transition-colors hover:text-maize">Apple Calendar or Outlook</a>
+            </div>
+          </details>
+        )}
         {scheduleOut ? <RushLine open={openRush} closed={closedRush} nextUp={nextUp} /> : <ConstructionZone when={rushTerm} />}
       </section>
 

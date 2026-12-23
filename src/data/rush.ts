@@ -14,6 +14,14 @@ export type RushEvent = {
   link?: { label: string; href: string };
   /** Exact start and end in Ann Arbor time, e.g. "2027-01-13T16:00". Shows an "Add to Google Calendar" button. */
   calendar?: { start: string; end: string; where: string };
+  /** Same shape as `calendar`, for events that belong in the subscribed calendar but have no button on their card. */
+  feed?: { start: string; end: string; where: string };
+};
+
+/** The rush calendar people can subscribe to (built by src/app/rush.ics/route.ts). */
+export const rushFeed = {
+  webcal: "webcal://urbumich.com/rush.ics",
+  google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent("webcal://urbumich.com/rush.ics")}`,
 };
 
 /** Google Calendar "add event" link for an event with exact times (Ann Arbor time zone). */
@@ -54,9 +62,9 @@ export const openRush: RushEvent[] = [
     description: "Meet URB members at Winterfest North",
     calendar: { start: "2027-01-15T13:00", end: "2027-01-15T16:00", where: "Pierpont Commons, 2101 Bonisteel Blvd, Ann Arbor, MI" },
   },
-  { name: "Mass Meeting 1 (Hybrid)", date: "Mon, Jan 18", time: "6–8pm", place: "Room TBD", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person.", tag: "Required: attend at least one" },
-  { name: "Mass Meeting 2 (Hybrid)", date: "Wed, Jan 20", time: "6–8pm", place: "Room TBD", description: "Missed the first one? Come meet the team and ask questions before applications close.", tag: "Required: attend at least one" },
-  { name: "Application Due", date: "Sat, Jan 23", time: "11:59pm", place: "urbumich.com/apply", description: "Submit your application before the deadline to be considered for closed rush. You need to have attended at least one mass meeting.", link: { label: "Apply", href: "/apply/" } },
+  { name: "Mass Meeting 1 (Hybrid)", date: "Mon, Jan 18", time: "6–8pm", place: "Room TBD", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person.", feed: { start: "2027-01-18T18:00", end: "2027-01-18T20:00", where: "Room TBD" }, tag: "Required: attend at least one" },
+  { name: "Mass Meeting 2 (Hybrid)", date: "Wed, Jan 20", time: "6–8pm", place: "Room TBD", description: "Missed the first one? Come meet the team and ask questions before applications close.", feed: { start: "2027-01-20T18:00", end: "2027-01-20T20:00", where: "Room TBD" }, tag: "Required: attend at least one" },
+  { name: "Application Due", date: "Sat, Jan 23", time: "11:59pm", place: "urbumich.com/apply", description: "Submit your application before the deadline to be considered for closed rush. You need to have attended at least one mass meeting.", feed: { start: "2027-01-23T23:59", end: "2027-01-23T23:59", where: "https://urbumich.com/apply/" }, link: { label: "Apply", href: "/apply/" } },
 ];
 
 // Closed rush stays blurred on the page while its dates are null.
