@@ -1,7 +1,7 @@
 import { openRush, scheduleOut } from "@/data/rush";
 
 // The rush calendar people subscribe to from /join. It is rebuilt from src/data/rush.ts on every deploy,
-// so changing a date there updates everyone's calendar. Events show up once they have a `calendar` or `feed` time.
+// so changing a date there updates everyone's calendar. Events show up once they have a `calendar` time.
 // Open rush only: anyone can subscribe, and closed rush is by invitation, so its events must never be added here.
 export const dynamic = "force-static";
 
@@ -26,7 +26,7 @@ export function GET() {
     // Ids come from the name, not the date, so a moved event updates instead of showing up twice.
     const slug = e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const nth = (seen[slug] = (seen[slug] ?? 0) + 1);
-    const c = e.calendar ?? e.feed;
+    const c = e.calendar;
     if (!c) return [];
     return [
       "BEGIN:VEVENT",
