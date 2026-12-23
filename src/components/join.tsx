@@ -80,10 +80,10 @@ function EventCard({ e, align, state, n = 0 }: { e: RushEvent; align: "left" | "
       <span className="text-2xl font-extrabold tracking-[-0.03em]">{e.name}</span>
       {/* Phones: date and time in maize on the card. Desktop shows them beside the line instead. */}
       {e.date && (
-        <span className="text-[19px] font-bold leading-snug tracking-tight text-maize lg:hidden">{e.date}<br />{e.time ?? "Time TBD"}</span>
+        <span className="text-[19px] font-bold leading-snug tracking-tight text-maize lg:hidden">{e.date}<br />{e.time ?? "Time TBA"}</span>
       )}
       <span className="text-[15px] font-semibold text-[#c9cdd4]">
-        {!e.date && !e.time && !e.place ? "Date, time and place TBD" : !e.date ? `${e.time ?? "Time TBD"} · ${e.place ?? "Place TBD"}` : e.place ?? "Place TBD"}
+        {!e.date && !e.time && !e.place ? "Date, time and place TBA" : !e.date ? `${e.time ?? "Time TBA"} · ${e.place ?? "Place TBA"}` : e.place ?? "Place TBA"}
       </span>
       <p className="text-[15px] leading-relaxed text-sub">{e.description}</p>
       {(e.link || e.calendar) && (
@@ -192,7 +192,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
           const date = r.e.date && (
             <span className={`hidden flex-col gap-1 tracking-tight lg:flex ${left ? "" : "items-end text-right"}`}>
               <span className="text-[40px] font-extrabold leading-none tracking-[-0.04em] text-fg">{r.e.date}</span>
-              <span className="text-2xl font-bold text-maize">{r.e.time ?? "Time TBD"}</span>
+              <span className="text-2xl font-bold text-maize">{r.e.time ?? "Time TBA"}</span>
             </span>
           );
           return (
