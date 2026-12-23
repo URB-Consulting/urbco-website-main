@@ -26,10 +26,12 @@ export default function ApplyPage() {
       <div className="flex flex-col gap-5">
         <span className="eyebrow !text-maize">{site.recruitingTerm} recruitment</span>
         <h1 className="display text-[clamp(52px,8vw,96px)]">Apply to URB</h1>
-        <p className="max-w-[600px] text-lg leading-relaxed text-sub">
-          {site.applicationDeadline && <><span className="font-semibold text-fg">Due {site.applicationDeadline} at 11:59pm.</span> </>}
-          To be considered, attend at least one <Link href="/join/" className="font-semibold text-maize underline-offset-4 hover:underline">mass meeting</Link>.
-        </p>
+        <div className="flex max-w-[640px] flex-col gap-2">
+          <p className="text-xl font-bold leading-snug tracking-[-0.02em] text-fg sm:text-2xl">
+            To be considered, attend at least one <Link href="/join/" className="text-maize underline-offset-4 hover:underline">mass meeting</Link>.
+          </p>
+          {site.applicationDeadline && <p className="text-lg text-sub">Due {site.applicationDeadline} at 11:59pm.</p>}
+        </div>
       </div>
       <ApplicationForm url={site.tallyUrl} background={site.tallyBackground} />
     </section>
