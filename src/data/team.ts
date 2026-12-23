@@ -33,7 +33,7 @@ export const teamsTag = "F26";
 export const teams: Team[] = [
   {
     client: "Urban Solar",
-    blurb: "A partner portal and order tool for North America's leading maker of solar-powered bus stop lighting, at 30,000+ stops",
+    blurb: "A partner portal and order tool for North America's leading maker of solar-powered bus stop lighting, at 30,000+ stops.",
     members: [
       { name: "Ethan Sapp", role: "Project Manager", photo: "/images/about_pics/headshots/ethan.jpg" },
       { name: "Henry Parker", role: "Urban Technology", photo: "/images/about_pics/headshots/henry.png" },
@@ -44,7 +44,7 @@ export const teams: Team[] = [
   },
   {
     client: "Throne Labs",
-    blurb: "A funding playbook, city comparisons, and financial models to help cities pay to keep public restrooms running",
+    blurb: "A funding playbook, city comparisons, and financial models to help cities pay to keep public restrooms running.",
     members: [
       { name: "Yoshi Sarkar", role: "Project Manager", photo: "/images/about_pics/headshots/yoshi.jpg" },
       { name: "Amy Mei", role: "Economics", photo: "/images/about_pics/headshots/amy-mei.jpg" },
@@ -56,7 +56,7 @@ export const teams: Team[] = [
   },
   {
     client: "Adobe",
-    blurb: "User research across Michigan to turn students into monthly users of Adobe Student Spaces in Acrobat",
+    blurb: "User research across Michigan to turn students into monthly users of Adobe Student Spaces in Acrobat.",
     members: [
       { name: "Charles Agnew", role: "Project Manager", photo: "/images/about_pics/headshots/charles.jpg" },
       { name: "Jared Meryn", role: "Economics + IA", photo: "/images/about_pics/headshots/jared-meryn.jpg" },
@@ -68,7 +68,7 @@ export const teams: Team[] = [
   },
   {
     client: "Chip Motors",
-    blurb: "Go-to-market strategy, research, and product work for a Miami startup's street-legal electric vehicle ahead of launch",
+    blurb: "Go-to-market strategy, research, and product work for a Miami startup's street-legal electric vehicle ahead of launch.",
     members: [
       { name: "Raj Dixit", role: "Project Manager", photo: "/images/about_pics/headshots/raj-dixit.jpg" },
       { name: "Natalie Beckman", role: "Economics", photo: "/images/about_pics/headshots/natalie.jpg" },
@@ -79,7 +79,7 @@ export const teams: Team[] = [
   },
   {
     client: "World Economic Forum",
-    blurb: "A Brain Economy Playbook for cities, with strategies for Houston and Santiago and a prototype online diagnostic",
+    blurb: "A Brain Economy Playbook for cities, with strategies for Houston and Santiago and a prototype online diagnostic.",
     members: [
       { name: "Alexa Kahn", role: "Project Manager", photo: "/images/about_pics/headshots/alexa.jpg" },
       { name: "Alira Walker", role: "Math", photo: "/images/about_pics/headshots/alira-walker.jpg" },
@@ -90,7 +90,7 @@ export const teams: Team[] = [
   },
   {
     client: "SpaceLab / ULI",
-    blurb: "A resource guide and website for underrepresented real estate developers across Metro Detroit",
+    blurb: "A resource guide and website for underrepresented real estate developers across Metro Detroit.",
     members: [
       { name: "Sofia Boussouf", role: "Project Manager", photo: "/images/about_pics/headshots/sofia-boussouf.jpg" },
       { name: "Analu Jahi", role: "Urban Technology", photo: "/images/about_pics/headshots/analu-jahi.jpg" },

@@ -61,7 +61,7 @@ export const projects: Project[] = [
     title: "Resource Guide for Detroit Developers",
     short: "Resource guide for underrepresented developers",
     description:
-      "Mapping the development process and organizing funding and technical-assistance resources into an easy-to-use website for underrepresented real estate developers across Metro Detroit",
+      "Mapping the development process and organizing funding and technical-assistance resources into an easy-to-use website for underrepresented real estate developers across Metro Detroit.",
     tags: ["Web Development", "Research", "Real Estate"],
   },
   {
@@ -75,7 +75,7 @@ export const projects: Project[] = [
     title: "Partner Portal and Order Tool",
     short: "Partner portal for solar bus stop lighting",
     description:
-      "Designing a partner portal and order tool that routes orders straight to engineering for North America's leading maker of solar-powered bus stop lighting, installed at 30,000+ stops for 200+ transit agencies",
+      "Designing a partner portal and order tool that routes orders straight to engineering for North America's leading maker of solar-powered bus stop lighting, installed at 30,000+ stops for 200+ transit agencies.",
     tags: ["Product Design", "Operations", "Data Strategy"],
   },
   {
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     title: "Growing Adobe's AI Study Hub",
     short: "Student growth strategy for Adobe's AI study hub",
     description:
-      "Interviewing students across Michigan about Student Spaces, Adobe's new AI study hub in Acrobat that turns class notes into flashcards, quizzes, and podcasts, to find where it fits their week and how to turn first-time users into monthly ones",
+      "Interviewing students across Michigan about Student Spaces, Adobe's new AI study hub in Acrobat that turns class notes into flashcards, quizzes, and podcasts, to find where it fits their week and how to turn first-time users into monthly ones.",
     tags: ["User Research", "Product Strategy", "AI"],
   },
   {
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     title: "Brain Economy Playbook",
     short: "A brain-health playbook for cities",
     description:
-      "Building a playbook, action strategies for Houston and Santiago, and a prototype online diagnostic that cities can use to strengthen brain health and economic resilience",
+      "Building a playbook, action strategies for Houston and Santiago, and a prototype online diagnostic that cities can use to strengthen brain health and economic resilience.",
     tags: ["Policy Research", "Strategy", "Prototype"],
   },
   {
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     title: "Restroom Operations Funding Playbook",
     short: "How cities can fund public restrooms",
     description:
-      "Comparing how U.S. cities fund ongoing public restroom operations, from utility funding to special districts and tourism revenue, with financial models and a playbook cities can use",
+      "Comparing how U.S. cities fund ongoing public restroom operations, from utility funding to special districts and tourism revenue, with financial models and a playbook cities can use.",
     tags: ["Policy", "Finance", "Strategy"],
   },
   {
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     title: "ADU Market-Entry GTM Strategy",
     short: "ADU market-entry strategy for California",
     description:
-      "Conducted policy research and developed a go-to-market strategy for DroneDeploy's entry into California's accessory dwelling unit market",
+      "Conducted policy research and developed a go-to-market strategy for DroneDeploy's entry into California's accessory dwelling unit market.",
     tags: ["GTM", "Market Research", "Housing Policy"],
     featured: 1,
   },
@@ -144,7 +144,7 @@ export const projects: Project[] = [
     title: "Sustainability Resources Map",
     short: "Sustainability map for the Office of Sustainability",
     description:
-      "Built a web-based sustainability resource map and developed community outreach recommendations to help Detroit residents live more sustainably",
+      "Built a web-based sustainability resource map and developed community outreach recommendations to help Detroit residents live more sustainably.",
     tags: ["Web Development", "Community Outreach", "Sustainability"],
     featured: 2,
   },
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     title: "On-Chain Real Estate GTM Strategy",
     short: "Go-to-market for on-chain community real estate",
     description:
-      "Built a ground-up go-to-market strategy, conducted policy research, and positioned 40 Acres' community real estate ownership platform",
+      "Built a ground-up go-to-market strategy, conducted policy research, and positioned 40 Acres' community real estate ownership platform.",
     tags: ["GTM", "Policy Research", "Market Positioning"],
     featured: 3,
   },
@@ -172,7 +172,7 @@ export const projects: Project[] = [
     title: "E-Bike Attachment App UX Research",
     short: "App design for a portable e-bike upgrade",
     description:
-      "Conducted UX research and designed a mobile app integrating the hardware and software experience for CLIP's portable e-bike upgrade",
+      "Conducted UX research and designed a mobile app integrating the hardware and software experience for CLIP's portable e-bike upgrade.",
     tags: ["UX Research", "Product Design"],
     featured: 4,
   },
@@ -186,7 +186,7 @@ export const projects: Project[] = [
     title: "Digital Campus Planning Platform",
     short: "Digital campus planning platform",
     description:
-      "Conducted UX research and built a web platform that digitized part of Hanbury's campus planning process",
+      "Conducted UX research and built a web platform that digitized part of Hanbury's campus planning process.",
     tags: ["UX Research", "Web Development", "Campus Planning"],
     featured: 5,
   },
@@ -200,7 +200,7 @@ export const projects: Project[] = [
     title: "Infrastructure Resilience Pricing Strategy",
     short: "Pricing for drone-based infrastructure resilience",
     description:
-      "Built a tiered pricing strategy and financial model for Mira Intel's drone-based infrastructure resilience platform",
+      "Built a tiered pricing strategy and financial model for Mira Intel's drone-based infrastructure resilience platform.",
     tags: ["Financial Modeling", "Pricing Strategy"],
   },
   {
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     title: "Multifamily Solar Market Entry",
     short: "Multifamily solar market entry",
     description:
-      "Developed a go-to-market strategy for Fram Energy's solar billing software to enter California's multifamily real estate market",
+      "Developed a go-to-market strategy for Fram Energy's solar billing software to enter California's multifamily real estate market.",
     tags: ["GTM", "Market Entry", "Multifamily Solar"],
   },
   {
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     title: "Municipal Sustainability Resource Map",
     short: "Sustainability resource map",
     description:
-      "Designed and built a web-based map that helps Ann Arbor residents discover local sustainability resources",
+      "Designed and built a web-based map that helps Ann Arbor residents discover local sustainability resources.",
     tags: ["Web Development", "GIS", "Government"],
   },
   {
@@ -239,7 +239,7 @@ export const projects: Project[] = [
     title: "Air Quality Awareness & Market Entry",
     short: "Air quality awareness and market entry",
     description:
-      "Led user segmentation, product strategy, and market-entry planning for JustAir's expansion across Wayne County",
+      "Led user segmentation, product strategy, and market-entry planning for JustAir's expansion across Wayne County.",
     tags: ["User Research", "Product Strategy", "Market Entry"],
   },
   {
@@ -252,7 +252,7 @@ export const projects: Project[] = [
     title: "Battery Safety Stakeholder Strategy",
     short: "Battery safety stakeholder strategy",
     description:
-      "Conducted stakeholder research and developed a marketing strategy to support ESSPI's collaboration with university partners",
+      "Conducted stakeholder research and developed a marketing strategy to support ESSPI's collaboration with university partners.",
     tags: ["Stakeholder Research", "Marketing Strategy"],
   },
   {
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     title: "Campus Market GTM Strategy",
     short: "Campus go-to-market strategy",
     description:
-      "Conducted user research and developed a go-to-market strategy for bringing CLIP's e-bike upgrade to college students",
+      "Conducted user research and developed a go-to-market strategy for bringing CLIP's e-bike upgrade to college students.",
     tags: ["User Research", "GTM"],
   },
   {
@@ -278,7 +278,7 @@ export const projects: Project[] = [
     title: "Civic Engagement App UX Research",
     short: "Civic engagement app",
     description:
-      "Led UX research and designed an app that makes political information more accessible and helps students stay informed",
+      "Led UX research and designed an app that makes political information more accessible and helps students stay informed.",
     tags: ["UX Research", "Civic Tech"],
   },
 ];

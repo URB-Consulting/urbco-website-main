@@ -16,9 +16,9 @@ export const heroShots: Shot[] = [
 ];
 
 export const pillars = [
-  { title: "Client projects", body: "A semester on a real client team: go-to-market, web and app builds, product strategy, data, UX, policy research, and market entry" },
-  { title: "Professional development", body: "Treks and speaker events with leading companies in consulting and tech, planned so you learn as much as possible" },
-  { title: "Analyst training", body: "Resume building, communication, decks, and the professional skills you'll use in your first internship" },
+  { title: "Client projects", body: "A semester on a real client team: go-to-market, web and app builds, product strategy, data, UX, policy research, and market entry." },
+  { title: "Professional development", body: "Treks and speaker events with leading companies in consulting and tech, planned so you learn as much as possible." },
+  { title: "Analyst training", body: "Resume building, communication, decks, and the professional skills you'll use in your first internship." },
   { title: "Community", body: "We prioritize our community above all else. Join URB and meet your new best friends!" },
 ];
 
@@ -115,10 +115,10 @@ export const services = [
 ];
 
 export const phases = [
-  { weeks: "Weeks 1–2", name: "Scope", body: "A kickoff call to agree on the question, the deliverables, and what success looks like" },
-  { weeks: "Weeks 3–6", name: "Research", body: "Interviews, market and policy research, and data gathering, with a midpoint check-in" },
-  { weeks: "Weeks 7–11", name: "Build", body: "Models, prototypes, code, and recommendations, reviewed with you along the way" },
-  { weeks: "Weeks 12–13", name: "Deliver", body: "A final presentation and a full handoff of everything the team built" },
+  { weeks: "Weeks 1–2", name: "Scope", body: "A kickoff call to agree on the question, the deliverables, and what success looks like." },
+  { weeks: "Weeks 3–6", name: "Research", body: "Interviews, market and policy research, and data gathering, with a midpoint check-in." },
+  { weeks: "Weeks 7–11", name: "Build", body: "Models, prototypes, code, and recommendations, reviewed with you along the way." },
+  { weeks: "Weeks 12–13", name: "Deliver", body: "A final presentation and a full handoff of everything the team built." },
 ];
 
 // A quote from a past client for the Partner page. null hides the card until there is a real one.
