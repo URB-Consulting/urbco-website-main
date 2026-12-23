@@ -85,9 +85,9 @@ export function Cone({ className }: { className?: string }) {
 }
 
 // ---------- Rush cards with no date yet ----------
-// One of four machines holds the card's "Details coming soon" sign: a crane hangs it from its hook, a forklift
-// raises it, a flatbed drives it in and parks, or a digger lifts it on its arm. The forklift, truck and digger start
-// when the card scrolls into view, then hold for most of a slow cycle before going again; the crane's sign sways gently. Timing lives in globals.css (.uc-*).
+// One of five machines holds the card's "Details coming soon" sign: a crane hangs it from its hook, a forklift
+// raises it, a flatbed drives it in and parks, a digger lifts it on its arm, or a drone flies it in.
+// All but the crane start when the card scrolls into view, then hold for most of a slow cycle before going again; the crane's sign sways gently. Timing lives in globals.css (.uc-*).
 
 const sign = "whitespace-nowrap rounded-full border border-maize/60 bg-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[.06em] text-fg";
 const Sign = ({ className = "" }: { className?: string }) => <span className={`${sign} ${className}`}>Details coming soon</span>;
@@ -263,10 +263,52 @@ function DiggerScene({ flip }: { flip: boolean }) {
   );
 }
 
-const cardScenes = [CraneScene, ForkliftScene, TruckScene, DiggerScene];
+/** Delivery drone seen from the front: four rotors (the back pair fainter), a camera, and landing legs. */
+function Drone({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 176 56" className={className} fill="none" aria-hidden>
+      <g fillOpacity=".5" fill="currentColor">
+        {[52, 124].map((x) => <g key={x}><rect className="uc-rotor" x={x - 20} y="6" width="40" height="2.5" rx="1.25" /><rect x={x - 2} y="7" width="4" height="12" rx="1" /></g>)}
+      </g>
+      <path d="M26 20L72 28M150 20L104 28" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      {[26, 150].map((x) => (
+        <g key={x} fill="currentColor">
+          <rect className="uc-rotor" x={x - 25} y="8" width="50" height="3" rx="1.5" />
+          <rect x={x - 1.5} y="9" width="3" height="6" />
+          <rect x={x - 5} y="14" width="10" height="12" rx="2.5" />
+        </g>
+      ))}
+      <path d="M70 40L62 54M106 40L114 54M56 54H68M108 54H120" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="64" y="16" width="48" height="26" rx="10" fill="currentColor" />
+      <rect x="71" y="21" width="34" height="8" rx="4" fill="var(--color-ink)" fillOpacity=".85" />
+      <circle className="uc-blink" cx="98" cy="25" r="1.8" fill="currentColor" />
+      <circle cx="88" cy="41" r="6" fill="currentColor" />
+      <circle cx="88" cy="41" r="3" fill="var(--color-ink)" fillOpacity=".85" />
+    </svg>
+  );
+}
+
+/** The drone flies in with the sign hanging under it, hovers over its landing pad, then flies on. */
+function DroneScene({ flip }: { flip: boolean }) {
+  return (
+    <>
+      <Ground />
+      <span aria-hidden className="absolute bottom-[10px] left-1/2 h-[5px] w-24 -translate-x-1/2 rounded-t-sm bg-maize/70" />
+      <span className={`uc-fly absolute inset-x-0 top-[16px] flex justify-center ${flip ? "[--side:1]" : "[--side:-1]"}`}>
+        <span className="uc-hover flex flex-col items-center">
+          <Drone className="h-[56px] w-[176px]" />
+          <span aria-hidden className="-mt-[2px] flex h-[22px] w-[52px] justify-between"><span className="w-px bg-maize/90" /><span className="w-px bg-maize/90" /></span>
+          <Sign />
+        </span>
+      </span>
+    </>
+  );
+}
+
+const cardScenes = [CraneScene, ForkliftScene, TruckScene, DiggerScene, DroneScene];
 
 /** The machine and sign over a rush card that has no date yet. `n` counts the undated cards down the line, so
-    neighbours get different machines (crane, forklift, truck, digger, then round again), facing alternate ways. */
+    neighbours get different machines (crane, forklift, truck, digger, drone, then round again), facing alternate ways. */
 export function UndatedCardScene({ n }: { n: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   // Starts once the card is well in view, and pauses whenever it is off screen so it costs nothing.
