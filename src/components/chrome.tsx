@@ -2,7 +2,7 @@
 
 import Link from "@/components/Lnk";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import { nav, joinLink, site } from "@/data/site";
 import { URB_DEPTH, URB_FACE } from "@/data/urbLogo";
@@ -77,52 +77,65 @@ export function Logo({ size = 44 }: { size?: number }) {
 */
 export function Nav() {
   const path = usePathname();
-  const [hidden, setHidden] = useState(false);
+  // Phones: the page links live in a menu, so the logo and full name fit in the bar.
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
+  useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      // Wait for a real move: a scroll that's easing to a stop shifts a pixel or two at a time.
-      if (y > 160 && Math.abs(y - last) < 8) return;
-      setHidden(y > 160 && y > last);
-      last = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); } };
+    const onDown = (e: PointerEvent) => { if (!header.current?.contains(e.target as Node)) setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("pointerdown", onDown); };
+  }, [open]);
 
   // Works at the site root and inside the preview's folder: compare the last path segment.
   const seg = (path ?? "/").replace(/index\.html$/, "").replace(/\/$/, "").split("/").pop() ?? "";
   const active = (href: string) => seg === href.replace(/\//g, "");
+  const row = "block rounded-xl px-4 py-3.5 text-xl font-bold tracking-[-0.02em] transition-colors hover:bg-line";
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-4 transition-transform duration-300"
-      style={{ transform: hidden ? "translateY(-130%)" : "none" }}
-    >
-      <nav aria-label="Main" className="flex items-center gap-0.5 rounded-[20px] border border-line-2 bg-[#141821]/95 lg:bg-[#141821]/90 p-1 text-[13.5px] max-[359px]:text-[12.5px] font-semibold sm:p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)] lg:backdrop-blur-md sm:gap-1 sm:text-[15px]">
-        <Link href="/" aria-label="URB Consulting, home" className="group mr-0.5 block border-r border-line-2 py-1 pl-0.5 pr-2 max-[359px]:pr-1.5 outline-none sm:mr-1 sm:pl-1 sm:pr-3">
-          <span className="block sm:hidden"><Logo size={30} /></span><span className="hidden sm:block"><Logo size={38} /></span>
-        </Link>
-        {nav.map((n) => (
-          <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
-            className={`rounded-xl px-2 py-2.5 max-[359px]:px-1.5 transition-[transform,color,background-color] duration-200 hover:-translate-y-0.5 sm:px-4 ${active(n.href) ? "bg-line text-fg" : "text-sub hover:bg-line hover:text-fg"}`}>
-            {n.label}
+    <header ref={header} className="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center px-3 pt-4">
+      <nav aria-label="Main" className="pointer-events-auto relative w-full max-w-[460px] rounded-[20px] border border-line-2 bg-[#141821]/95 p-1.5 text-[15px] font-semibold shadow-[0_16px_40px_rgba(0,0,0,.55)] md:w-auto md:max-w-none lg:bg-[#141821]/90 lg:backdrop-blur-md">
+        <div className="flex items-center gap-1.5 md:gap-1">
+          <Link href="/" aria-label="URB Consulting, home" onClick={() => setOpen(false)} className="group mr-auto flex items-center gap-2 py-1 pl-1 outline-none md:mr-1 md:gap-2.5 md:border-r md:border-line-2 md:pr-4">
+            <span className="block md:hidden"><Logo size={32} /></span><span className="hidden md:block"><Logo size={38} /></span>
+            <span className="whitespace-nowrap text-[19px] font-extrabold tracking-[-0.035em] text-fg max-[359px]:text-[17px] md:text-xl">URB Consulting</span>
           </Link>
-        ))}
-        <a href={site.portalUrl} aria-label="Member sign-in" title="Member sign-in"
-          className="flex items-center gap-2 rounded-xl px-2 py-2.5 max-[359px]:px-1.5 text-sub transition-[transform,color,background-color] duration-200 hover:-translate-y-0.5 hover:bg-line hover:text-fg sm:px-3.5">
-          <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <circle cx="10" cy="6.5" r="3.2" />
-            <path d="M3.5 17c.8-3.3 3.4-5.2 6.5-5.2s5.7 1.9 6.5 5.2" />
-          </svg>
-          <span className="hidden lg:inline">Sign in</span>
-        </a>
-        <Link href={joinLink.href} aria-current={active(joinLink.href) ? "page" : undefined}
-          className="ml-0.5 whitespace-nowrap rounded-[14px] bg-maize px-3.5 py-2.5 max-[359px]:px-2.5 text-ink transition-colors hover:bg-[#ffd83d] sm:ml-1 sm:px-5">
-          {joinLink.label} →
-        </Link>
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}
+              className={`hidden rounded-xl px-4 py-2.5 transition-[transform,color,background-color] duration-200 hover:-translate-y-0.5 md:block ${active(n.href) ? "bg-line text-fg" : "text-sub hover:bg-line hover:text-fg"}`}>
+              {n.label}
+            </Link>
+          ))}
+          <a href={site.portalUrl} aria-label="Member sign-in" title="Member sign-in"
+            className="hidden items-center gap-2 rounded-xl px-3.5 py-2.5 text-sub transition-[transform,color,background-color] duration-200 hover:-translate-y-0.5 hover:bg-line hover:text-fg md:flex">
+            <svg viewBox="0 0 20 20" className="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="10" cy="6.5" r="3.2" />
+              <path d="M3.5 17c.8-3.3 3.4-5.2 6.5-5.2s5.7 1.9 6.5 5.2" />
+            </svg>
+            <span className="hidden lg:inline">Sign in</span>
+          </a>
+          <Link href={joinLink.href} aria-current={active(joinLink.href) ? "page" : undefined} onClick={() => setOpen(false)}
+            className="whitespace-nowrap rounded-[14px] bg-maize px-3.5 py-2.5 text-ink transition-colors hover:bg-[#ffd83d] max-[359px]:px-2.5 md:ml-1 md:px-5">
+            {joinLink.label} →
+          </Link>
+          <button ref={toggle} type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}
+            className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-[14px] bg-line text-fg md:hidden">
+            <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d={open ? "M4.5 4.5L15.5 15.5M15.5 4.5L4.5 15.5" : "M3 6.5H17M3 13.5H17"} />
+            </svg>
+          </button>
+        </div>
+        <div id="site-menu" hidden={!open} className="absolute inset-x-0 top-full mt-2 rounded-[20px] border border-line-2 bg-[#141821] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)] md:!hidden">
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined} onClick={() => setOpen(false)} className={`${row} ${active(n.href) ? "bg-line text-fg" : "text-fg"}`}>{n.label}</Link>
+          ))}
+          <a href={site.portalUrl} className={`${row} text-sub`}>Member sign-in</a>
+        </div>
       </nav>
     </header>
   );
