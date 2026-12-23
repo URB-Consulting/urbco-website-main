@@ -56,12 +56,12 @@ export const openRush: RushEvent[] = [
   },
   { name: "Mass Meeting 1 (Hybrid)", date: "Mon, Jan 18", time: "6–8pm", place: "Room TBD", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person.", tag: "Required: attend at least one" },
   { name: "Mass Meeting 2 (Hybrid)", date: "Wed, Jan 20", time: "6–8pm", place: "Room TBD", description: "Missed the first one? Come meet the team and ask questions before applications close.", tag: "Required: attend at least one" },
-  { name: "Speed Dating", date: "Fri, Jan 22", time: "5–6pm or 6–7pm", place: "Room TBD", description: "Quick one-on-one conversations with URB members. Open to everyone, so come to whichever one-hour session works for you." },
   { name: "Application Due", date: "Sat, Jan 23", time: "11:59pm", place: "urbumich.com/apply", description: "Submit your application before the deadline to be considered for closed rush. You need to have attended at least one mass meeting.", link: { label: "Apply", href: "/apply/" } },
 ];
 
 // Closed rush stays blurred on the page while its dates are null.
 export const closedRush: RushEvent[] = [
+  { name: "Speed Dating", date: null, time: null, place: null, description: "Quick one-on-one conversations with URB members." },
   { name: "Optimization Challenge", date: null, time: null, place: null, description: "Solve a business problem in a small team with other rushees." },
   { name: "Community Service Social", date: null, time: null, place: null, description: "Volunteer alongside URB members." },
   { name: "Professional Development Event", date: null, time: null, place: null, description: "Work in a group to create and present a solution to a real urban technology problem." },
@@ -102,6 +102,6 @@ export const joinFaq = [
   },
   {
     q: "How does recruitment work?",
-    a: "Open rush is open to everyone: our tables at the semester-start club fairs, two mass meetings and speed dating with members. You need to attend at least one mass meeting. Then you apply on this site. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
+    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two mass meetings. You need to attend at least one mass meeting. Then you apply on this site. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
   },
 ];
