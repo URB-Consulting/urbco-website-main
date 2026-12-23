@@ -97,7 +97,7 @@ export function Nav() {
       className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-4 transition-transform duration-300"
       style={{ transform: hidden ? "translateY(-130%)" : "none" }}
     >
-      <nav aria-label="Main" className="flex items-center gap-0.5 rounded-[20px] border border-line-2 bg-[#141821]/90 p-1 text-[13.5px] max-[359px]:text-[12.5px] font-semibold sm:p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)] backdrop-blur-md sm:gap-1 sm:text-[15px]">
+      <nav aria-label="Main" className="flex items-center gap-0.5 rounded-[20px] border border-line-2 bg-[#141821]/95 lg:bg-[#141821]/90 p-1 text-[13.5px] max-[359px]:text-[12.5px] font-semibold sm:p-1.5 shadow-[0_16px_40px_rgba(0,0,0,.55)] lg:backdrop-blur-md sm:gap-1 sm:text-[15px]">
         <Link href="/" aria-label="URB Consulting, home" className="group mr-0.5 block border-r border-line-2 py-1 pl-0.5 pr-2 max-[359px]:pr-1.5 outline-none sm:mr-1 sm:pl-1 sm:pr-3">
           <span className="block sm:hidden"><Logo size={30} /></span><span className="hidden sm:block"><Logo size={38} /></span>
         </Link>

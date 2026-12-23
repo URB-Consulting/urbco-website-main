@@ -3,8 +3,16 @@
 import { UndatedCardScene } from "./construction";
 import Link from "@/components/Lnk";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useInView, useMotionValueEvent, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { googleCalendarUrl, type RushEvent } from "@/data/rush";
+
+/** Reduced-motion setting, read only after the first render so it always matches the prebuilt HTML. */
+function useReduced() {
+  const reduce = useReducedMotion();
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return ready && !!reduce;
+}
 
 /** Top-down bullet train from the old rush page, nose pointing down the line. */
 export function TrainIcon({ className }: { className?: string }) {
@@ -59,23 +67,23 @@ function PlaneIcon({ className }: { className?: string }) {
 const isHidden = (e: RushEvent) => !e.date;
 
 function EventCard({ e, align, state, n = 0 }: { e: RushEvent; align: "left" | "right"; state: "next" | "done" | "upcoming"; n?: number }) {
-  const tag = state === "next" ? "Next up" : e.optional ? "Optional" : e.name === "Application Due" ? "Deadline" : null;
+  const tag = state === "next" ? "Next up" : e.tag ? e.tag : e.optional ? "Optional" : e.name === "Application Due" ? "Deadline" : null;
   const hidden = isHidden(e);
   return (
     <div className={`relative w-full max-w-[460px] overflow-hidden rounded-[20px] border bg-panel ${hidden ? "min-h-[184px]" : ""} ${state === "next" ? "border-maize shadow-[0_0_0_6px_rgba(255,203,5,.12)]" : "border-line"}`}>
     {hidden && <UndatedCardScene n={n} />}
     <div
       aria-hidden={hidden || undefined}
-      className={`flex flex-col gap-2.5 p-6 ${align === "left" ? "lg:items-end lg:text-right" : ""} ${hidden ? "pointer-events-none select-none blur-[7px]" : ""}`}
+      className={`flex flex-col gap-2.5 p-6 ${align === "left" ? "lg:items-end lg:text-right" : ""} ${hidden ? "uc-blurred pointer-events-none select-none" : ""}`}
     >
-      {tag && <span className={`w-fit rounded-md px-2 py-1 font-mono text-[10.5px] uppercase tracking-[.06em] ${state === "next" ? "bg-maize text-ink" : "bg-panel-2 text-dim"}`}>{tag}</span>}
+      {tag && <span className={`w-fit rounded-md px-2 py-1 font-mono text-[10.5px] uppercase tracking-[.06em] ${state === "next" ? "bg-maize text-ink" : e.tag ? "bg-maize/15 text-maize" : "bg-panel-2 text-dim"}`}>{tag}</span>}
       <span className="text-2xl font-extrabold tracking-[-0.03em]">{e.name}</span>
-      <span className="font-mono text-xs uppercase tracking-[.05em] text-[#c9cdd4]">
-        {!e.date && !e.time && !e.place ? (
-          "Date, time and place TBD"
-        ) : (
-          <><span className="lg:hidden">{e.date ?? "Date TBD"} · </span>{e.time ?? "Time TBD"} · {e.place ?? "Place TBD"}</>
-        )}
+      {/* Phones: date and time in maize on the card. Desktop shows them beside the line instead. */}
+      {e.date && (
+        <span className="text-[19px] font-bold leading-snug tracking-tight text-maize lg:hidden">{e.date}<br />{e.time ?? "Time TBD"}</span>
+      )}
+      <span className="text-[15px] font-semibold text-[#c9cdd4]">
+        {!e.date && !e.time && !e.place ? "Date, time and place TBD" : !e.date ? `${e.time ?? "Time TBD"} · ${e.place ?? "Place TBD"}` : e.place ?? "Place TBD"}
       </span>
       <p className="text-[15px] leading-relaxed text-sub">{e.description}</p>
       {(e.link || e.calendar) && (
@@ -95,12 +103,14 @@ function EventCard({ e, align, state, n = 0 }: { e: RushEvent; align: "left" | "
 
 export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: RushEvent[]; nextUp: number | null }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 60%", "end 60%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   // The train rides the front of the maize fill.
   // --th is the train's height, so it stays on the line from the first stop to the last.
-  const trainTop = useTransform(fill, (v) => `calc((100% - var(--th)) * ${Math.min(1, Math.max(0, v))})`);
+  // It moves with a transform, not `top`: changing `top` re-lays out the page on every scroll frame, which lags on phones.
+  const travel = useMotionValue(0);
+  const trainY = useTransform(() => travel.get() * (reduce ? 1 : Math.min(1, Math.max(0, fill.get()))));
   // Once the train reaches the "Closed rush" marker it takes off as a plane.
   const lineRef = useRef<HTMLDivElement>(null);
   const closedRef = useRef<HTMLLIElement>(null);
@@ -111,6 +121,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
       const line = lineRef.current, li = closedRef.current;
       if (!line || !li) return;
       const th = parseFloat(getComputedStyle(line).getPropertyValue("--th")) * 16 || 44;
+      travel.set(Math.max(0, line.offsetHeight - th));
       const mid = li.offsetTop + li.offsetHeight / 2;
       takeoff.current = (mid - th / 2) / Math.max(1, line.offsetHeight - th);
       setFlying(fill.get() >= takeoff.current);
@@ -119,7 +130,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
     const ro = new ResizeObserver(measure);
     if (lineRef.current) ro.observe(lineRef.current);
     return () => ro.disconnect();
-  }, [fill]);
+  }, [fill, travel]);
   useMotionValueEvent(fill, "change", (v) => setFlying(v >= takeoff.current));
   // When the "Takeoff" stop scrolls into view, the plane flies off the page; scrolling back up lands it.
   const finalRef = useRef<HTMLDivElement>(null);
@@ -141,7 +152,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
       <div ref={lineRef} className="relative pb-10 [--th:2.75rem] lg:[--th:3.5rem]">
       <div aria-hidden className="absolute bottom-0 left-[22px] top-0 w-1 -translate-x-1/2 rounded bg-line lg:left-1/2" />
       <motion.div aria-hidden className="absolute left-[22px] top-0 w-1 origin-top -translate-x-1/2 rounded bg-maize lg:left-1/2" style={{ height: "100%", scaleY: reduce ? 1 : fill }} />
-      <motion.div aria-hidden className="absolute left-[22px] z-10 -translate-x-1/2 text-maize drop-shadow-[0_0_10px_rgba(255,203,5,.6)] lg:left-1/2" style={{ top: reduce ? "calc(100% - var(--th))" : trainTop }}>
+      <motion.div aria-hidden className="absolute left-[22px] top-0 z-10 -translate-x-1/2 text-maize will-change-transform lg:left-1/2 lg:drop-shadow-[0_0_10px_rgba(255,203,5,.6)]" style={{ y: trainY }}>
         <motion.div
           animate={gone && !reduce ? { x: "60vw", y: "45vh", rotate: -55, scale: 1.8, opacity: 0 } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
           transition={gone ? { duration: 1.4, ease: [0.5, 0, 0.75, 0], opacity: { delay: 1, duration: 0.4 } } : { type: "spring", stiffness: 200, damping: 24 }}
@@ -176,7 +187,12 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
               style={{ width: state === "next" ? 30 : 20, height: state === "next" ? 30 : 20, boxShadow: state === "next" ? "0 0 0 8px rgba(255,203,5,.2)" : undefined }}
             />
           );
-          const date = <span className={`hidden text-2xl font-bold tracking-tight lg:block ${state === "next" ? "text-maize" : "text-fg"}`}>{r.e.date ?? ""}</span>;
+          const date = r.e.date && (
+            <span className={`hidden flex-col gap-1 tracking-tight lg:flex ${left ? "" : "items-end text-right"}`}>
+              <span className="text-[40px] font-extrabold leading-none tracking-[-0.04em] text-fg">{r.e.date}</span>
+              <span className="text-2xl font-bold text-maize">{r.e.time ?? "Time TBD"}</span>
+            </span>
+          );
           return (
             <li key={i} className={`grid grid-cols-[44px_1fr] items-center gap-4 py-3 lg:grid-cols-[1fr_72px_1fr] lg:gap-0 ${state === "done" ? "opacity-60" : ""}`}>
               <div className="hidden justify-end pr-6 lg:flex">{left ? <EventCard e={r.e} align="left" state={state} n={n} /> : date}</div>
@@ -201,7 +217,7 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
 
 /** Types and deletes each word in turn, like today's site. */
 export function Typewriter({ words }: { words: string[] }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const [w, setW] = useState(0);
   const [n, setN] = useState(0);
   const [del, setDel] = useState(false);
