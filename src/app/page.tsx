@@ -37,7 +37,8 @@ export default function Home() {
       <section className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-14 px-4 py-28 sm:px-8">
         <Reveal className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
           <h2 className="display text-[clamp(44px,5vw,76px)]">Treks</h2>
-          <p className="text-lg leading-relaxed text-sub">Every fall we spend two days in New York visiting companies. In 2026 that was six:</p>
+          <p className="text-lg leading-relaxed text-sub">We visit companies in New York every fall and a new city every winter.</p>
+          <p className="pt-2 text-sm font-semibold text-sub">New York, Fall 2026</p>
           <div className="flex flex-wrap gap-2">
             {nycTrek2026.map((c) => <span key={c} className="rounded-full border border-line-2 px-3.5 py-2 text-sm font-semibold">{c}</span>)}
           </div>
@@ -51,8 +52,8 @@ export default function Home() {
           <SectionHead title="Where we've been" className="pb-10" />
         </div>
         <SlowOnHover className="flex flex-col gap-3">
-          <LogoMarquee items={companyLogos.slice(0, 14)} label="Companies where members have worked, row one" />
-          <LogoMarquee items={companyLogos.slice(14)} reverse label="Companies where members have worked, row two" />
+          <LogoMarquee items={companyLogos.slice(0, 15)} label="Companies where members have worked, row one" />
+          <LogoMarquee items={companyLogos.slice(15)} reverse label="Companies where members have worked, row two" />
         </SlowOnHover>
       </section>
 
