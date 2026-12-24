@@ -81,7 +81,7 @@ export const companies = [
 
 export const hackTheLease = {
   when: "November 2026",
-  photo: "/images/hack-the-lease-f26.jpg" as string | null,
+  photo: "/images/hack-the-lease-slide.jpg" as string | null,
   body:
     "URB's hackathon, sponsored by student housing firm Hackberry Lane and run with the Michigan Real Estate Club. 18 teams from across the university built platforms for a real student housing problem and competed for a $3,000 prize in front of industry judges.",
 };

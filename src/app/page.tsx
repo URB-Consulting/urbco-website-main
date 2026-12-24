@@ -31,14 +31,14 @@ export default function Home() {
               {site.recruitingTerm} applications {site.applicationsOpen ? "are open" : `open ${site.applicationsOpenOn ?? "soon"}`} →
             </Link>
             <HeroHeadline label={site.headline} lead={<RiseText text="Consulting for" />} items={site.headlineWords} />
-            <p className="max-w-[640px] text-lg leading-relaxed text-sub sm:text-xl">
+            <p className="max-w-[640px] text-balance text-base leading-relaxed text-sub sm:text-xl">
               {site.subhead.startsWith(site.name) ? <><span className="font-semibold text-fg">{site.name}</span>{site.subhead.slice(site.name.length)}</> : site.subhead}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               {site.applicationsOpen
                 ? <Link href={site.applyUrl} className="btn btn-maize">Apply for {site.recruitingTerm} →</Link>
                 : <Link href="/join/" className="btn btn-maize">How to join →</Link>}
-              <Link href="/projects/" className="btn btn-ghost">See our work</Link>
+              <Link href="/projects/" className="btn btn-ghost max-sm:hidden">See our work</Link>
             </div>
             <p className="text-balance text-sm leading-relaxed text-dim">Affiliated with the {site.affiliations.slice(0, -1).join(", ")} and {site.affiliations.at(-1)}</p>
           </div>
@@ -77,15 +77,15 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
-        <Reveal className="grid overflow-hidden rounded-[28px] border border-line sm:grid-cols-[1.3fr_1fr]">
-          <div className="flex min-w-0 flex-col gap-6 bg-panel p-8 sm:p-12">
+        <Reveal className="grid overflow-hidden rounded-[28px] border border-line lg:grid-cols-[1.3fr_1fr]">
+          <div className="flex min-w-0 flex-col justify-center gap-4 bg-panel p-6 sm:p-9">
             <span className="eyebrow !text-maize">Hackathon · {hackTheLease.when}</span>
-            <h2 className="display text-[clamp(52px,6.6vw,100px)] !leading-[.86]">Hack the Lease</h2>
-            <p className="max-w-[540px] text-lg leading-relaxed text-sub">{hackTheLease.body}</p>
+            <h2 className="display text-[clamp(38px,4.4vw,64px)] !leading-[.9]">Hack the Lease</h2>
+            <p className="max-w-[540px] text-base leading-relaxed text-sub sm:text-lg">{hackTheLease.body}</p>
           </div>
-          {/* The photo takes the text's height beside it, so it never makes the card taller. */}
-          <div className="relative min-h-64">
-            <Photo src={hackTheLease.photo} alt="The Hack the Lease title slide on stage at the event" label="Photo · Hack the Lease" sizes="(min-width: 640px) 45vw, 100vw" className="absolute inset-0 h-full w-full" style={{ objectPosition: "center 40%" }} />
+          {/* Beside the text, the photo takes the text's height, so it never makes the card taller. */}
+          <div className="relative aspect-video sm:aspect-[5/2] lg:aspect-auto">
+            <Photo src={hackTheLease.photo} alt="The Hack the Lease title slide on stage at the event" label="Photo · Hack the Lease" sizes="(min-width: 1024px) 45vw, 100vw" className="absolute inset-0 h-full w-full" />
           </div>
         </Reveal>
       </section>
