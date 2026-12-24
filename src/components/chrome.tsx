@@ -137,8 +137,9 @@ export function Nav() {
             <span className="hidden lg:inline">Sign in</span>
           </a>
           <Link href={joinLink.href} aria-current={active(joinLink.href) ? "page" : undefined} onClick={() => setOpen(false)}
-            className="whitespace-nowrap rounded-[14px] bg-maize px-3.5 py-2.5 text-ink transition-colors hover:bg-[#ffd83d] max-[359px]:px-2.5 md:ml-1 md:px-5">
-            {joinLink.label} →
+            className="whitespace-nowrap rounded-[14px] bg-maize px-5 py-2.5 text-ink transition-colors hover:bg-[#ffd83d] max-[359px]:px-3.5 md:ml-1 md:px-5">
+            {/* No arrow on phones: it would point at the menu button beside it. */}
+            {joinLink.label}<span className="hidden md:inline"> →</span>
           </Link>
           <button ref={toggle} type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}
             className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-[14px] bg-line text-fg md:hidden">
