@@ -77,15 +77,16 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-[1280px] px-4 pb-28 sm:px-8">
-        <Reveal className="grid overflow-hidden rounded-[28px] border border-line lg:grid-cols-[1.3fr_1fr]">
-          <div className="flex min-w-0 flex-col justify-center gap-4 bg-panel p-6 sm:p-9">
+        <Reveal className="grid overflow-hidden rounded-[28px] border border-line sm:grid-cols-[1.3fr_1fr]">
+          <div className="flex min-w-0 flex-col gap-4 bg-panel p-6 sm:gap-6 sm:p-12">
             <span className="eyebrow !text-maize">Hackathon · {hackTheLease.when}</span>
-            <h2 className="display text-[clamp(38px,4.4vw,64px)] !leading-[.9]">Hack the Lease</h2>
+            <h2 className="display text-[38px] !leading-[.9] sm:text-[clamp(52px,6.6vw,100px)] sm:!leading-[.86]">Hack the Lease</h2>
             <p className="max-w-[540px] text-base leading-relaxed text-sub sm:text-lg">{hackTheLease.body}</p>
           </div>
           {/* Beside the text, the photo takes the text's height, so it never makes the card taller. */}
-          <div className="relative aspect-video sm:aspect-[5/2] lg:aspect-auto">
-            <Photo src={hackTheLease.photo} alt="The Hack the Lease title slide on stage at the event" label="Photo · Hack the Lease" sizes="(min-width: 1024px) 45vw, 100vw" className="absolute inset-0 h-full w-full" />
+          <div className="relative aspect-video sm:aspect-auto sm:min-h-64">
+            <Photo src={hackTheLease.photoPhone} alt="The Hack the Lease title slide on stage at the event" label="Photo · Hack the Lease" sizes="100vw" className="absolute inset-0 h-full w-full sm:hidden" />
+            <Photo src={hackTheLease.photo} alt="The Hack the Lease title slide on stage at the event" label="Photo · Hack the Lease" sizes="45vw" className="absolute inset-0 hidden h-full w-full sm:block" style={{ objectPosition: "center 40%" }} />
           </div>
         </Reveal>
       </section>
