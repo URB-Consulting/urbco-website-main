@@ -6,7 +6,6 @@ import { motion, useInView, useMotionValue, useScroll, useTransform, type Motion
 import { Photo } from "./basics";
 import type { Shot } from "@/data/content";
 import type { Project } from "@/data/projects";
-import { img } from "@/data/site";
 import { glideToCenter } from "./chrome";
 
 // Reduced motion, read after the page hydrates. Motion's own hook reads it during the first render, which then doesn't match the server's HTML.
@@ -179,24 +178,14 @@ export function PinnedPanels({ items, head }: { items: { title: string; body: st
   );
 }
 
-/* ---------- Project rows with a floating preview on hover ---------- */
+/* ---------- Project rows ---------- */
 export function WorkRows({ items }: { items: Project[] }) {
-  const [hov, setHov] = useState<number | null>(null);
-  const [y, setY] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
   return (
-    <div
-      ref={ref}
-      className="relative border-t border-line"
-      onMouseMove={(e) => { const b = ref.current?.getBoundingClientRect(); if (b) setY(e.clientY - b.top); }}
-      onMouseLeave={() => setHov(null)}
-    >
+    <div className="border-t border-line">
       {items.map((p, i) => (
         <Link
           key={p.id}
           href={`/projects/#${p.id}`}
-          onMouseEnter={() => setHov(i)}
-          onFocus={() => setHov(i)}
           className="group flex items-baseline gap-x-6 border-b border-line py-3 transition-colors hover:text-maize focus-visible:text-maize focus-visible:outline-none"
         >
           <span className="eyebrow hidden w-10 sm:block">{String(i + 1).padStart(2, "0")}</span>
@@ -205,21 +194,6 @@ export function WorkRows({ items }: { items: Project[] }) {
           <span className="eyebrow">{p.work ?? p.domain}</span>
         </Link>
       ))}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-[4%] hidden w-[300px] overflow-hidden rounded-2xl border border-line-2 shadow-[0_20px_60px_rgba(0,0,0,.6)] transition-opacity duration-300 lg:block"
-        style={{ top: y - 110, opacity: hov === null ? 0 : 1, transform: "rotate(-4deg)" }}
-      >
-        {/* The deliverable when there's a screenshot, otherwise the client's logo. */}
-        {hov !== null && !items[hov].image && img(items[hov].logo) ? (
-          <div className="flex aspect-[4/3] w-full items-center justify-center bg-panel-2 p-10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={img(items[hov].logo)!} alt="" className="h-[62%] w-[78%] object-contain" />
-          </div>
-        ) : (
-          <Photo src={hov !== null ? items[hov].image : null} alt="" label={hov !== null ? `${items[hov].partner} · deliverable` : ""} className="aspect-[4/3] w-full" />
-        )}
-      </div>
     </div>
   );
 }
