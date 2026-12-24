@@ -26,6 +26,7 @@ export const companyLogos: Logo[] = [
   { name: "S&P Global", w: 101, h: 22, src: "/images/logos/sp-global.svg", color: "/images/logos/sp-global-color.svg" },
   { name: "KPMG", w: 69.5, h: 28, src: "/images/logos/kpmg.webp", color: "/images/logos/kpmg-color.webp" },
   { name: "Alvarez & Marsal", w: 40.5, h: 36, src: "/images/logos/alvarez-marsal.svg", color: "/images/logos/alvarez-marsal-color.svg" },
+  { name: "Deloitte", w: 110, h: 21, src: "/images/logos/deloitte.svg", color: "/images/logos/deloitte-color.svg" },
   { name: "Coinbase", w: 32, h: 32, src: "/images/logos/coinbase.webp", color: "/images/logos/coinbase-color.webp" },
   { name: "Brookfield", w: 66.5, h: 29.5, src: "/images/logos/brookfield.webp", color: "/images/logos/brookfield-color.webp" },
   { name: "UBS", w: 70.5, h: 27, src: "/images/logos/ubs.webp", color: "/images/logos/ubs-color.webp" },
