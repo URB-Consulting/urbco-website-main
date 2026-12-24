@@ -169,6 +169,9 @@ export function SlowOnHover({ children, rate = 0.2, className = "" }: { children
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Rows wait until someone scrolls to them, so everyone sees the first items first.
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add("moving"); io.disconnect(); } }, { threshold: 0.5 });
+    io.observe(el);
     let raf = 0, current = 1, target = 1;
     const anims = () => Array.from(el.querySelectorAll<HTMLElement>(".marquee-track")).flatMap((t) => t.getAnimations());
     const tick = () => {
@@ -182,7 +185,7 @@ export function SlowOnHover({ children, rate = 0.2, className = "" }: { children
     const out = (e: FocusEvent) => { if (!el.contains(e.relatedTarget as Node)) go(1); };
     el.addEventListener("pointerenter", slow); el.addEventListener("pointerleave", fast);
     el.addEventListener("focusin", slow); el.addEventListener("focusout", out);
-    return () => { cancelAnimationFrame(raf); el.removeEventListener("pointerenter", slow); el.removeEventListener("pointerleave", fast); el.removeEventListener("focusin", slow); el.removeEventListener("focusout", out); };
+    return () => { io.disconnect(); cancelAnimationFrame(raf); el.removeEventListener("pointerenter", slow); el.removeEventListener("pointerleave", fast); el.removeEventListener("focusin", slow); el.removeEventListener("focusout", out); };
   }, [rate]);
   return <div ref={ref} className={`marquee-slow ${className}`}>{children}</div>;
 }

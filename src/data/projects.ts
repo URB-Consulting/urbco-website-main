@@ -23,7 +23,7 @@ export type Project = {
   image?: string | null; // deliverable screenshot; null = grey placeholder
   /** Client logo, e.g. "/images/clients/fram.svg". Without one, the Partner page shows the name as a wordmark. */
   logo?: string | null;
-  /** Set on this semester's projects, which are still underway; the card shows it as a badge. */
+  /** Set while a project is underway, e.g. "In progress · Winter 2027"; the card shows it as a badge. */
   current?: string;
   /** false leaves the project off the US map (e.g. a client outside the US); it still shows in the grid. */
   onMap?: boolean;
@@ -34,13 +34,10 @@ export const domains: Domain[] = ["Mobility", "Real Estate", "Energy", "Architec
 const DETROIT = { city: "Detroit, MI", lat: 42.3314, lng: -83.0458 };
 const NYC = { city: "New York City, NY", lat: 40.7128, lng: -74.006 };
 
-const NOW = "In progress · Fall 2026";
-
 export const projects: Project[] = [
-  // Fall 2026 client teams (see team.ts). Move `current` off each once its work wraps up.
+  // Fall 2026 client teams (see team.ts).
   {
     id: "chip-ev-gtm",
-    current: NOW,
     partner: "Chip Motors",
     partnerUrl: null,
     logo: "/images/clients/chip.png",
@@ -54,7 +51,6 @@ export const projects: Project[] = [
   },
   {
     id: "detroit-developer-resource-guide",
-    current: NOW,
     partner: "SpaceLab / ULI",
     partnerUrl: null,
     logo: "/images/clients/spacelab-uli.png",
@@ -68,7 +64,6 @@ export const projects: Project[] = [
   },
   {
     id: "solar-bus-stop-order-tool",
-    current: NOW,
     partner: "Urban Solar",
     partnerUrl: null,
     logo: "/images/clients/urbansolar.png",
@@ -83,7 +78,6 @@ export const projects: Project[] = [
   {
     id: "adobe-student-spaces",
     featured: 1,
-    current: NOW,
     partner: "Adobe",
     partnerUrl: "https://www.adobe.com",
     logo: "/images/clients/adobe.svg",
@@ -99,7 +93,6 @@ export const projects: Project[] = [
   {
     id: "wef-brain-economy-playbook",
     featured: 2,
-    current: NOW,
     partner: "World Economic Forum",
     partnerUrl: "https://www.weforum.org",
     logo: "/images/clients/wef.svg",
@@ -115,7 +108,6 @@ export const projects: Project[] = [
   {
     id: "throne-restroom-funding",
     featured: 5,
-    current: NOW,
     partner: "Throne Labs",
     partnerUrl: null,
     logo: "/images/clients/throne.svg",
