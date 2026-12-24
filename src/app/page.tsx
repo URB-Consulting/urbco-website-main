@@ -8,9 +8,19 @@ import { companyLogos } from "@/data/logos";
 import { featured, projects } from "@/data/projects";
 import { HeroStage, HeroHeadline } from "@/components/hero";
 
+// The photo we'd like Google to show beside the homepage in search results. Google makes the final pick.
+// Links shared in texts and on social use the banner (opengraph-image.png) instead.
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: "https://urbumich.com/",
+  primaryImageOfPage: "https://urbumich.com/images/nyc-rooftop-f26.jpg",
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
       <HeroStage initial={site.heroStyle}>
         <div className="mx-auto flex min-h-[100svh] max-w-[1280px] flex-col items-center px-4 pb-6 pt-24 text-center [@media(max-height:720px)]:pb-3 sm:px-8">
           {/* Spare height goes mostly above the button, so the text never drifts far from the bar. */}
