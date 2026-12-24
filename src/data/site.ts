@@ -16,7 +16,7 @@ export const site = {
   // The headline reads "Consulting for" + one of these, each decoding in. Keep them to one short line.
   // Each comes from a real project, which the small line under the headline names and links to.
   headlineWords: [
-    { word: "what's next", client: "18 projects", note: "startups, cities and companies", href: "/projects/" },
+    { word: "what's next", client: "18 projects", note: "from e-bikes to AI", href: "/projects/" },
     { word: "AI study tools", client: "Adobe", note: "student growth for Adobe's AI study hub", href: "/projects/#adobe-student-spaces" },
     { word: "brain health", client: "World Economic Forum", note: "brain economy playbook for cities", href: "/projects/#wef-brain-economy-playbook" },
     { word: "drone tech", client: "DroneDeploy", note: "ADU market-entry strategy", href: "/projects/#adu-market-entry" },
