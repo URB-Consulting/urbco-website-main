@@ -16,7 +16,7 @@ export const heroShots: Shot[] = [
 ];
 
 export const pillars = [
-  { title: "Client projects", body: "A semester on a project team with a real client: go-to-market, web and app builds, product strategy, data, UX, policy research, and market entry." },
+  { title: "Client projects", body: "A semester on a project team with a real client: go-to-market, web and app builds, product strategy, data, UI/UX, policy research, and market entry." },
   { title: "Professional development", body: "Treks and speaker events with leading companies in consulting and tech, planned so you learn as much as possible." },
   { title: "Analyst training", body: "Resume building, communication, decks, and the professional skills you'll use in your first internship." },
   { title: "Community", body: "We prioritize our community above all else. Join URB and meet your new best friends!" },

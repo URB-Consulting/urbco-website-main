@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Footer, Nav, SmoothScroll } from "@/components/chrome";
+import { GeistMono, GeistSans } from "@/lib/fonts";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
