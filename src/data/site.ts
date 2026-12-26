@@ -76,6 +76,6 @@ export const img = (path: string | null | undefined) => (path ? IMG_BASE + path 
 export const nav: { href: string; label: string }[] = [
   { href: "/projects/", label: "Projects" },
   { href: "/about/", label: "Team" },
-  { href: "/partner/", label: "Partner" },
+  { href: "/partner/", label: "Services" },
 ];
 export const joinLink = { href: "/join/", label: "Join" };
