@@ -9,7 +9,7 @@ export type RushEvent = {
   place: string | null;
   description: string;
   optional?: boolean;
-  /** Small label above the event name, e.g. "Required: attend at least one". */
+  /** Small label above the event name, e.g. "Come to at least one". */
   tag?: string;
   /** The application button. Shows when applications open instead, while site.applicationsOpen is false. */
   link?: { label: string; href: string };
@@ -65,9 +65,9 @@ export const openRush: RushEvent[] = [
     description: "Meet URB members at Winterfest North",
     calendar: { start: "2027-01-15T13:00", end: "2027-01-15T16:00", where: "Pierpont Commons, 2101 Bonisteel Blvd, Ann Arbor, MI" },
   },
-  { name: "Mass Meeting 1", calendarId: "mass-meeting-1-hybrid", date: "Wed, Jan 20", time: "6–8pm", place: "Room TBA", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person, but you can join online if you can't make it.", calendar: { start: "2027-01-20T18:00", end: "2027-01-20T20:00", where: "Room TBA" }, tag: "Required: attend at least one" },
-  { name: "Mass Meeting 2", calendarId: "mass-meeting-2-hybrid", date: "Thu, Jan 21", time: "6–8pm", place: "Room TBA", description: "Missed the first one? Come meet URB members and ask questions before applications close. We strongly recommend coming in person, but you can join online if you can't make it.", calendar: { start: "2027-01-21T18:00", end: "2027-01-21T20:00", where: "Room TBA" }, tag: "Required: attend at least one" },
-  { name: "Application Due", date: "Sat, Jan 23", time: "11:59pm", place: null, description: "Submit your application before the deadline to be considered for closed rush. You need to have attended at least one mass meeting.", calendar: { start: "2027-01-23T23:59", end: "2027-01-23T23:59", where: "https://urbumich.com/apply/" }, link: { label: "Apply now", href: "/apply/" } },
+  { name: "Mass Meeting 1", calendarId: "mass-meeting-1-hybrid", date: "Wed, Jan 20", time: "6–8pm", place: "Room TBA", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person, but you can join online if you can't make it.", calendar: { start: "2027-01-20T18:00", end: "2027-01-20T20:00", where: "Room TBA" }, tag: "Come to at least one" },
+  { name: "Mass Meeting 2", calendarId: "mass-meeting-2-hybrid", date: "Thu, Jan 21", time: "6–8pm", place: "Room TBA", description: "Missed the first one? Come meet URB members and ask questions before applications close. We strongly recommend coming in person, but you can join online if you can't make it.", calendar: { start: "2027-01-21T18:00", end: "2027-01-21T20:00", where: "Room TBA" }, tag: "Come to at least one" },
+  { name: "Application Due", date: "Sat, Jan 23", time: "11:59pm", place: null, description: "Submit your application before the deadline to be considered for closed rush.", calendar: { start: "2027-01-23T23:59", end: "2027-01-23T23:59", where: "https://urbumich.com/apply/" }, link: { label: "Apply now", href: "/apply/" } },
 ];
 
 // Closed rush stays blurred on the page while its dates are null.
@@ -95,6 +95,10 @@ export const joinFaq = [
     a: "URB Consulting is a tech and urban consulting club at the University of Michigan, affiliated with the School of Information, College of Engineering and Taubman College. Members work on semester-long projects for real clients, from startups to companies like Adobe and the World Economic Forum, and go on treks to companies in New York and Chicago. Next up: Miami.",
   },
   {
+    q: "Why join URB Consulting?",
+    a: "For the experience and the people. You get a real client, a team that has your back, and treks to companies in cities like New York and Chicago. You'll leave with work you're proud of and friends you'll keep long after graduation.",
+  },
+  {
     q: "Is URB a tech consulting club or a business consulting club?",
     a: "Both. Projects include go-to-market strategy, web and app builds, product strategy, data, UI/UX, policy research and market entry.",
   },
@@ -112,6 +116,6 @@ export const joinFaq = [
   },
   {
     q: "How does recruitment work?",
-    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two mass meetings. You apply on this site and need to attend at least one mass meeting. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
+    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two mass meetings. You apply on this site and need to attend at least one mass meeting. Can't make either one? Email us at urbumich@gmail.com. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
   },
 ];
