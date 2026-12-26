@@ -95,6 +95,10 @@ export const joinFaq = [
     a: "URB Consulting is a tech and urban consulting club at the University of Michigan, affiliated with the School of Information, College of Engineering and Taubman College. Members work on semester-long projects for real clients, from startups to companies like Adobe and the World Economic Forum, and go on treks to companies in New York and Chicago. Next up: Miami.",
   },
   {
+    q: "Why join URB Consulting?",
+    a: "For the experience and the people. You get a real client, a team that has your back, and treks to companies in cities like New York and Chicago. You'll leave with work you're proud of and friends you'll keep long after graduation.",
+  },
+  {
     q: "Is URB a tech consulting club or a business consulting club?",
     a: "Both. Projects include go-to-market strategy, web and app builds, product strategy, data, UI/UX, policy research and market entry.",
   },
