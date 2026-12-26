@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
-// How far each row of the letters can shift: a light shake at rest, a hard glitch on hover or touch. Same as the old rush page.
-const REST = 0.2;
-const HOVER = 0.7;
+// How far each row of the letters can shift: a light shake at rest, a stronger glitch on hover or touch. A little calmer than the old rush page.
+const REST = 0.165;
+const HOVER = 0.58;
 const RANGE = 30;
+// Milliseconds between shakes: 40 a second.
+const EVERY = 25;
 // Room either side of the letters, so shifted rows aren't cut off.
 const PAD = 12;
 
@@ -51,13 +53,17 @@ export function FuzzyText({ text }: { text: string }) {
         off.fillText(text[i], PAD + range.getBoundingClientRect().left - left, baseline);
       }
     };
-    const draw = () => {
+    let drawn = -EVERY;
+    const draw = (now: number) => {
+      frame = requestAnimationFrame(draw);
+      if (now - drawn < EVERY) return;
+      // Keeps the average right on screens that refresh 60 times a second, without catching up after a pause.
+      drawn = Math.max(drawn + EVERY, now - EVERY);
       ctx.clearRect(0, 0, cv.width, cv.height);
       for (let y = 0; y < h; y++) {
         const dx = Math.floor((hot ? HOVER : REST) * (Math.random() - 0.5) * RANGE) * dpr;
         ctx.drawImage(letters, 0, y * dpr, cv.width, dpr, dx, y * dpr, cv.width, dpr);
       }
-      frame = requestAnimationFrame(draw);
     };
     const enter = () => { hot = true; };
     const leave = () => { hot = false; };
@@ -67,7 +73,7 @@ export function FuzzyText({ text }: { text: string }) {
       if (e.isIntersecting === visible) return;
       visible = e.isIntersecting;
       cancelAnimationFrame(frame);
-      if (visible) draw();
+      if (visible) frame = requestAnimationFrame(draw);
     });
     const ro = new ResizeObserver(setup);
     document.fonts.ready.then(() => {

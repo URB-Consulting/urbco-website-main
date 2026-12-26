@@ -3,7 +3,6 @@ import Link from "@/components/Lnk";
 import { site } from "@/data/site";
 import { closedRush, joinFaq, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
 import { CalendarLinks } from "@/components/calendar-links";
-import { RiseText } from "@/components/basics";
 import { JumpLink } from "@/components/chrome";
 import { PhotoHero } from "@/components/photo-hero";
 import { FuzzyText } from "@/components/fuzzy-text";
@@ -21,7 +20,7 @@ export default function JoinPage() {
       <PhotoHero photo="join-team" phone={{ height: "76.4vw", text: "56vw" }} alt="An URB project team at their final presentation" className="mb-2">
         <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 pb-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-4 lg:shrink-0">
-            <h1 className="display text-[clamp(76px,11vw,144px)] !leading-[.84]"><RiseText text="Join URB" /></h1>
+            <h1 className="display text-[18vw] !leading-[.84] sm:text-[clamp(76px,11vw,144px)]"><FuzzyText text="RUSH URB" /></h1>
             <p className="text-lg leading-relaxed text-[#d5d9e0] sm:text-xl">Any major, any year, no consulting experience needed.</p>
           </div>
           <div className="flex flex-col gap-4">
@@ -92,9 +91,6 @@ export default function JoinPage() {
           }}
         />
       </section>
-
-      {/* The old rush page ended with this. */}
-      <p className="display px-4 pb-24 text-center text-[clamp(56px,10vw,128px)]"><FuzzyText text="RUSH URB" /></p>
 
       {(() => {
         const cls = "group block bg-maize px-4 pb-10 pt-16 text-ink sm:px-8";
