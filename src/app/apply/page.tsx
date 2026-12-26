@@ -3,7 +3,7 @@ import Link from "@/components/Lnk";
 import { ApplicationForm } from "@/components/apply";
 import { site } from "@/data/site";
 
-export const metadata: Metadata = { title: "Apply", description: "Apply to URB Consulting." };
+export const metadata: Metadata = { title: "Apply", description: "Apply to URB Consulting, the fastest-growing tech consulting club at the University of Michigan. Any major, any year, no consulting experience needed." };
 
 export default function ApplyPage() {
   if (!site.applicationsOpen)

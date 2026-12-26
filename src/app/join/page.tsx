@@ -5,12 +5,13 @@ import { closedRush, joinFaq, nextUp, openRush, rushFeed, rushTerm, rushWhen, sc
 import { RiseText } from "@/components/basics";
 import { JumpLink } from "@/components/chrome";
 import { PhotoHero } from "@/components/photo-hero";
+import { FuzzyText } from "@/components/fuzzy-text";
 import { RushLine } from "@/components/join";
 import { ConstructionZone } from "@/components/construction";
 
 export const metadata: Metadata = {
   title: "Join: Consulting Club Rush at UMich",
-  description: "Rush URB Consulting, a tech consulting club at the University of Michigan. Any major, any year, no experience needed.",
+  description: "Rush URB Consulting, the fastest-growing tech consulting club at the University of Michigan. Any major, any year, no experience needed.",
 };
 
 export default function JoinPage() {
@@ -87,6 +88,9 @@ export default function JoinPage() {
           }}
         />
       </section>
+
+      {/* The old rush page ended with this. */}
+      <p className="display px-4 pb-24 text-center text-[clamp(56px,10vw,128px)]"><FuzzyText text="RUSH URB" /></p>
 
       {(() => {
         const cls = "group block bg-maize px-4 pb-10 pt-16 text-ink sm:px-8";
