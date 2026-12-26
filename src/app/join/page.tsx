@@ -73,7 +73,9 @@ export default function JoinPage() {
                 {f.q}
                 <span aria-hidden className="shrink-0 text-2xl text-maize transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="max-w-[760px] pb-7 text-lg leading-relaxed text-sub">{f.a}</p>
+              <p className="max-w-[760px] pb-7 text-lg leading-relaxed text-sub">
+                {f.a.split(site.email).flatMap((part, i) => i ? [<a key={i} href={`mailto:${site.email}`} className="text-maize underline-offset-4 hover:underline">{site.email}</a>, part] : [part])}
+              </p>
             </details>
           ))}
         </div>

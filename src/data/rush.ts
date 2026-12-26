@@ -112,6 +112,6 @@ export const joinFaq = [
   },
   {
     q: "How does recruitment work?",
-    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two mass meetings. You apply on this site and need to attend at least one mass meeting. Can't make either one? Message us on Instagram, @urb.consulting. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
+    a: "Open rush is open to everyone: our tables at the semester-start club fairs and two mass meetings. You apply on this site and need to attend at least one mass meeting. Can't make either one? Email us at urbumich@gmail.com. Applicants are invited to closed rush, which is a few group events, optional coffee chats and an interview.",
   },
 ];
