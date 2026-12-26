@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Team", description: "The executive b
 
 function Card({ p, square }: { p: Person; square?: boolean }) {
   return (
-    <div className="group flex flex-col gap-3">
+    <div className="group relative flex flex-col gap-3">
       <Photo
         sizes="(min-width: 1024px) 292px, (min-width: 768px) 33vw, 50vw"
         src={p.photo}
@@ -21,8 +21,9 @@ function Card({ p, square }: { p: Person; square?: boolean }) {
           <span className={`${square ? "text-[15px] font-semibold" : "text-[22px] font-bold tracking-[-0.025em]"} transition-colors group-hover:text-maize`}><Ph value={p.name}>Name</Ph></span>
           <span className={square ? "font-mono text-[10.5px] uppercase tracking-[.05em] text-dim" : "text-[15px] text-sub"}>{p.role}</span>
         </div>
+        {/* The link stretches over the whole card, so clicking the photo works too. */}
         {p.linkedin && (
-          <a href={p.linkedin} target="_blank" rel="noreferrer" aria-label={`${p.name} on LinkedIn`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line-2 text-xs font-bold text-sub transition-colors hover:border-maize hover:text-maize">in</a>
+          <a href={p.linkedin} target="_blank" rel="noreferrer" aria-label={`${p.name} on LinkedIn`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line-2 text-xs font-bold text-sub transition-colors after:absolute after:inset-0 after:content-[''] group-hover:border-maize group-hover:text-maize">in</a>
         )}
       </div>
     </div>

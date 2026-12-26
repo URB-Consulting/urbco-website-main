@@ -89,7 +89,7 @@ export function Logo({ size = 44 }: { size?: number }) {
 }
 
 /*
-  One floating bar, centred at the top: [URB cube | Projects · Team · Partner | Join →].
+  One floating bar, centred at the top: [URB cube | Projects · Team · Services | Join →].
   The cube is Home. The bar hides when scrolling down and returns when scrolling up.
 */
 export function Nav() {
