@@ -19,8 +19,10 @@ export type RushEvent = {
 
 /** The open rush calendar people can subscribe to (built by src/app/rush.ics/route.ts). */
 export const rushFeed = {
-  webcal: "webcal://urbumich.com/rush.ics",
-  google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent("webcal://urbumich.com/rush.ics")}`,
+  plain: "webcal://urbumich.com/rush.ics",
+  /** The same events on a link of someone's own. The portal passes them along and counts the links still in use. */
+  counted: (id: string) => `webcal://urb-portal.vercel.app/cal/${id}.ics`,
+  google: (feed: string) => `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(feed)}`,
 };
 
 /** Google Calendar "add event" link for an event with exact times (Ann Arbor time zone). */
