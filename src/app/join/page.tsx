@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { closedRush, joinFaq, nextUp, openRush, rushFeed, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
+import { closedRush, joinFaq, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
+import { CalendarLinks } from "@/components/calendar-links";
 import { RiseText } from "@/components/basics";
 import { JumpLink } from "@/components/chrome";
 import { PhotoHero } from "@/components/photo-hero";
@@ -36,13 +37,13 @@ export default function JoinPage() {
                     Subscribe to Calendar <span aria-hidden className="text-maize transition-transform group-open:rotate-45">+</span>
                   </summary>
                   <div className="absolute left-0 top-full mt-2 flex w-[260px] flex-col overflow-hidden rounded-2xl border border-line-2 bg-panel lg:left-auto lg:right-0">
-                    <a href={rushFeed.google} target="_blank" rel="noreferrer" className="px-5 py-3.5 font-semibold transition-colors hover:text-maize">Google Calendar<span className="block text-sm font-normal text-dim">Computer only</span></a>
-                    <a href={rushFeed.webcal} className="border-t border-line px-5 py-3.5 font-semibold transition-colors hover:text-maize">Apple Calendar or Outlook</a>
+                    <CalendarLinks />
                   </div>
                 </details>
               )}
               <JumpLink to="questions" className="btn btn-ghost max-sm:px-5">Questions ↓</JumpLink>
             </div>
+            <p className="text-[#d5d9e0]">Follow <a href={site.instagram} target="_blank" rel="noreferrer" className="font-semibold text-maize underline-offset-4 hover:underline">@urb.consulting</a> on Instagram for live updates</p>
           </div>
         </div>
       </PhotoHero>
