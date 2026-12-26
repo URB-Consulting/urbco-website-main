@@ -15,6 +15,8 @@ export type RushEvent = {
   link?: { label: string; href: string };
   /** Exact start and end in Ann Arbor time, e.g. "2027-01-13T16:00". Shows an "Add to Google Calendar" button. */
   calendar?: { start: string; end: string; where: string };
+  /** Set when an event is renamed, to its old calendar id, so subscribed calendars update it instead of adding a second one. */
+  calendarId?: string;
 };
 
 /** The open rush calendar people can subscribe to (built by src/app/rush.ics/route.ts). */
@@ -63,8 +65,8 @@ export const openRush: RushEvent[] = [
     description: "Meet URB members at Winterfest North",
     calendar: { start: "2027-01-15T13:00", end: "2027-01-15T16:00", where: "Pierpont Commons, 2101 Bonisteel Blvd, Ann Arbor, MI" },
   },
-  { name: "Mass Meeting 1 (Hybrid)", date: "Mon, Jan 18", time: "6–8pm", place: "Room TBA", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person.", calendar: { start: "2027-01-18T18:00", end: "2027-01-18T20:00", where: "Room TBA" }, tag: "Required: attend at least one" },
-  { name: "Mass Meeting 2 (Hybrid)", date: "Wed, Jan 20", time: "6–8pm", place: "Room TBA", description: "Missed the first one? Come meet URB members and ask questions before applications close.", calendar: { start: "2027-01-20T18:00", end: "2027-01-20T20:00", where: "Room TBA" }, tag: "Required: attend at least one" },
+  { name: "Mass Meeting 1", calendarId: "mass-meeting-1-hybrid", date: "Wed, Jan 20", time: "6–8pm", place: "Room TBA", description: "Hear what URB has planned for the semester and meet our members. We strongly recommend coming in person, but you can join online if you can't make it.", calendar: { start: "2027-01-20T18:00", end: "2027-01-20T20:00", where: "Room TBA" }, tag: "Required: attend at least one" },
+  { name: "Mass Meeting 2", calendarId: "mass-meeting-2-hybrid", date: "Thu, Jan 21", time: "6–8pm", place: "Room TBA", description: "Missed the first one? Come meet URB members and ask questions before applications close. We strongly recommend coming in person, but you can join online if you can't make it.", calendar: { start: "2027-01-21T18:00", end: "2027-01-21T20:00", where: "Room TBA" }, tag: "Required: attend at least one" },
   { name: "Application Due", date: "Sat, Jan 23", time: "11:59pm", place: null, description: "Submit your application before the deadline to be considered for closed rush. You need to have attended at least one mass meeting.", calendar: { start: "2027-01-23T23:59", end: "2027-01-23T23:59", where: "https://urbumich.com/apply/" }, link: { label: "Apply now", href: "/apply/" } },
 ];
 
