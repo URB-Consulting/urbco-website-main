@@ -79,6 +79,7 @@ export default function JoinPage() {
             </details>
           ))}
         </div>
+        <p className="mt-8 text-lg text-sub">Other questions? Email us at <a href={`mailto:${site.email}`} className="text-maize underline-offset-4 hover:underline">{site.email}</a></p>
         {/* The same questions as FAQ markup, so Google and its AI answers can read them directly. */}
         <script
           type="application/ld+json"
