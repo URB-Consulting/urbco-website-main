@@ -98,9 +98,10 @@ export default function JoinPage() {
         const inner = (
           <div className="mx-auto flex max-w-[1360px] flex-col gap-4">
             <span className="font-mono text-[13px] uppercase tracking-[.06em]">
-              {!site.applicationsOpen ? `Applications open ${site.applicationsOpenOn ?? rushWhen} · @urb.consulting` : scheduleOut && site.applicationDeadline ? `Applications close ${site.applicationDeadline} · 11:59pm` : `Rush is in ${rushWhen} · schedule coming soon`}
+              {!site.applicationsOpen ? `Applications open ${site.applicationsOpenOn ?? rushWhen}` : scheduleOut && site.applicationDeadline ? `Applications close ${site.applicationDeadline} · 11:59pm` : `Rush is in ${rushWhen} · schedule coming soon`}
             </span>
-            <span className="text-[11vw] font-black leading-[.82] tracking-[-0.065em] transition-transform duration-500 group-hover:translate-x-4">{site.applicationsOpen ? "Apply now →" : "Opening soon →"}</span>
+            <span className="text-[11vw] font-black leading-[.82] tracking-[-0.065em] transition-transform duration-500 group-hover:translate-x-4">{site.applicationsOpen ? "Apply now →" : "Opening soon"}</span>
+            {!site.applicationsOpen && <span className="mt-2 text-lg font-semibold sm:text-2xl">Follow @urb.consulting on Instagram for live updates →</span>}
           </div>
         );
         // Instagram is off-site, so it gets a plain link rather than the site's page Link.
