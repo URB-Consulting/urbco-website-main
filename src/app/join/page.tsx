@@ -20,7 +20,7 @@ export default function JoinPage() {
       <PhotoHero photo="join-team" phone={{ height: "76.4vw", text: "56vw" }} alt="An URB project team at their final presentation" className="mb-2">
         <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 pb-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-4 lg:shrink-0">
-            <h1 className="display text-[18vw] !leading-[.84] sm:text-[clamp(76px,11vw,144px)]"><FuzzyText text="RUSH URB" /></h1>
+            <h1 className="display text-[18vw] !leading-[.84] sm:text-[clamp(76px,11vw,144px)] xl:text-[122px]"><FuzzyText text="RUSH URB" /></h1>
             <p className="text-lg leading-relaxed text-[#d5d9e0] sm:text-xl">Any major, any year, no consulting experience needed.</p>
           </div>
           <div className="flex flex-col gap-4">
@@ -29,15 +29,15 @@ export default function JoinPage() {
               {!site.applicationsOpen && <p className="text-maize">Applications open {site.applicationsOpenOn ?? rushWhen}</p>}
               {scheduleOut && <p>{site.applicationsOpen ? "Applications due" : "Due"} {site.applicationDeadline ? `${site.applicationDeadline}, 11:59pm` : "date TBA"}</p>}
             </div>
-            <div className="flex flex-wrap gap-2 sm:gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3 xl:flex-nowrap">
               {site.applicationsOpen && <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>}
               {!site.applicationsOpen && <a href={site.interestFormUrl} target="_blank" rel="noreferrer" className="btn btn-maize">Interest form →</a>}
               {scheduleOut && (
-                <details className={`group relative z-20 w-fit ${site.applicationsOpen ? "max-sm:order-last" : ""}`}>
+                <details className="group relative z-20 w-fit max-sm:order-last">
                   <summary className="btn cursor-pointer list-none border border-line-2 bg-panel text-fg transition-colors hover:border-maize [&::-webkit-details-marker]:hidden">
                     Subscribe to Calendar <span aria-hidden className="text-maize transition-transform group-open:rotate-45">+</span>
                   </summary>
-                  <div className="absolute left-0 top-full mt-2 flex w-[260px] flex-col overflow-hidden rounded-2xl border border-line-2 bg-panel lg:left-auto lg:right-0">
+                  <div className="absolute left-0 top-full mt-2 flex w-[260px] flex-col overflow-hidden rounded-2xl border border-line-2 bg-panel lg:left-auto lg:right-0 xl:left-0 xl:right-auto">
                     <CalendarLinks />
                   </div>
                 </details>
