@@ -46,8 +46,8 @@ export const site = {
   tallyUrl: "https://tally.so/r/J1Ryvr",
   // Background of the card the form sits on. Match it to the background set in Tally's design settings.
   tallyBackground: "#0e1117",
-  interestFormUrl:
-    "https://docs.google.com/forms/d/e/1FAIpQLSe_oYZDCmPuZW4uZrw5hjEQI5K_2umwy_V5C0tYw4y9y3a5Qw/viewform",
+  // This semester's interest form (W27). Join and Apply link to it until applicationsOpen is true.
+  interestFormUrl: "https://forms.gle/2HeLJKG5cCL6hnJu6",
 
   // Members portal. Switch to https://portal.urbumich.com once its DNS record is added at Namecheap.
   portalUrl: "https://urb-portal.vercel.app",

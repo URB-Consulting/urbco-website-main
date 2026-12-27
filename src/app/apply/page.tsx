@@ -12,7 +12,8 @@ export default function ApplyPage() {
         <span className="eyebrow !text-maize">{site.recruitingTerm} recruitment</span>
         <h1 className="display text-[clamp(56px,8vw,112px)]">Applications open {site.applicationsOpenOn ?? "soon"}</h1>
         <div className="flex flex-wrap gap-3">
-          <a href={site.instagram} target="_blank" rel="noreferrer" className="btn btn-maize">Follow @urb.consulting →</a>
+          <a href={site.interestFormUrl} target="_blank" rel="noreferrer" className="btn btn-maize">Interest form →</a>
+          <a href={site.instagram} target="_blank" rel="noreferrer" className="btn btn-ghost">Follow @urb.consulting</a>
           <Link href="/join/" className="btn btn-ghost">How rush works</Link>
         </div>
       </section>

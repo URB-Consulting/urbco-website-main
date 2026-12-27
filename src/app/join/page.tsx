@@ -31,6 +31,7 @@ export default function JoinPage() {
             </div>
             <div className="flex flex-wrap gap-2 sm:gap-3">
               {site.applicationsOpen && <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>}
+              {!site.applicationsOpen && <a href={site.interestFormUrl} target="_blank" rel="noreferrer" className="btn btn-maize">Interest form →</a>}
               {scheduleOut && (
                 <details className={`group relative z-20 w-fit ${site.applicationsOpen ? "max-sm:order-last" : ""}`}>
                   <summary className="btn cursor-pointer list-none border border-line-2 bg-panel text-fg transition-colors hover:border-maize [&::-webkit-details-marker]:hidden">
