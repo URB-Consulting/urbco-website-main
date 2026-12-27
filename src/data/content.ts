@@ -71,7 +71,7 @@ export const testimonials = [
   },
 ];
 
-// "Our network" on the home page. Logos live in logos.ts (grey silhouettes that show their real colors on hover).
+// "Placements" on the home page: companies where members have worked or interned. Logos live in logos.ts (grey silhouettes that show their real colors on hover).
 export const companies = [
   "Microsoft", "Bank of America", "Adobe", "Accenture", "Baringa", "FTI Consulting", "Datadog",
   "Colliers", "Lucid", "Coinbase", "SMBC", "KPMG", "McKinsey", "Tesla",
