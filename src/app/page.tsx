@@ -68,7 +68,7 @@ export default function Home() {
 
       <section className="pb-28">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-          <SectionHead title="Our network" className="pb-10" />
+          <SectionHead title="Placements" className="pb-10" />
         </div>
         <SlowOnHover className="flex flex-col gap-3">
           <LogoMarquee items={companyLogos.slice(0, 16)} reverse label="Companies where members have worked, row one" />
