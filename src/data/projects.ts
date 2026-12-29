@@ -46,7 +46,7 @@ export const projects: Project[] = [
     title: "Pre-Launch EV Strategy and Product Build",
     short: "Go-to-market and product work for a pre-launch EV",
     description:
-      "Go-to-market positioning, research, and product development for a Miami startup's street-legal electric vehicle for short trips, working directly with its co-founder and CTO.",
+      "Delivered go-to-market positioning, research, and product development for a Miami startup's street-legal electric vehicle for short trips, working directly with its co-founder and CTO.",
     tags: ["GTM", "Product Development", "Research"],
   },
   {
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     title: "Resource Guide for Detroit Developers",
     short: "Resource guide for underrepresented developers",
     description:
-      "Mapping the development process and organizing funding and technical-assistance resources into an easy-to-use website for underrepresented real estate developers across Metro Detroit.",
+      "Mapped the development process and organized funding and technical-assistance resources into an easy-to-use website for underrepresented real estate developers across Metro Detroit.",
     tags: ["Web Development", "Research", "Real Estate"],
   },
   {
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     title: "Partner Portal and Order Tool",
     short: "Partner portal for solar bus stop lighting",
     description:
-      "Designing a partner portal and order tool that routes orders straight to engineering for North America's leading maker of solar-powered bus stop lighting, installed at 30,000+ stops for 200+ transit agencies.",
+      "Designed a partner portal and order tool that routes orders straight to engineering for North America's leading maker of solar-powered bus stop lighting, installed at 30,000+ stops for 200+ transit agencies.",
     tags: ["Product Design", "Operations", "Data Strategy"],
   },
   {
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     title: "Growing Adobe's AI Study Hub",
     short: "Student growth strategy for Adobe's AI study hub",
     description:
-      "Interviewing students across Michigan about Student Spaces, Adobe's new AI study hub in Acrobat that turns class notes into flashcards, quizzes, and podcasts, to find where it fits their week and how to turn first-time users into monthly ones.",
+      "Interviewed students across Michigan about Student Spaces, Adobe's new AI study hub in Acrobat that turns class notes into flashcards, quizzes, and podcasts, to find where it fits their week and how to turn first-time users into monthly ones.",
     tags: ["User Research", "Product Strategy", "AI"],
   },
   {
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     title: "Brain Economy Playbook",
     short: "A brain-health playbook for cities",
     description:
-      "Building a playbook, action strategies for Houston and Santiago, and a prototype online diagnostic that cities can use to strengthen brain health and economic resilience.",
+      "Built a playbook, action strategies for Houston and Santiago, and a prototype online diagnostic that cities can use to strengthen brain health and economic resilience.",
     tags: ["Policy Research", "Strategy", "Prototype"],
   },
   {
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     title: "Restroom Operations Funding Playbook",
     short: "How cities can fund public restrooms",
     description:
-      "Comparing how U.S. cities fund ongoing public restroom operations, from utility funding to special districts and tourism revenue, with financial models and a playbook cities can use.",
+      "Compared how U.S. cities fund ongoing public restroom operations, from utility funding to special districts and tourism revenue, with financial models and a playbook cities can use.",
     tags: ["Policy", "Finance", "Strategy"],
   },
   {
