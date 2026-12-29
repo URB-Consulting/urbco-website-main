@@ -24,7 +24,7 @@ export function GET() {
   const seen: Record<string, number> = {};
   const events = (scheduleOut ? openRush : []).flatMap((e) => {
     // Ids come from the name, not the date, so a moved event updates instead of showing up twice.
-    const slug = e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const slug = e.calendarId ?? e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const nth = (seen[slug] = (seen[slug] ?? 0) + 1);
     const c = e.calendar;
     if (!c) return [];

@@ -1,19 +1,25 @@
 "use client";
 
 import Link from "@/components/Lnk";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { motion, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Photo } from "./basics";
 import type { Shot } from "@/data/content";
 import type { Project } from "@/data/projects";
 import { glideToCenter } from "./chrome";
 
-/* ---------- Page intro: hold on the headline, then glide down to this (homepage and Team page) ---------- */
+// Reduced motion, read after the page hydrates. Motion's own hook reads it during the first render, which then doesn't match the server's HTML.
+const REDUCE = "(prefers-reduced-motion: reduce)";
+const onReduceChange = (cb: () => void) => { const m = window.matchMedia(REDUCE); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
+const useReducedMotion = () => useSyncExternalStore(onReduceChange, () => window.matchMedia(REDUCE).matches, () => false);
+
+/* ---------- Page intro: hold on the headline, then glide down to this (homepage, Team and Projects) ---------- */
 // Every time the page loads (reloads too), unless the visitor scrolls, taps or presses a key during the hold.
-export function IntroGlide({ children, hold = 1500 }: { children: ReactNode; hold?: number }) {
+// `wideOnly` leaves phones and tablets alone.
+export function IntroGlide({ children, hold = 1500, duration, wideOnly = false }: { children: ReactNode; hold?: number; duration?: number; wideOnly?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (window.location.hash) return;
+    if (window.location.hash || (wideOnly && !window.matchMedia("(min-width: 1024px)").matches)) return;
     // Every load starts at the top and plays the glide, reloads included: don't let the browser restore the old spot.
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
@@ -22,15 +28,15 @@ export function IntroGlide({ children, hold = 1500 }: { children: ReactNode; hol
     const t = setTimeout(() => {
       cancel();
       if (window.scrollY > 4 || !ref.current) return;
-      glideToCenter(ref.current);
+      glideToCenter(ref.current, duration);
     }, hold);
     events.forEach((e) => window.addEventListener(e, cancel, { passive: true }));
     return () => { cancel(); history.scrollRestoration = "auto"; };
-  }, [hold]);
+  }, [hold, duration, wideOnly]);
   return <div ref={ref}>{children}</div>;
 }
 
-/* ---------- Framed photo with crop marks that steps through shots ---------- */
+/* ---------- Photo that steps through shots ---------- */
 export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -45,6 +51,14 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
     const t = setTimeout(() => setI((n) => (n + 1) % shots.length), interval);
     return () => clearTimeout(t);
   }, [i, running, interval, shots.length]);
+  // The first photo loads with the page; the rest wait until everything else is in, or until someone clicks.
+  const [rest, setRest] = useState(false);
+  useEffect(() => {
+    const ready = () => setRest(true);
+    if (document.readyState === "complete") { ready(); return; }
+    window.addEventListener("load", ready);
+    return () => window.removeEventListener("load", ready);
+  }, []);
   const s = shots[i];
   const go = (d: number) => setI((n) => (n + d + shots.length) % shots.length);
   // Clicking the photo steps through it: the left third goes back, anywhere else goes forward.
@@ -52,7 +66,6 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
     const b = e.currentTarget.getBoundingClientRect();
     go(e.clientX - b.left < b.width / 3 ? -1 : 1);
   };
-  const corner = "absolute h-8 w-8 sm:h-10 sm:w-10 border-maize";
   return (
     <motion.div
       ref={ref}
@@ -62,15 +75,10 @@ export function PhotoFrame({ shots, interval = 4500 }: { shots: Shot[]; interval
     >
       {shots.map((sh, n) => (
         <div key={n} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: n === i ? 1 : 0 }} aria-hidden={n !== i}>
-          <Photo src={sh.photo} alt={`${sh.place}, ${sh.when}`} label={`Photo · ${sh.place}`} className="h-full w-full" style={sh.focus ? { objectPosition: sh.focus } : undefined} />
+          {(n === 0 || rest) && <Photo priority={n === 0} sizes="(min-width: 1360px) 1296px, 90vw" src={sh.photo} alt={`${sh.place}, ${sh.when}`} label={`Photo · ${sh.place}`} className="h-full w-full" style={sh.focus ? { objectPosition: sh.focus } : undefined} />}
         </div>
       ))}
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-      <span aria-hidden className={`${corner} left-4 top-4 border-l-[3px] border-t-[3px] sm:left-5 sm:top-5`} />
-      <span aria-hidden className={`${corner} right-4 top-4 border-r-[3px] border-t-[3px] sm:right-5 sm:top-5`} />
-      <span aria-hidden className={`${corner} bottom-4 left-4 border-b-[3px] border-l-[3px] sm:bottom-5 sm:left-5`} />
-      <span aria-hidden className={`${corner} bottom-4 right-4 border-b-[3px] border-r-[3px] sm:bottom-5 sm:right-5`} />
-      <span className="eyebrow absolute left-16 top-7 !text-fg sm:left-20 sm:top-8">{String(i + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}</span>
       <div className="absolute inset-x-6 bottom-8 flex flex-col gap-5 sm:inset-x-12 sm:bottom-12 sm:flex-row sm:items-end sm:justify-between" aria-live="polite">
         <div className="flex min-w-0 flex-col gap-2">
           <span className="eyebrow !text-maize">{s.when}</span>
@@ -170,39 +178,22 @@ export function PinnedPanels({ items, head }: { items: { title: string; body: st
   );
 }
 
-/* ---------- Project rows with a floating preview on hover ---------- */
+/* ---------- Project rows ---------- */
 export function WorkRows({ items }: { items: Project[] }) {
-  const [hov, setHov] = useState<number | null>(null);
-  const [y, setY] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
   return (
-    <div
-      ref={ref}
-      className="relative border-t border-line"
-      onMouseMove={(e) => { const b = ref.current?.getBoundingClientRect(); if (b) setY(e.clientY - b.top); }}
-      onMouseLeave={() => setHov(null)}
-    >
+    <div className="border-t border-line">
       {items.map((p, i) => (
         <Link
           key={p.id}
           href={`/projects/#${p.id}`}
-          onMouseEnter={() => setHov(i)}
-          onFocus={() => setHov(i)}
-          className="group flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-line py-6 transition-colors hover:text-maize focus-visible:text-maize focus-visible:outline-none"
+          className="group flex items-baseline gap-x-6 border-b border-line py-3 transition-colors hover:text-maize focus-visible:text-maize focus-visible:outline-none"
         >
-          <span className="eyebrow w-10">{String(i + 1).padStart(2, "0")}</span>
-          <span className="w-full text-[clamp(34px,4.4vw,56px)] font-extrabold leading-none tracking-[-0.05em] transition-transform duration-300 group-hover:translate-x-3 md:w-[440px]">{p.partner}</span>
-          <span className="min-w-[200px] flex-1 text-base text-sub">{p.short}</span>
-          <span className="eyebrow">{p.domain}</span>
+          <span className="eyebrow hidden w-10 sm:block">{String(i + 1).padStart(2, "0")}</span>
+          <span className="flex-1 text-lg font-bold leading-tight tracking-[-0.03em] transition-transform duration-300 group-hover:translate-x-2 sm:w-[230px] sm:flex-none sm:text-xl lg:w-[300px]">{p.partner}</span>
+          <span className="hidden min-w-0 flex-1 text-[15px] text-sub sm:block">{p.short}</span>
+          <span className="eyebrow">{p.work ?? p.domain}</span>
         </Link>
       ))}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-[4%] hidden w-[300px] overflow-hidden rounded-2xl border border-line-2 shadow-[0_20px_60px_rgba(0,0,0,.6)] transition-opacity duration-300 lg:block"
-        style={{ top: y - 110, opacity: hov === null ? 0 : 1, transform: "rotate(-4deg)" }}
-      >
-        <Photo src={hov !== null ? items[hov].image : null} alt="" label={hov !== null ? `${items[hov].partner} · deliverable` : ""} className="aspect-[4/3] w-full" />
-      </div>
     </div>
   );
 }
@@ -258,7 +249,7 @@ export function DealtCards({ shots }: { shots: Shot[] }) {
               onTap={() => (isFront ? next() : toFront(idx))}
               className={`absolute m-0 w-[50%] touch-pan-y select-none overflow-hidden rounded-[20px] border-[6px] transition-colors duration-300 ${isFront ? "cursor-grab border-maize active:cursor-grabbing" : "cursor-pointer border-fg"}`}
             >
-              <Photo src={s.photo} alt={`${s.place}, ${s.when}`} label={s.place} className="pointer-events-none aspect-[4/5] w-full" style={s.focus ? { objectPosition: s.focus } : undefined} />
+              <Photo src={s.photo} alt={`${s.place}, ${s.when}`} label={s.place} sizes="(min-width: 640px) 600px, 65vw" className="pointer-events-none aspect-[4/5] w-full" style={s.focus ? { objectPosition: s.focus } : undefined} />
               <figcaption className={`absolute bottom-3 left-3 rounded-lg bg-ink px-3 py-2 text-sm font-semibold transition-opacity duration-300 ${isFront ? "opacity-100" : "opacity-0"}`}>{s.place}</figcaption>
             </motion.figure>
           );

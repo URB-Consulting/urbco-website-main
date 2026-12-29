@@ -1,45 +1,55 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { closedRush, joinFaq, nextUp, openRush, rushFeed, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
-import { RiseText } from "@/components/basics";
+import { closedRush, joinFaq, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
+import { CalendarLinks } from "@/components/calendar-links";
+import { JumpLink } from "@/components/chrome";
+import { PhotoHero } from "@/components/photo-hero";
+import { FuzzyText } from "@/components/fuzzy-text";
 import { RushLine } from "@/components/join";
 import { ConstructionZone } from "@/components/construction";
 
 export const metadata: Metadata = {
   title: "Join: Consulting Club Rush at UMich",
-  description: "Rush URB Consulting, a tech consulting club at the University of Michigan. Any major, any year, no experience needed.",
+  description: "Rush URB Consulting, the fastest-growing tech consulting club at the University of Michigan. Any major, any year, no experience needed.",
 };
 
 export default function JoinPage() {
   return (
     <>
-      <section className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-4 pb-16 pt-40 text-center sm:px-8">
-        <h1 className="display text-[clamp(72px,11vw,170px)] !leading-[.84]"><RiseText text="Join URB" /></h1>
-        <p className="max-w-[620px] text-lg leading-relaxed text-sub sm:text-xl">We recruit at the start of every semester. Any major, any year, no consulting experience needed.</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          {site.applicationsOpen
-            ? <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>
-            : <span className="btn cursor-default border border-maize/40 bg-maize/10 text-maize">Applications open {site.applicationsOpenOn ?? rushWhen}</span>}
+      <PhotoHero photo="join-team" phone={{ height: "76.4vw", text: "56vw" }} alt="An URB project team at their final presentation" className="mb-2">
+        <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-4 pb-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-4 lg:shrink-0">
+            <h1 className="display text-[18vw] !leading-[.84] sm:text-[clamp(76px,11vw,144px)] xl:text-[122px]"><FuzzyText text="RUSH URB" /></h1>
+            <p className="text-lg leading-relaxed text-[#d5d9e0] sm:text-xl">Any major, any year, no consulting experience needed.</p>
+          </div>
+          <div className="flex flex-col gap-4">
+            <div className="text-lg font-semibold leading-relaxed">
+              <h2 className="pb-1 text-2xl font-extrabold leading-tight tracking-[-0.03em]">{site.recruitingTerm} Rush</h2>
+              {!site.applicationsOpen && <p className="text-maize">Applications open {site.applicationsOpenOn ?? rushWhen}</p>}
+              {scheduleOut && <p>{site.applicationsOpen ? "Applications due" : "Due"} {site.applicationDeadline ? `${site.applicationDeadline}, 11:59pm` : "date TBA"}</p>}
+            </div>
+            <div className="flex flex-wrap gap-2 sm:gap-3 xl:flex-nowrap">
+              {site.applicationsOpen && <Link href={site.applyUrl} className="btn btn-maize">Apply now →</Link>}
+              {!site.applicationsOpen && <a href={site.interestFormUrl} target="_blank" rel="noreferrer" className="btn btn-maize">Interest form →</a>}
+              {scheduleOut && (
+                <details className="group relative z-20 w-fit max-sm:order-last">
+                  <summary className="btn cursor-pointer list-none border border-line-2 bg-panel text-fg transition-colors hover:border-maize [&::-webkit-details-marker]:hidden">
+                    Subscribe to Calendar <span aria-hidden className="text-maize transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <div className="absolute left-0 top-full mt-2 flex w-[260px] flex-col overflow-hidden rounded-2xl border border-line-2 bg-panel lg:left-auto lg:right-0 xl:left-0 xl:right-auto">
+                    <CalendarLinks />
+                  </div>
+                </details>
+              )}
+              <JumpLink to="questions" className="btn btn-ghost max-sm:px-5">Questions ↓</JumpLink>
+            </div>
+            <p className="text-[#d5d9e0]">Follow <a href={site.instagram} target="_blank" rel="noreferrer" className="font-semibold text-maize underline-offset-4 hover:underline">@urb.consulting</a> on Instagram for live updates</p>
+          </div>
         </div>
-        <span className="pt-4 text-lg font-semibold text-fg">{scheduleOut ? `Applications due ${site.applicationDeadline ? `${site.applicationDeadline}, 11:59pm` : `${rushWhen}, exact date TBA`}` : "Schedule coming soon"}</span>
-      </section>
+      </PhotoHero>
 
       <section className="mx-auto max-w-[1100px] px-4 pb-28 sm:px-8">
-        <h2 className="display pb-6 text-center text-[clamp(44px,6vw,88px)]">
-          {scheduleOut ? <>{site.recruitingTerm} rush</> : <>{site.recruitingTerm} rush</>}
-        </h2>
-        {scheduleOut && (
-          <details className="group relative z-20 mx-auto mb-4 w-fit">
-            <summary className="btn cursor-pointer list-none border border-line-2 bg-panel text-fg transition-colors hover:border-maize [&::-webkit-details-marker]:hidden">
-              Subscribe to Calendar <span aria-hidden className="text-maize transition-transform group-open:rotate-45">+</span>
-            </summary>
-            <div className="absolute left-1/2 top-full mt-2 flex w-[260px] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-line-2 bg-panel">
-              <a href={rushFeed.google} target="_blank" rel="noreferrer" className="px-5 py-3.5 font-semibold transition-colors hover:text-maize">Google Calendar<span className="block text-sm font-normal text-dim">Computer only</span></a>
-              <a href={rushFeed.webcal} className="border-t border-line px-5 py-3.5 font-semibold transition-colors hover:text-maize">Apple Calendar or Outlook</a>
-            </div>
-          </details>
-        )}
         {scheduleOut ? <RushLine open={openRush} closed={closedRush} nextUp={nextUp} /> : <ConstructionZone when={rushTerm} />}
       </section>
 
@@ -54,7 +64,7 @@ export default function JoinPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8">
+      <section id="questions" className="outline-none mx-auto max-w-[1280px] px-4 py-24 sm:px-8">
         <h2 className="display pb-8 text-[clamp(40px,5vw,72px)]">Common questions</h2>
         <div className="border-t border-line">
           {joinFaq.map((f) => (
@@ -63,10 +73,13 @@ export default function JoinPage() {
                 {f.q}
                 <span aria-hidden className="shrink-0 text-2xl text-maize transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="max-w-[760px] pb-7 text-lg leading-relaxed text-sub">{f.a}</p>
+              <p className="max-w-[760px] pb-7 text-lg leading-relaxed text-sub">
+                {f.a.split(site.email).flatMap((part, i) => i ? [<a key={i} href={`mailto:${site.email}`} className="text-maize underline-offset-4 hover:underline">{site.email}</a>, part] : [part])}
+              </p>
             </details>
           ))}
         </div>
+        <p className="mt-8 text-lg text-sub">Other questions? Email us at <a href={`mailto:${site.email}`} className="text-maize underline-offset-4 hover:underline">{site.email}</a></p>
         {/* The same questions as FAQ markup, so Google and its AI answers can read them directly. */}
         <script
           type="application/ld+json"
@@ -85,9 +98,10 @@ export default function JoinPage() {
         const inner = (
           <div className="mx-auto flex max-w-[1360px] flex-col gap-4">
             <span className="font-mono text-[13px] uppercase tracking-[.06em]">
-              {!site.applicationsOpen ? `Applications open ${site.applicationsOpenOn ?? rushWhen} · follow @urb.consulting for the drop` : scheduleOut && site.applicationDeadline ? `Applications close ${site.applicationDeadline} · 11:59pm` : `Rush is in ${rushWhen} · schedule coming soon`}
+              {!site.applicationsOpen ? `Applications open ${site.applicationsOpenOn ?? rushWhen}` : scheduleOut && site.applicationDeadline ? `Applications close ${site.applicationDeadline} · 11:59pm` : `Rush is in ${rushWhen} · schedule coming soon`}
             </span>
-            <span className="text-[11vw] font-black leading-[.82] tracking-[-0.065em] transition-transform duration-500 group-hover:translate-x-4">{site.applicationsOpen ? "Apply now →" : "Opening soon →"}</span>
+            <span className="text-[11vw] font-black leading-[.82] tracking-[-0.065em] transition-transform duration-500 group-hover:translate-x-4">{site.applicationsOpen ? "Apply now →" : "Opening soon"}</span>
+            {!site.applicationsOpen && <span className="mt-2 text-lg font-semibold sm:text-2xl">Follow @urb.consulting on Instagram for live updates →</span>}
           </div>
         );
         // Instagram is off-site, so it gets a plain link rather than the site's page Link.

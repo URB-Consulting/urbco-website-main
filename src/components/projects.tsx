@@ -3,6 +3,7 @@
 import { scrollToElement } from "@/components/chrome";
 import { useMemo, useState } from "react";
 import { Photo } from "./basics";
+import { IntroGlide } from "./home";
 import { img } from "@/data/site";
 import type { Domain, Project } from "@/data/projects";
 import type { MapData, Pin } from "@/lib/usmap";
@@ -61,14 +62,14 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
 
   return (
     <>
+      {/* On laptops the photo fills the screen, so the page glides down to show the map is there. */}
+      <IntroGlide wideOnly duration={1.8}>
       <section className="border-y border-line bg-[#0a0c10]">
         <div className="mx-auto max-w-[1280px] px-4 py-20 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="flex flex-col gap-4">
-              <span className="eyebrow !text-maize">Where we&apos;ve worked</span>
-              <h2 className="display text-[clamp(44px,6vw,88px)]">The project map.</h2>
+              <h2 className="display text-[clamp(44px,6vw,88px)]">Where we&apos;ve worked</h2>
             </div>
-            <p className="max-w-[380px] text-base leading-relaxed text-sub">Tap a city to see its projects. Pins come from real coordinates, so they line up at every screen size.</p>
           </div>
           <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div className="@container relative w-full overflow-hidden rounded-3xl border border-line bg-panel" style={{ aspectRatio: `${map.w} / ${map.h}` }}>
@@ -80,7 +81,7 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
             {map.inset && (
               <div className={`flex flex-col gap-4 rounded-3xl border bg-ink p-5 transition-colors ${showInset && (pinKey || insetCity) ? "border-maize" : "border-line"}`}>
                 <div className="flex items-center justify-between">
-                  <span className="eyebrow !text-maize">{map.inset.label} · zoomed in</span>
+                  <span className="eyebrow !text-maize">{map.inset.label}</span>
                   <span className="eyebrow">{countFor(map.inset.pins.flatMap((p) => p.cities))} projects</span>
                 </div>
                 <div className="relative w-full overflow-hidden rounded-2xl bg-panel" style={{ aspectRatio: `${map.inset.w} / ${map.inset.h}` }}>
@@ -91,18 +92,15 @@ export function ProjectExplorer({ projects, domains, map }: { projects: Project[
                     <MapPin key={p.key} pin={p} small n={countFor(p.cities)} on={insetCity === p.key} onPick={() => { setDomain("All"); setPinKey(null); if (insetCity === p.key) setInsetCity(null); else { setInsetCity(p.key); toGrid(); } }} />
                   ))}
                 </div>
-                <p className="text-sm leading-relaxed text-sub">
-                  {projects.filter((p) => map.inset?.pins.some((q) => q.cities.includes(p.city))).length} of our {projects.length} projects are close to campus. Tap a city to see just those.
-                </p>
               </div>
             )}
           </div>
         </div>
       </section>
+      </IntroGlide>
       <section id="all" className="mx-auto max-w-[1280px] scroll-mt-24 px-4 pb-24 pt-20 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="display text-[clamp(44px,6vw,88px)]">Every project.</h2>
-          <span className="eyebrow">Filter by domain or tap a city above</span>
+          <h2 className="display text-[clamp(44px,6vw,88px)]">All projects</h2>
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by domain">
           {(["All", ...domains] as const).map((d) => (

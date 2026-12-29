@@ -8,8 +8,9 @@ export const metadata: Metadata = { title: "Team", description: "The executive b
 
 function Card({ p, square }: { p: Person; square?: boolean }) {
   return (
-    <div className="group flex flex-col gap-3">
+    <div className="group relative flex flex-col gap-3">
       <Photo
+        sizes="(min-width: 1024px) 292px, (min-width: 768px) 33vw, 50vw"
         src={p.photo}
         alt={p.name ?? "Team member"}
         label={p.name ? "Headshot" : ""}
@@ -20,8 +21,9 @@ function Card({ p, square }: { p: Person; square?: boolean }) {
           <span className={`${square ? "text-[15px] font-semibold" : "text-[22px] font-bold tracking-[-0.025em]"} transition-colors group-hover:text-maize`}><Ph value={p.name}>Name</Ph></span>
           <span className={square ? "font-mono text-[10.5px] uppercase tracking-[.05em] text-dim" : "text-[15px] text-sub"}>{p.role}</span>
         </div>
+        {/* The link stretches over the whole card, so clicking the photo works too. */}
         {p.linkedin && (
-          <a href={p.linkedin} target="_blank" rel="noreferrer" aria-label={`${p.name} on LinkedIn`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line-2 text-xs font-bold text-sub transition-colors hover:border-maize hover:text-maize">in</a>
+          <a href={p.linkedin} target="_blank" rel="noreferrer" aria-label={`${p.name} on LinkedIn`} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line-2 text-xs font-bold text-sub transition-colors after:absolute after:inset-0 after:content-[''] group-hover:border-maize group-hover:text-maize">in</a>
         )}
       </div>
     </div>
@@ -34,17 +36,16 @@ export default function AboutPage() {
       {/* Headline beside the e-board group photo; after a short hold the page glides down to the headshots. */}
       <section className="mx-auto grid max-w-[1280px] items-center gap-10 px-4 pt-40 sm:px-8 lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col gap-6">
-          <span className="eyebrow !text-maize">Who runs URB</span>
-          <h1 className="display text-[clamp(64px,9vw,140px)] !leading-[.84]"><RiseText text="Our team." /></h1>
+          <h1 className="display text-[clamp(64px,9vw,140px)] !leading-[.84]"><RiseText text="Our team" /></h1>
         </div>
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-line">
-          <Photo src="/images/about_pics/eboard-w27.jpg" alt="The URB Consulting executive board" label="E-board photo" className="h-full w-full" style={{ objectPosition: "50% 50%" }} />
+          <Photo src="/images/about_pics/eboard-w27.jpg" alt="The URB Consulting executive board" label="E-board photo" priority sizes="(min-width: 1280px) 620px, (min-width: 1024px) 52vw, 100vw" className="h-full w-full" style={{ objectPosition: "50% 50%" }} />
         </div>
       </section>
 
       <IntroGlide>
         <section className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
-          <h2 className="display pb-10 text-[clamp(44px,6vw,88px)]">The Executive Board.</h2>
+          <h2 className="display pb-10 text-[clamp(44px,6vw,88px)]">Executive board</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
             {eboard.map((p, i) => <Reveal key={p.name} delay={(i % 4) * 70}><Card p={p} /></Reveal>)}
           </div>
@@ -53,12 +54,7 @@ export default function AboutPage() {
 
       <section className="border-t border-line bg-[#0a0c10]">
         <div className="mx-auto max-w-[1280px] px-4 py-28 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6 pb-10">
-            <h2 className="display text-[clamp(44px,6vw,88px)]">{teamsTag} Client Teams</h2>
-            <p className="max-w-[440px] text-lg leading-relaxed text-sub">
-              One client per team, a PM running the work, and analysts doing it.
-            </p>
-          </div>
+          <h2 className="display pb-10 text-[clamp(44px,6vw,88px)]">{teamsTag} client teams</h2>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {teams.map((t, i) => (
               <Reveal key={i} delay={i * 80}>
@@ -69,7 +65,7 @@ export default function AboutPage() {
                   </div>
                   <div className="flex pl-2" aria-hidden>
                     {t.members.map((m, j) => (
-                      <Photo key={j} src={avatar(m.photo)} alt="" label="" className={`-ml-2 h-12 w-12 rounded-full ring-[3px] ${j === 0 ? "ring-maize" : "ring-panel"}`} />
+                      <Photo key={j} sizes="48px" src={avatar(m.photo)} alt="" label="" className={`-ml-2 h-12 w-12 rounded-full ring-[3px] ${j === 0 ? "ring-maize" : "ring-panel"}`} />
                     ))}
                   </div>
                   <ul className="m-0 flex list-none flex-col p-0">
@@ -89,8 +85,8 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-7 rounded-[28px] bg-maize p-10 text-ink sm:p-14">
-          <h2 className="display max-w-[700px] text-[clamp(40px,5vw,72px)]">Your photo goes here next.</h2>
-          <Link href="/join/" className="btn bg-ink text-fg">Sign up for Rush →</Link>
+          <h2 className="display max-w-[700px] text-[clamp(40px,5vw,72px)]">Want to join next semester?</h2>
+          <Link href="/join/" className="btn bg-ink text-fg">How to join →</Link>
         </div>
       </section>
     </>

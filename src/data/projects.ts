@@ -2,7 +2,7 @@
 // `featured` puts a project in the Projects page stack and the homepage list (lower = first).
 // lat/lng place the pin on the map automatically.
 
-export type Domain = "Mobility" | "Real Estate" | "Energy" | "AEC" | "Government" | "Public Tech" | "Product";
+export type Domain = "Mobility" | "Real Estate" | "Energy" | "Architecture" | "Government" | "Civic Tech" | "Product";
 
 export type Project = {
   id: string;
@@ -10,6 +10,8 @@ export type Project = {
   /** Partner's website. null = no live site; the name shows without a link. */
   partnerUrl: string | null;
   domain: Domain;
+  /** Kind of work, shown on the homepage list. Same names as the services on the Partner page. */
+  work?: string;
   city: string;
   lat: number;
   lng: number;
@@ -21,24 +23,21 @@ export type Project = {
   image?: string | null; // deliverable screenshot; null = grey placeholder
   /** Client logo, e.g. "/images/clients/fram.svg". Without one, the Partner page shows the name as a wordmark. */
   logo?: string | null;
-  /** Set on this semester's projects, which are still underway; the card shows it as a badge. */
+  /** Set while a project is underway, e.g. "In progress · Winter 2027"; the card shows it as a badge. */
   current?: string;
   /** false leaves the project off the US map (e.g. a client outside the US); it still shows in the grid. */
   onMap?: boolean;
 };
 
-export const domains: Domain[] = ["Mobility", "Real Estate", "Energy", "AEC", "Government", "Public Tech", "Product"];
+export const domains: Domain[] = ["Mobility", "Real Estate", "Energy", "Architecture", "Government", "Civic Tech", "Product"];
 
 const DETROIT = { city: "Detroit, MI", lat: 42.3314, lng: -83.0458 };
 const NYC = { city: "New York City, NY", lat: 40.7128, lng: -74.006 };
 
-const NOW = "In progress · Fall 2026";
-
 export const projects: Project[] = [
-  // Fall 2026 client teams (see team.ts). Move `current` off each once its work wraps up.
+  // Fall 2026 client teams (see team.ts).
   {
     id: "chip-ev-gtm",
-    current: NOW,
     partner: "Chip Motors",
     partnerUrl: null,
     logo: "/images/clients/chip.png",
@@ -52,7 +51,6 @@ export const projects: Project[] = [
   },
   {
     id: "detroit-developer-resource-guide",
-    current: NOW,
     partner: "SpaceLab / ULI",
     partnerUrl: null,
     logo: "/images/clients/spacelab-uli.png",
@@ -66,7 +64,6 @@ export const projects: Project[] = [
   },
   {
     id: "solar-bus-stop-order-tool",
-    current: NOW,
     partner: "Urban Solar",
     partnerUrl: null,
     logo: "/images/clients/urbansolar.png",
@@ -80,11 +77,12 @@ export const projects: Project[] = [
   },
   {
     id: "adobe-student-spaces",
-    current: NOW,
+    featured: 1,
     partner: "Adobe",
     partnerUrl: "https://www.adobe.com",
     logo: "/images/clients/adobe.svg",
     domain: "Product",
+    work: "Product",
     city: "San Jose, CA", lat: 37.3382, lng: -121.8863,
     title: "Growing Adobe's AI Study Hub",
     short: "Student growth strategy for Adobe's AI study hub",
@@ -94,11 +92,12 @@ export const projects: Project[] = [
   },
   {
     id: "wef-brain-economy-playbook",
-    current: NOW,
+    featured: 2,
     partner: "World Economic Forum",
     partnerUrl: "https://www.weforum.org",
     logo: "/images/clients/wef.svg",
     domain: "Government",
+    work: "Research",
     ...NYC,
     title: "Brain Economy Playbook",
     short: "A brain-health playbook for cities",
@@ -108,11 +107,12 @@ export const projects: Project[] = [
   },
   {
     id: "throne-restroom-funding",
-    current: NOW,
+    featured: 5,
     partner: "Throne Labs",
     partnerUrl: null,
     logo: "/images/clients/throne.svg",
     domain: "Government",
+    work: "Strategy",
     city: "Washington, D.C.", lat: 38.9072, lng: -77.0369,
     title: "Restroom Operations Funding Playbook",
     short: "How cities can fund public restrooms",
@@ -122,31 +122,33 @@ export const projects: Project[] = [
   },
   {
     id: "adu-market-entry",
+    featured: 3,
     partner: "DroneDeploy",
     partnerUrl: "https://www.dronedeploy.com",
     logo: "/images/clients/dronedeploy.svg",
-    domain: "AEC",
+    domain: "Architecture",
+    work: "Strategy",
     city: "San Francisco, CA", lat: 37.7749, lng: -122.4194,
     title: "ADU Market-Entry GTM Strategy",
     short: "ADU market-entry strategy for California",
     description:
       "Conducted policy research and developed a go-to-market strategy for DroneDeploy's entry into California's accessory dwelling unit market.",
     tags: ["GTM", "Market Research", "Housing Policy"],
-    featured: 1,
   },
   {
     id: "detroit-sustainability-map",
+    featured: 4,
     logo: "/images/clients/detroit.svg",
     partner: "City of Detroit",
     partnerUrl: "https://detroitmi.gov/government/mayors-office/office-sustainability",
     domain: "Government",
+    work: "Software",
     ...DETROIT,
     title: "Sustainability Resources Map",
     short: "Sustainability map for the Office of Sustainability",
     description:
       "Built a web-based sustainability resource map and developed community outreach recommendations to help Detroit residents live more sustainably.",
     tags: ["Web Development", "Community Outreach", "Sustainability"],
-    featured: 2,
   },
   {
     id: "on-chain-real-estate-gtm",
@@ -160,7 +162,6 @@ export const projects: Project[] = [
     description:
       "Built a ground-up go-to-market strategy, conducted policy research, and positioned 40 Acres' community real estate ownership platform.",
     tags: ["GTM", "Policy Research", "Market Positioning"],
-    featured: 3,
   },
   {
     id: "ebike-app-ux",
@@ -174,21 +175,19 @@ export const projects: Project[] = [
     description:
       "Conducted UX research and designed a mobile app integrating the hardware and software experience for CLIP's portable e-bike upgrade.",
     tags: ["UX Research", "Product Design"],
-    featured: 4,
   },
   {
     id: "campus-planning-platform",
     partner: "Hanbury",
     partnerUrl: "https://hanbury.design",
     logo: "/images/clients/hanbury.png",
-    domain: "AEC",
+    domain: "Architecture",
     city: "Norfolk, VA", lat: 36.8508, lng: -76.2859,
     title: "Digital Campus Planning Platform",
     short: "Digital campus planning platform",
     description:
       "Conducted UX research and built a web platform that digitized part of Hanbury's campus planning process.",
     tags: ["UX Research", "Web Development", "Campus Planning"],
-    featured: 5,
   },
   {
     id: "infrastructure-resilience-pricing",
@@ -234,7 +233,7 @@ export const projects: Project[] = [
     logo: "/images/clients/justair.svg",
     partner: "JustAir",
     partnerUrl: "https://www.justair.co",
-    domain: "Public Tech",
+    domain: "Civic Tech",
     ...DETROIT,
     title: "Air Quality Awareness & Market Entry",
     short: "Air quality awareness and market entry",
@@ -273,7 +272,7 @@ export const projects: Project[] = [
     partner: "Politics on the Go",
     partnerUrl: null, // politicsonthego.info stopped resolving (Dec 2026)
     logo: "/images/clients/pogo.png",
-    domain: "Public Tech",
+    domain: "Civic Tech",
     ...DETROIT,
     title: "Civic Engagement App UX Research",
     short: "Civic engagement app",
@@ -287,5 +286,6 @@ export const featured = projects
   .filter((p) => p.featured)
   .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
 
-// Every client we've worked with, current ones included, in project order (each name once). Feeds the logo strips.
-export const clientNames = [...new Set(projects.map((p) => p.partner))];
+// Every client we've worked with, current ones included (each name once). Feeds the logo strips.
+// Featured clients first, then everyone else in Projects-page order.
+export const clientNames = [...new Set([...projects].sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99)).map((p) => p.partner))];
