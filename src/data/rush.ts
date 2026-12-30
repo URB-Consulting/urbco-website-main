@@ -82,6 +82,7 @@ export const closedRush: RushEvent[] = [
 // Index across openRush + closedRush (0-based). null = nothing highlighted.
 export const nextUp: number | null = null;
 
+// Typed out one at a time on /join.
 export const majors = [
   "Urban Technology.", "Computer Science.", "Business.", "Industrial and Operations Engineering.",
   "Information Analysis.", "Environment.", "Economics.", "Civil Engineering.", "Mathematics.", "UX Design.",
@@ -109,10 +110,6 @@ export const joinFaq = [
   {
     q: "What do you look for?",
     a: "Curious people who like solving problems and follow through. We'll teach you the consulting part. Just show us something you've worked hard on and come meet us during rush.",
-  },
-  {
-    q: "What majors are in URB?",
-    a: "Members come from all over the university, including Urban Technology, Computer Science, Business, Industrial and Operations Engineering, Information Analysis, Economics, Civil Engineering, Mathematics, Environment and UX Design.",
   },
   {
     q: "When is rush?",

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "@/components/Lnk";
 import { site } from "@/data/site";
-import { closedRush, joinFaq, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
+import { closedRush, joinFaq, majors, nextUp, openRush, rushTerm, rushWhen, scheduleOut } from "@/data/rush";
 import { CalendarLinks } from "@/components/calendar-links";
 import { JumpLink } from "@/components/chrome";
 import { PhotoHero } from "@/components/photo-hero";
 import { FuzzyText } from "@/components/fuzzy-text";
-import { RushLine } from "@/components/join";
+import { RushLine, Typewriter } from "@/components/join";
 import { ConstructionZone } from "@/components/construction";
 
 export const metadata: Metadata = {
@@ -60,6 +60,10 @@ export default function JoinPage() {
           </h2>
           <p className="max-w-[760px] text-lg leading-relaxed text-sub">
             New members get training in research, communication and building decks before and during their first project.
+          </p>
+          {/* The typed part has its own line below lg, with room for the longest major, so nothing moves while it types. */}
+          <p className="text-[clamp(22px,2.6vw,32px)] font-medium leading-[1.25] tracking-tight">
+            Our members are majoring in <span className="block min-h-[2.5em] sm:min-h-[1.25em] lg:inline"><Typewriter words={majors} /></span>
           </p>
         </div>
       </section>
