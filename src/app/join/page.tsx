@@ -59,7 +59,7 @@ export default function JoinPage() {
             What we look for
           </h2>
           <p className="max-w-[760px] text-lg leading-relaxed text-sub">
-            People who are curious, solve problems and follow through. Show us something you&apos;ve worked hard on, and come meet us during rush so we can get to know you.
+            People who are curious, solve problems and follow through. No consulting experience needed. We teach you everything. Show us something you&apos;ve worked hard on, and come meet us during rush so we can get to know you.
           </p>
         </div>
       </section>
