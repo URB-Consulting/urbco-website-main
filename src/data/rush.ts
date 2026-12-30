@@ -84,8 +84,8 @@ export const nextUp: number | null = null;
 
 // Typed out one at a time on /join.
 export const majors = [
-  "Urban Technology.", "Computer Science.", "Business.", "Industrial and Operations Engineering.",
-  "Information Analysis.", "Environment.", "Economics.", "Civil Engineering.", "Mathematics.", "UX Design.",
+  "Computer Science.", "Business.", "Industrial and Operations Engineering.", "Information Analysis.", "Urban Technology.",
+  "Environment.", "Economics.", "Civil Engineering.", "Mathematics.", "UX Design.",
 ];
 
 // Join-page FAQ: the questions rushees ask (also given to Google as FAQ markup). The rush answer

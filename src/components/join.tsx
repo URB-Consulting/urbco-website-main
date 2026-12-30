@@ -221,14 +221,22 @@ export function RushLine({ open, closed, nextUp }: { open: RushEvent[]; closed: 
   );
 }
 
-/** Types and deletes each word in turn, like today's site. */
+/** Types and deletes each word in turn. Starts when it first comes on screen. */
 export function Typewriter({ words }: { words: string[] }) {
   const reduce = useReduced();
   const [w, setW] = useState(0);
   const [n, setN] = useState(0);
   const [del, setDel] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (reduce) return;
+    if (!ref.current) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [reduce]);
+  useEffect(() => {
+    if (reduce || !seen) return;
     const word = words[w];
     const t = setTimeout(
       () => {
@@ -240,10 +248,10 @@ export function Typewriter({ words }: { words: string[] }) {
       !del && n === word.length ? 2600 : del ? 35 : 60,
     );
     return () => clearTimeout(t);
-  }, [w, n, del, words, reduce]);
+  }, [w, n, del, words, reduce, seen]);
   if (reduce) return <span className="font-medium text-maize">{words.join(" ")}</span>;
   return (
-    <span className="font-medium text-maize" aria-live="off">
+    <span ref={ref} className="font-medium text-maize" aria-live="off">
       {words[w].slice(0, n)}<span className="caret" aria-hidden />
       <span className="sr-only">{words.join(" ")}</span>
     </span>
