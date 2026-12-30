@@ -107,6 +107,10 @@ export const joinFaq = [
     a: "No. Any major, any year, no experience needed. New members get analyst training in resumes, communication and building decks before and during their first project.",
   },
   {
+    q: "What do you look for?",
+    a: "Curious people who like solving problems and follow through. We'll teach you the consulting part. Just show us something you've worked hard on and come meet us during rush.",
+  },
+  {
     q: "What majors are in URB?",
     a: "Members come from all over the university, including Urban Technology, Computer Science, Business, Industrial and Operations Engineering, Information Analysis, Economics, Civil Engineering, Mathematics, Environment and UX Design.",
   },

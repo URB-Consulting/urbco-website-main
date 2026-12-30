@@ -56,10 +56,10 @@ export default function JoinPage() {
       <section className="border-t border-line bg-[#0a0c10]">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-24 sm:px-8">
           <h2 className="display max-w-[1000px] text-[clamp(36px,4.6vw,64px)] !leading-[.95]">
-            What we look for
+            No urban tech background needed
           </h2>
           <p className="max-w-[760px] text-lg leading-relaxed text-sub">
-            Curious people who like solving problems and follow through. We&apos;ll teach you the consulting part. Just show us something you&apos;ve worked hard on and come meet us during rush.
+            New members get training in research, communication and building decks before and during their first project.
           </p>
         </div>
       </section>
