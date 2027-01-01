@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://urbumich.com"),
   title: { default: "URB Consulting | UMich Tech Consulting Club", template: "%s | URB Consulting" },
   description:
-    "The fastest-growing tech consulting club at the University of Michigan. Student teams do strategy, software and research projects for startups, cities and companies.",
+    "The fastest-growing tech consulting club at the University of Michigan. Student teams do strategy, software and research projects for startups, cities and Fortune 500 companies like Adobe.",
   openGraph: {
     title: "URB Consulting | UMich Tech Consulting Club",
-    description: "The fastest-growing tech consulting club at the University of Michigan. Student teams do strategy, software and research projects for startups, cities and companies.",
+    description: "The fastest-growing tech consulting club at the University of Michigan. Student teams do strategy, software and research projects for startups, cities and Fortune 500 companies like Adobe.",
     url: "https://urbumich.com/",
     type: "website",
   },
@@ -26,7 +26,7 @@ const orgJsonLd = {
   url: "https://urbumich.com/",
   logo: "https://urbumich.com/images/urb-logo.png",
   email: site.email,
-  description: "The fastest-growing tech consulting club at the University of Michigan. Student teams do strategy, software and research projects for startups, companies and cities.",
+  description: "The fastest-growing tech consulting club at the University of Michigan. Student teams do strategy, software and research projects for startups, cities and Fortune 500 companies like Adobe.",
   parentOrganization: { "@type": "CollegeOrUniversity", name: "University of Michigan", url: "https://umich.edu" },
   location: { "@type": "Place", name: "Ann Arbor, Michigan" },
   sameAs: [site.instagram, site.linkedin],
