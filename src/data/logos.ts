@@ -33,6 +33,7 @@ export const companyLogos: Logo[] = [
   { name: "Insight2Profit", w: 120.5, h: 18, src: "/images/logos/insight2profit.svg", color: "/images/logos/insight2profit-color.svg" },
   { name: "GM", w: 32, h: 32, src: "/images/logos/gm.webp", color: "/images/logos/gm-color.webp" },
   { name: "AECOM", w: 92.5, h: 20.5, src: "/images/logos/aecom.webp", color: "/images/logos/aecom-color.webp" },
+  { name: "Wells Fargo", w: 32, h: 32, src: "/images/logos/wells-fargo.svg", color: "/images/logos/wells-fargo-color.svg" },
   { name: "Intuit", w: 77.5, h: 24.5, src: "/images/logos/intuit.webp", color: "/images/logos/intuit-color.webp" },
   { name: "Ally", w: 56, h: 32, src: "/images/logos/ally.webp", color: "/images/logos/ally-color.webp" },
   { name: "Bank of America", w: 59, h: 32, src: "/images/logos/bank-of-america.png", color: "/images/logos/bank-of-america-color.webp" },
