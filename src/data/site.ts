@@ -49,8 +49,8 @@ export const site = {
   // This semester's interest form (W27). Join and Apply link to it until applicationsOpen is true.
   interestFormUrl: "https://forms.gle/2HeLJKG5cCL6hnJu6",
 
-  // Members portal. Switch to https://portal.urbumich.com once its DNS record is added at Namecheap.
-  portalUrl: "https://urb-portal.vercel.app",
+  // Members portal. It also answers at https://urb-portal.vercel.app.
+  portalUrl: "https://portal.urbumich.com",
 
   // Contact
   email: "urbumich@gmail.com",
